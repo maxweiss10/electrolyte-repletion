@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrolyte repletion evidence</title>
+<meta name="claude:search" content="A very short clinical reference on inpatient electrolyte repletion for potassium, magnesium, phosphate and calcium. A working repletion table sits at the top, then a few one-sentence findings per electrolyte. Tapping a finding opens the evidence, and a second tap opens the individual studies with links. Dosing rules, protocols and the full source list are folded at the bottom. Light, plain page that also works on a phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one wide column of one-line rows (grade | habit | verdict); each row opens for more. Light only, by choice. */
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --wash: #f1f3f1; --ink: #1b2321; --muted: #56615e; --line: #d7dcd9;
+  --accent: #0f5c63;
+  --g-trial: #1f6b4f; --g-obs: #3b5f84; --g-phys: #86691c; --g-vibes: #8b475a;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --body: "Public Sans", Arial, Helvetica, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--body); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1, h2 { font-family: var(--display); margin: 0; line-height: 1.15; text-wrap: balance; }
+p { margin: 0; }
+.bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+.bar div { max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 4px; overflow-x: auto; }
+.bar a { flex: none; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 16px; padding: 14px 10px; }
+.bar a:hover { color: var(--accent); }
+.bar button { flex: none; margin-left: auto; font: 600 15px/1 var(--body); color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; cursor: pointer; }
+main { max-width: 1240px; margin: 0 auto; padding: 28px 24px 80px; display: flex; flex-direction: column; gap: 36px; }
+h1 { font-size: 34px; }
+.lead { font-size: 18px; margin-top: 8px; max-width: 80ch; }
+.key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; font-size: 15px; color: var(--muted); }
+.key span { display: inline-flex; align-items: center; gap: 7px; }
+.chip { display: inline-block; font: 700 13px/1 var(--body); padding: 5px 8px; border-radius: 4px; color: #fff; white-space: nowrap; }
+.sec { scroll-margin-top: 64px; }
+.sechead { background: var(--wash); border-left: 5px solid var(--accent); padding: 12px 16px; border-radius: 0 6px 6px 0; }
+.sechead h2 { font-size: 24px; }
+.sechead .sub { margin-top: 4px; max-width: 90ch; }
+details.row { border-bottom: 1px solid var(--line); }
+details.row > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 128px minmax(0, 1fr) minmax(0, 1.25fr) 18px; gap: 18px; padding: 12px 4px; align-items: start; }
+details.row > summary::-webkit-details-marker { display: none; }
+details.row > summary:hover { background: #fafbfa; }
+details.row > summary::after { content: "+"; color: var(--muted); font-size: 20px; line-height: 1.2; }
+details.row[open] > summary::after { content: "\2212"; }
+.g { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.g small { font-size: 13px; color: var(--muted); }
+.h { font-weight: 700; }
+.v { color: #2e3836; }
+.more { padding: 2px 4px 18px 150px; display: flex; flex-direction: column; gap: 10px; max-width: 1100px; }
+.more p { max-width: 82ch; }
+.more ul { margin: 0; padding: 0 0 0 14px; list-style: none; border-left: 3px solid var(--line); display: flex; flex-direction: column; gap: 7px; font-size: 15.5px; max-width: 86ch; }
+.more ul a { font-weight: 600; }
+.tablewrap { overflow-x: auto; margin-top: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { font: 700 13px/1.2 var(--body); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: var(--wash); }
+.wb th { background: #000; color: #fff; text-align: center; letter-spacing: 0; text-transform: none; font-size: 15px; }
+.wb td { font-size: 15.5px; line-height: 1.45; }
+.wb tbody tr:nth-child(even) td { background: #f2f2f2; }
+.wb td.lyte { font: 700 17px/1.2 var(--display); white-space: nowrap; }
+.wb td.lyte a { display: block; font: 600 13px/1.3 var(--body); margin-top: 6px; }
+.wb td.goal { text-align: center; }
+.wbbox { border: 1px solid #000; padding: 10px 14px; margin-top: 12px; font-size: 15.5px; max-width: 92ch; }
+.wbbox b.t { display: block; margin-bottom: 3px; }
+.wbfoot { color: var(--muted); font-size: 14px; margin-top: 8px; max-width: 92ch; }
+details.fold { border: 1px solid var(--line); border-radius: 6px; }
+details.fold + details.fold { margin-top: 8px; }
+details.fold > summary { cursor: pointer; font: 700 18px/1.3 var(--display); padding: 13px 16px; }
+details.fold > div { padding: 0 16px 16px; }
+.prose { display: flex; flex-direction: column; gap: 10px; max-width: 82ch; margin-top: 12px; }
+.sources { columns: 2; column-gap: 36px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.sources li { break-inside: avoid; padding: 3px 0; }
+.fine { color: var(--muted); font-size: 14.5px; max-width: 90ch; }
+
+.syn { list-style: none; margin: 12px 0 12px; padding: 0 4px; display: flex; flex-direction: column; gap: 9px; font-size: 18px; }
+.syn li { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 18px; align-items: baseline; }
+.syn .chip { justify-self: start; }
+details.fold.deep > summary { font: 600 15px/1.3 var(--body); color: var(--accent); padding: 10px 14px; }
+details.fold.deep > div { padding: 0 14px 6px; }
+
+details.row > summary { grid-template-columns: minmax(0, 1fr) 18px !important; font-size: 18px; padding: 13px 4px !important; }
+.more { padding: 0 4px 16px 4px !important; gap: 16px !important; }
+.item { display: flex; flex-direction: column; gap: 5px; }
+.item small { font-size: 13px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+.item p { font-size: 16.5px; }
+details.st > summary { cursor: pointer; font: 600 15px/1.3 var(--body); color: var(--accent); padding: 4px 0; width: fit-content; }
+details.st > ul { margin-top: 6px; }
+
+details.lyte { border-bottom: 1px solid var(--line); }
+details.lyte > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 150px minmax(0, 1fr) 18px; gap: 16px; padding: 16px 4px; font-size: 19px; align-items: baseline; }
+details.lyte > summary::-webkit-details-marker { display: none; }
+details.lyte > summary b { font-family: var(--display); font-size: 20px; }
+details.lyte > summary::after { content: "+"; color: var(--muted); font-size: 22px; }
+details.lyte[open] > summary::after { content: "\2212"; }
+details.lyte > details.row { margin-left: 166px; }
+details.lyte > details.row:last-child { border-bottom: 0; margin-bottom: 10px; }
+details.row > summary { font-size: 17px !important; padding: 10px 4px !important; }
+.sum { margin-top: 6px; font-size: 16px; }
+@media (max-width: 860px) {
+  details.lyte > summary { grid-template-columns: minmax(0, 1fr) 18px; gap: 2px 10px; }
+  details.lyte > summary b, details.lyte > summary span { grid-column: 1; }
+  details.lyte > summary::after { grid-column: 2; grid-row: 1; }
+  details.lyte > details.row { margin-left: 12px; }
+  .syn li { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .syn { font-size: 17px; gap: 12px; }
+  .bar div { padding: 0 8px; }
+  .bar a { padding: 14px 7px; font-size: 15px; }
+  
+  .bar button { padding: 8px 9px; font-size: 14px; }
+  main { padding: 20px 16px 60px; gap: 28px; }
+  h1 { font-size: 27px; }
+  details.row > summary { grid-template-columns: minmax(0, 1fr) 18px; gap: 4px 10px; padding: 12px 0; }
+  details.row > summary .g { flex-direction: row; align-items: center; gap: 8px; grid-column: 1; }
+  details.row > summary .h, details.row > summary .v { grid-column: 1; }
+  details.row > summary::after { grid-column: 2; grid-row: 1; }
+  .more { padding: 0 0 16px 0; }
+  .sources { columns: 1; }
+  .tablewrap { overflow: visible; }
+  table.stack thead { display: none; }
+  table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+  table.stack tr { border: 1px solid var(--line); border-radius: 8px; padding: 8px 0; margin-bottom: 10px; }
+  table.stack td { border: 0; padding: 5px 14px; background: none !important; text-align: left !important; white-space: normal !important; }
+  table.stack td[data-label]::before { content: attr(data-label); display: block; font: 700 12px/1.3 var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .wb td.lyte { font-size: 19px; display: flex !important; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .wb td.lyte a { margin-top: 0; }
+}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Sections"><div>
+  <a href="#my-practice">My table</a><a href="#evidence">Evidence</a><a href="#more">More</a>
+  <button type="button" id="toggleAll">Open all</button>
+</div></nav>
+<main>
+  <header>
+    <h1>Electrolyte repletion</h1>
+  </header>
+
+  <section class="sec" id="my-practice">
+      <div class="sechead"><h2>What I do</h2></div>
+      <div class="tablewrap"><table class="wb stack">
+        <thead><tr><th style="width:16%">Lyte</th><th style="width:34%">Goal</th><th>Usual dose</th></tr></thead>
+        <tbody>
+        <tr><td class="lyte">Potassium</td><td class="goal" data-label="Goal"><b>&#8805;3.5</b> <i>(&#8805;4 if CAD or arrhythmia)</i></td><td data-label="Usual dose">KCl <b>20 mEq</b> PO</td></tr>
+        <tr><td class="lyte">Magnesium</td><td class="goal" data-label="Goal"><b>&#8805;1.7</b> <i>(&#8805;2 if CAD or arrhythmia)</i></td><td data-label="Usual dose">Mg sulfate <b>2 g</b> IV</td></tr>
+        <tr><td class="lyte">Phosphorus</td><td class="goal" data-label="Goal"><b>&#8805;2</b></td><td data-label="Usual dose">Phos packet <b>QID</b> PO</td></tr>
+        <tr><td class="lyte">Calcium</td><td class="goal" data-label="Goal">Ca <b>&#8805;7.5</b>, iCa <b>&#8805;1.15</b></td><td data-label="Usual dose">Ca carbonate <b>1250 mg BID</b> PO</td></tr>
+        </tbody>
+      </table></div>
+      <details class="fold" style="margin-top:10px"><summary>Full table</summary><div>
+      <div class="tablewrap"><table class="wb stack">
+        <thead><tr><th style="width:12%">Lyte</th><th style="width:15%">Goal</th><th style="width:22%">Rule of thumb</th><th style="width:19%">Route</th><th>Repletion</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="lyte">Potassium</td>
+          <td class="goal" data-label="Goal"><b>&#8805;3.5</b><br><i>(&#8805;4 if CAD or arrhythmia)</i></td>
+          <td data-label="Rule of thumb"><b>10 mEq raises K 0.1</b>; recheck every 40 mEq</td>
+          <td data-label="Route">PO over IV. <b>Fix Mg first.</b> <b>On hemodialysis: only if &lt;3.0.</b> <b>AKI, eGFR &lt;30 or oliguria: about half-dose, recheck sooner</b></td>
+          <td data-label="Repletion"><u>PO</u> KCl immediate-release powder <b>&#8805;20 mEq q4&#8211;6h</b> <i>(the ER pills are giant)</i><br><u>IV</u> <b>10 mEq/hr</b> peripheral, <b>20 mEq/hr</b> central <b>on telemetry</b><br><i>DKA with K &lt;3.3: 20&#8211;40 mEq/hr</i></td>
+        </tr>
+        <tr>
+          <td class="lyte">Magnesium</td>
+          <td class="goal" data-label="Goal"><b>&#8805;1.7</b><br><i>(&#8805;2 if CAD or arrhythmia)</i></td>
+          <td data-label="Rule of thumb"><b>2 g raises Mg 0.2&#8211;0.5</b> <i>(transient)</i></td>
+          <td data-label="Route">IV over PO. Low Mg causes low K and low Ca. <b>AKI, eGFR &lt;30 or oliguria: about half-dose, recheck sooner</b></td>
+          <td data-label="Repletion"><u>PO</u> Mg oxide <b>400 mg TID for 1 day</b><br><u>IV</u> Mg sulfate <b>2 g</b></td>
+        </tr>
+        <tr>
+          <td class="lyte">Phosphorus</td>
+          <td class="goal" data-label="Goal">Replete if <b>&lt;2</b></td>
+          <td data-label="Rule of thumb">IV if &lt;1, or &lt;1.5 with symptoms <i>(weakness, muscle pain, respiratory failure, heart failure, altered mental status)</i></td>
+          <td data-label="Route">PO preferred. <b>IV phosphate binds calcium and can cause hypocalcemia. CKD: halve the dose</b></td>
+          <td data-label="Repletion"><u>PO</u> Phos-NaK or K-Phos Neutral <b>1 packet QID</b> <i>(NaK has 7 mEq K and 7 mEq Na; Neutral has 1 mEq K and 13 mEq Na)</i><br><u>IV</u> <b>15&#8211;45 mmol over 6 h</b> as Na-Phos <i>(1.3 mEq Na per mmol)</i> or K-Phos <i>(1.5 mEq K per mmol: 45 mmol is 67.5 mEq K, so run it over <b>&#8805;7 h</b> peripherally to stay at 10 mEq/hr)</i></td>
+        </tr>
+        <tr>
+          <td class="lyte">Calcium</td>
+          <td class="goal" data-label="Goal">Replete if symptoms, long QTc, Ca &lt;7.5, or iCa &lt;1.15</td>
+          <td data-label="Rule of thumb"><b>1 g gluconate raises Ca 0.5</b></td>
+          <td data-label="Route">PO over IV unless iCa &lt;1.0. Check phosphate first; tolerate a low iCa in tumor lysis <i>(calcium and phosphate precipitate)</i></td>
+          <td data-label="Repletion"><u>PO</u> Ca carbonate <b>1250 mg BID</b><br><u>IV</u> Ca gluconate <b>1&#8211;2 g</b><br><u>Code</u> CaCl&#8322; <b>0.5&#8211;1 g IV over 2&#8211;5 min</b>, may repeat</td>
+        </tr>
+        <tr>
+          <td class="lyte">Sodium</td>
+          <td class="goal" data-label="Goal">Low: <b>raise 4&#8211;6 per 24 h</b>, to &#8805;125<br>High: <b>lower 12 per 24 h</b></td>
+          <td data-label="Rule of thumb">Overcorrected: <b>up &gt;8 in 24 h or &gt;16 in 48 h</b> <i>(White Book p. 18; some say &gt;4&#8211;6 in 24 h if high risk of osmotic demyelination)</i>. Free water deficit (L) = (Na &#8722; goal Na) / 3</td>
+          <td data-label="Route">Low: by acuity, severity and cause. <b>Renal consult if 3% NaCl or a DDAVP clamp.</b> High: PO, tube feeds or IV</td>
+          <td data-label="Repletion"><u>Severe symptoms</u> <i>(seizure, altered mental status)</i> 3% NaCl <b>100 mL over 10 min</b>, up to 3 times until symptoms resolve or Na is up 5 <i>(max 8 per 24 h if Na &lt;120 or high demyelination risk, 10&#8211;12 if low risk; the White Book prints 8&#8211;10)</i><br><u>Na &lt;120, no symptoms</u> 3% NaCl, usually <b>15&#8211;30 mL/hr</b>, until &#8805;125<br><u>Na 120&#8211;134</u> treat the cause<br><u>High Na</u> free water deficit plus ongoing losses, by PO, tube feeds or D5W</td>
+        </tr>
+        </tbody>
+      </table></div>
+      <div class="wbbox">
+        <b class="t">Correcting calcium for albumin</b>
+        The White Book repletion table says to correct for albumin, but albumin-adjusted calcium agrees with ionized calcium <b>worse</b> than the unadjusted total, most of all when albumin is low. Use the <b>unadjusted total calcium</b>, or check an <b>ionized calcium</b> when it matters.
+      </div>
+      <p class="wbfoot">Source: MGH White Book, Nephrology: IV Fluids &amp; Electrolyte Repletion (Ginny Sun); Sodium Disorders (Dustin Shaw). Magnesium rise: the White Book prints 0.5; measured ICU rises are smaller and fade within hours, so recheck.</p>
+      </div></details>
+    </section>
+
+  <section class="sec" id="evidence"><div class="sechead"><h2>The evidence</h2></div><div id="sections"></div></section>
+
+  <section class="sec" id="more">
+    <details class="fold"><summary>Dosing rules</summary><div>
+      <div class="tablewrap"><table class="stack"><thead><tr><th>Rule</th><th>What was measured</th><th>Verdict</th></tr></thead><tbody id="dosingBody"></tbody></table></div>
+    </div></details>
+    <details class="fold"><summary>Protocols</summary><div>
+      <p style="margin-top:4px">Protocols get electrolytes replaced faster. None measured a patient outcome.</p>
+      <div class="tablewrap"><table class="stack">
+        <thead><tr><th>Study</th><th>Setting</th><th>What improved</th><th>Clinical outcome measured</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://pubmed.ncbi.nlm.nih.gov/15977686/">Hijazi 2005</a></td><td data-label="Setting">ICU, 87 patients</td><td data-label="What improved">Time to replacement fell from about 3 hours to about 20 minutes</td><td data-label="Clinical outcome measured">None</td></tr>
+          <tr><td><a href="https://pubmed.ncbi.nlm.nih.gov/19398203/">Kanji 2009</a></td><td data-label="Setting">ICU</td><td data-label="What improved">Missed phosphate doses fell from 100% to 64%</td><td data-label="Clinical outcome measured">None</td></tr>
+          <tr><td><a href="https://pubmed.ncbi.nlm.nih.gov/19969151/">Todd 2009</a></td><td data-label="Setting">Surgical ICU, nurse-driven</td><td data-label="What improved">Replacement given rose from 70% to 79%</td><td data-label="Clinical outcome measured">None</td></tr>
+          <tr><td><a href="https://pubmed.ncbi.nlm.nih.gov/23616673/">Couture 2013</a></td><td data-label="Setting">Cardiac surgery ICU, 627 patients</td><td data-label="What improved">Morning potassium in range, 66.1% versus 56.8%</td><td data-label="Clinical outcome measured">Arrhythmia counted for safety only; no difference</td></tr>
+          <tr><td><a href="https://pubmed.ncbi.nlm.nih.gov/27881698/">Pearson 2018</a></td><td data-label="Setting">Medical ICU</td><td data-label="What improved">Time to dose fell from 146 to 98 minutes</td><td data-label="Clinical outcome measured">None</td></tr>
+        </tbody></table></div>
+      
+      <div class="prose">
+        <p><b>Much of what protocols order is repletion of a normal value.</b> In one health system's ICUs, potassium, magnesium and calcium were “usually repleted within the institutional reference range”, with no effect on tachyarrhythmias and about $1.25 million spent on in-range doses (<a href="https://pubmed.ncbi.nlm.nih.gov/30093668/">Joseph 2018</a>). On general wards, 73% of potassium orders were IV, and 74% of those patients could have taken it by mouth (<a href="https://pubmed.ncbi.nlm.nih.gov/17257459/">Hemstreet 2006</a>).</p>
+        <p><b>Hospitals do not agree on the trigger.</b> Across 52 US hospitals, 70.1% of ICU patients received some supplement. The level at which half of patients were treated ranged from 3.3 to 3.9 mEq/L for potassium and from 1.5 to 2.1 mg/dL for magnesium (<a href="https://pubmed.ncbi.nlm.nih.gov/42391217/">Yarnell 2026</a>). A threshold that moves that much between hospitals is local custom.</p>
+        <p><b>Repletion is not free.</b> Each IV dose adds fluid, nursing time, a recheck lab and a chance of overshoot. Among patients treated for low phosphate, 8.7% overshot into hyperphosphatemia (<a href="https://pubmed.ncbi.nlm.nih.gov/40263430/">Bachmann 2025</a>).</p>
+      </div>
+    
+    </div></details>
+    <details class="fold"><summary>Sources</summary><div>
+      <ul class="sources" id="sourceList"></ul>
+    </div></details>
+    <p class="fine" style="margin-top:14px">Checked 13 Dec 2026. Not a protocol.</p>
+  </section>
+</main>
+<script>
+const GRADES = {
+  trial: { name: "Trial", pips: 3, color: "var(--g-trial)", key: "A randomized trial tested the threshold, or tested repletion itself." },
+  obs:   { name: "Observational", pips: 2, color: "var(--g-obs)", key: "Cohort data link a level to an outcome. This cannot show that repleting helps." },
+  phys:  { name: "Physiology", pips: 1, color: "var(--g-phys)", key: "Mechanism, case series, or a small study with no clinical outcome." },
+  vibes: { name: "Vibes", pips: 0, color: "var(--g-vibes)", key: "Habit, expert consensus or a protocol default with no outcome data." }
+};
+const DIRS = { for: "supports it", against: "against it", neutral: "no difference found", mixed: "studies conflict", untested: "never tested" };
+const P = "https://pubmed.ncbi.nlm.nih.gov/";
+const PMC = "https://pmc.ncbi.nlm.nih.gov/articles/";
+
+const LYTES = [
+  { id: "potassium", k: "k", name: "Potassium", habit: "Keep K above 4.",
+    truth: "Tested once, after bypass surgery: waiting until 3.6 was as good as topping up to 4.5. Replete below 3.5, and by mouth works.",
+    sub: "The one large randomized trial of an inpatient potassium threshold found that waiting until 3.6 mEq/L was as good as topping up to 4.5. “Keep K above 4” has never been tested in a trial on a general medical or surgical ward.",
+    judg: "Replete below 3.5, by mouth if the gut works. Aim for 4.0 only where expert opinion still asks for it: active ventricular arrhythmia, a long QT, or digoxin. An asymptomatic 3.7 in a general surgery patient needs nothing." },
+  { id: "magnesium", k: "mg", name: "Magnesium", habit: "Keep Mg above 2.",
+    truth: "Never tested in a trial. Across 171,727 ICU admissions, patients just under the cutoff got more magnesium and had the same arrhythmia rate.",
+    sub: "No randomized trial has repleted magnesium to a target and shown a benefit. The best data, from protocol cutoffs used as natural experiments, show more magnesium given and no change in arrhythmia. Magnesium does work as a drug for torsades and fast AF, at any serum level.",
+    judg: "Use IV magnesium as a drug for torsades, and consider it for fast AF. Replete a level below the lab's lower limit (usually 1.6 to 1.8 mg/dL), sooner if potassium or calcium will not correct, or with an arrhythmia or stoma losses. A magnesium of 1.8 in a stable patient needs nothing." },
+  { id: "phosphate", k: "phos", name: "Phosphate", habit: "Replete anything under 2.5.",
+    truth: "No trial of treating versus not treating. Treat below 1.0 or with weakness. In refeeding, slowing the feeds is the part with trial support.",
+    sub: "No randomized trial has compared treating with not treating hypophosphatemia on a clinical outcome, so every phosphate threshold rests on physiology or habit. Two systematic reviews say so directly.",
+    judg: "Treat below 1.0 mg/dL, treat anyone weak or failing to wean from the ventilator, and in a refeeding patient slow the feeds as well. Between 1.0 and 2.0 mg/dL, enteral phosphate is enough if the gut works. An asymptomatic 2.2 mg/dL needs nothing." },
+  { id: "calcium", k: "ca", name: "Calcium", habit: "Correct for albumin, then replete.",
+    truth: "The correction formula hides true hypocalcemia, and in sepsis calcium tracks with harm. The trial-backed use is calcium plus vitamin D after thyroidectomy.",
+    sub: "The only calcium practice with randomized support is preventing symptoms after thyroidectomy. Everywhere else, treating a low number is untested, and in sepsis several cohorts point toward harm.",
+    judg: "Ignore the corrected calcium. Treat symptoms, a severe level, and a bleeding patient on a transfusion protocol whose ionized calcium is below 0.9 mmol/L, without overshooting. After total thyroidectomy, your service's calcium protocol has real trials behind it. Do not chase a mildly low ionized calcium in a septic patient." }
+];
+
+const SITS = [
+  { id: "any-ward-patient", k: "ward", name: "Any ward patient", sub: "The everyday morning-labs questions: mild lows, the K 4 and Mg 2 targets, oral versus IV." },
+  { id: "abdominal-surgery", k: "abd", name: "Abdominal surgery", sub: "Ileus, liver resection, and high-output stomas." },
+  { id: "after-heart-surgery", k: "cardsurg", name: "After heart surgery", sub: "Preventing postoperative atrial fibrillation is the reason most cardiac units run high targets." },
+  { id: "lung-and-esophageal-surgery", k: "thoracic", name: "Lung and esophageal surgery", sub: "Atrial fibrillation prevention after noncardiac thoracic surgery." },
+  { id: "thyroid-and-parathyroid-surgery", k: "endo", name: "Thyroid and parathyroid surgery", sub: "Postoperative hypocalcemia, and the one calcium practice with trial support." },
+  { id: "trauma-and-massive-transfusion", k: "trauma", name: "Trauma and massive transfusion", sub: "Citrate in blood products binds calcium. Both low and high ionized calcium track with death." },
+  { id: "refeeding-and-nutrition", k: "nutrition", name: "Refeeding and nutrition support", sub: "Starting feeds or TPN in a malnourished patient." },
+  { id: "icu-and-sepsis", k: "icu", name: "ICU and sepsis", sub: "Where most of the data come from, and where protocols drive most repletion." },
+  { id: "mi-heart-failure-arrhythmia", k: "cards", name: "MI, heart failure and arrhythmia", sub: "Where the K 4 and Mg 2 targets started." },
+  { id: "dka", k: "dka", name: "DKA", sub: "Potassium before insulin, and whether to give phosphate." }
+];
+
+const PRACTICES = [
+/* ---------- Potassium ---------- */
+{ l: "k", s: ["cardsurg"], g: "trial", d: "against",
+  h: "Keep K at 4.5 or above after heart surgery to prevent atrial fibrillation",
+  v: "Waiting until potassium fell below 3.6 was just as good, with far fewer doses.",
+  sum: "TIGHT K randomized 1,690 bypass patients to supplementation below 4.5 or only below 3.6 mEq/L. New atrial fibrillation was 26.2% versus 27.8%, which met non-inferiority. The lower threshold meant a median of 0 doses instead of 7 and saved about $112 per patient. Six-month deaths were 9 versus 10.",
+  st: [
+    { c: "O'Brien, JAMA 2024 (TIGHT K)", u: P + "39215972/", t: "Open-label non-inferiority trial at 23 UK and German centers; isolated bypass surgery, no prior atrial arrhythmia. New AF 26.2% (tight) versus 27.8% (relaxed); difference 1.7 points, 95% CI -2.6 to 5.9, against a 10-point margin. No difference in other arrhythmias, mortality or length of stay." },
+    { c: "Campbell, JAMA 2026 (TIGHT K at 6 months)", u: PMC + "PMC13122493/", t: "Deaths 9 (1.1%) versus 10 (1.2%); stroke and quality of life similar. Events were self-reported." },
+    { c: "Lancaster, Ann Thorac Surg 2016", u: P + "27596917/", t: "Retrospective, 2,041 cardiac surgery patients. Potassium supplementation did not reduce AF (37% versus 37%). At the moment AF began, those patients had slightly higher potassium (4.30 versus 4.21), not lower." }
+  ] },
+{ l: "k", s: ["cards"], g: "obs", d: "against",
+  h: "Keep K above 4.0 in acute MI",
+  v: "The rule predates reperfusion. Modern cohort data put the lowest mortality at 3.5 to 4.5 and show harm above 4.5.",
+  sum: "The rule traces to a 1983 cohort in which ventricular fibrillation was 17.2% with potassium of 3.5 or lower versus 7.4%. The 2004 STEMI guideline endorsed above 4.0 as expert opinion (Class IIa, Level C), and only after VF or polymorphic VT. In 38,689 MI patients, mortality was lowest at 3.5 to 4.5 and doubled at 4.5 to 5.0 (10.0% versus 4.8%). A 2026 Things We Do for No Reason article concludes a goal above 3.5 is enough.",
+  st: [
+    { c: "Nordrehaug, Br Heart J 1983", u: P + "6651995/", t: "Cohort of 1,074 MI patients before beta-blockers and reperfusion. VF in 17.2% of 122 hypokalemic patients versus 7.4% of the rest. Not randomized." },
+    { c: "Antman, JACC 2004 (ACC/AHA STEMI guideline)", u: "https://www.jacc.org/doi/full/10.1016/j.jacc.2004.07.002", t: "“It is reasonable to correct electrolyte and acid-base disturbances (potassium greater than 4.0 mEq/L and magnesium greater than 2.0 mg/dL) to prevent recurrent episodes of VF once an initial episode of VF has been treated.” Class IIa, Level of Evidence C." },
+    { c: "Macdonald, JACC 2004", u: "https://www.jacc.org/doi/10.1016/j.jacc.2003.06.021", t: "Narrative review that recommends 4.5 to 5.5 mmol/L in MI and heart failure. No trial data; the authors note adrenaline as a possible confounder." },
+    { c: "Goyal, JAMA 2012", u: P + "22235086/", t: "Retrospective cohort, 38,689 MI patients at 67 US hospitals. Mortality 4.8% at 3.5 to under 4.0, 5.0% at 4.0 to under 4.5, and 10.0% at 4.5 to under 5.0 (adjusted OR 1.99). VF or arrest rose only below 3.0 and at 5.0 or above." },
+    { c: "Rizk, J Hosp Med 2026 (Things We Do for No Reason)", u: P + "41051201/", t: "On routine replacement to 4.0 or above in MI: a goal above 3.5 “likely coincides with the lowest risk of mortality”; individualize." }
+  ] },
+{ l: "k", s: ["cards"], g: "obs", d: "neutral",
+  h: "Keep K above 4.0 in heart failure inpatients",
+  v: "In acute heart failure admissions, a mean potassium below 4.0 did no worse than 4.0 to 4.5.",
+  sum: "Outpatients with chronic heart failure do best at 4.2 to 4.7 mmol/L. That finding does not carry over to inpatient repletion: in 4,995 acute heart failure admissions with normal potassium on arrival, a mean level below 4.0 had outcomes similar to 4.0 to 4.5, and levels above 4.5 came with a longer stay.",
+  st: [
+    { c: "Aldahl, Eur Heart J 2017", u: P + "29019614/", t: "Danish registries, 19,549 chronic heart failure outpatients. Lowest 90-day mortality at 4.2 to 4.4 (5.0%); 3.5 to 3.8 carried 8.0% (adjusted HR 1.62) and 4.8 to 5.0 carried 7.9% (HR 1.34)." },
+    { c: "O'Sullivan, J Hosp Med 2019", u: P + "31339844/", t: "4,995 acute heart failure admissions. Mean potassium under 4.0 versus 4.0 to 4.5: similar outcomes. Above 4.5: stay 0.6 days longer, mortality OR 1.51 (0.97 to 2.36)." }
+  ] },
+{ l: "k", s: ["cards"], g: "trial", d: "for",
+  h: "Push K to 4.5 to 5.0 in patients at high risk of ventricular arrhythmia",
+  v: "It helped outpatients with a defibrillator over three years. That is not evidence for IV boluses on the ward.",
+  sum: "POTCAST randomized 1,200 outpatients with an ICD and a potassium of 4.3 or lower. Raising it with supplements, a mineralocorticoid antagonist, or both cut a composite of ventricular tachycardia, ICD therapy, hospitalization and death from 29.2% to 22.7%. Part of the effect may be the drug and not the number.",
+  st: [
+    { c: "Jøns, NEJM 2025 (POTCAST)", u: P + "40879429/", t: "Open-label trial in Denmark, median follow-up 39.6 months. Primary composite 22.7% versus 29.2%, HR 0.76 (0.61 to 0.95). Hospitalization for high or low potassium was similar in both groups." }
+  ] },
+{ l: "k", s: ["icu"], g: "obs", d: "neutral",
+  h: "Replete a K of 3.5 to 4.0 in the ICU",
+  v: "Patients just under 4.0 got much more potassium and had the same outcomes.",
+  sum: "Across 190,490 ICU patients, crossing below 4.0 raised the chance of repletion by 36 percentage points and changed no measured outcome. In a second cohort, mortality was lowest at a mean potassium just above 3.5 to 4.0.",
+  st: [
+    { c: "Bosch, Ann Am Thorac Soc 2024", u: P + "38134433/", t: "Regression discontinuity across 88 ICUs. Crossing below 3.5 raised repletion by 39.1 points and below 4.0 by 36.4 points, with “no change in other outcomes”." },
+    { c: "Engelhardt, Ann Intensive Care 2019", u: P + "31486927/", t: "53,248 ICU patients. Lowest mortality (3.7%) at mean potassium above 3.5 to 4.0. Supplementation in the 3.5 to 4.5 range tracked with higher mortality, which is confounded by who gets treated." }
+  ] },
+{ l: "k", s: ["ward"], g: "vibes", d: "untested",
+  h: "Replete mild hypokalemia (3.0 to 3.5) on the ward",
+  v: "Reasonable, but 3.5 is the lab's reference limit, not a tested number.",
+  sum: "No randomized trial has tested repleting mild hypokalemia, or repleting to 4.0, in general medical or noncardiac surgical ward patients. Risk does rise below 3.5 in cohorts, so treating is sensible. Low preoperative potassium tracks with longer stay after noncardiac surgery, which is association only.",
+  st: [
+    { c: "Patel, Nephron 2026", u: P + "42054255/", t: "12,574 noncardiac surgery patients. Preoperative potassium of 3.5 or lower was associated with longer stay and sepsis. Association only." }
+  ] },
+{ l: "k", s: ["ward"], g: "phys", d: "for",
+  h: "Replete urgently below 3.0, or with weakness, ECG changes or arrhythmia",
+  v: "Treat. No trial exists and none would be ethical.",
+  sum: "The case rests on physiology and on cohort data. In 38,689 MI patients, ventricular fibrillation and cardiac arrest rose only below 3.0 and at 5.0 or above.",
+  st: [
+    { c: "Goyal, JAMA 2012", u: P + "22235086/", t: "VF or cardiac arrest was higher only at potassium below 3.0 and at 5.0 or above." }
+  ] },
+{ l: "k", s: ["abd"], g: "vibes", d: "untested",
+  h: "Replete potassium to prevent or shorten postoperative ileus",
+  v: "No trial has tested it, and the better cohorts do not find potassium among the predictors of ileus.",
+  sum: "Small retrospective series link low potassium to slower bowel recovery. Two prospective colorectal cohorts and a meta-analysis of 29,736 patients did not find potassium among the independent predictors, and in one of them day-3 potassium was higher in the prolonged-ileus group. The only randomized study tested a whole care bundle.",
+  st: [
+    { c: "Vather, Surgery 2015", u: P + "25724094/", t: "Prospective, 327 colorectal patients, 92 variables. Potassium was not an independent predictor of prolonged ileus." },
+    { c: "Penfold, Physiol Rep 2021", u: P + "33527737/", t: "Prospective, 327 colorectal patients. Day-3 potassium was higher in the prolonged-ileus group; low sodium and chloride were the associated abnormalities." },
+    { c: "Quiroga-Centeno, World J Surg 2020", u: P + "31912254/", t: "Meta-analysis, 29,736 patients. Potassium was not among the significant risk factors." },
+    { c: "Zhu, BMC Gastroenterol 2018", u: P + "30340534/", t: "Retrospective, 108 laparoscopic colorectal patients. Low potassium tracked with a longer time to first stool." },
+    { c: "Lu, Curr Ther Res 2013", u: P + "24384576/", t: "Randomized, 104 open abdominal operations. A bundled monitoring pathway that started before admission gave earlier bowel function. Not a test of repletion alone." }
+  ] },
+{ l: "k", s: ["ward"], g: "phys", d: "for",
+  h: "Give magnesium when hypokalemia will not correct",
+  v: "The mechanism is solid. The one small trial improved potassium balance, not the serum level.",
+  sum: "Low intracellular magnesium opens the kidney's potassium channel and wastes potassium. About 40% of potassium-depleted patients are also magnesium-depleted. In 32 hypokalemic surgical ICU patients, magnesium turned potassium balance positive (+72 versus -74 mmol over 48 hours) without changing the serum level.",
+  st: [
+    { c: "Huang, J Am Soc Nephrol 2007", u: P + "17804670/", t: "Mechanism review: magnesium deficiency releases inhibition of the ROMK channel. Deficiency alone does not always cause hypokalemia; it needs increased distal sodium delivery or aldosterone." },
+    { c: "Hamill-Ruth, Crit Care Med 1996", u: P + "8565536/", t: "Double-blind trial, 32 surgical ICU patients, magnesium 2 g every 6 hours for 8 doses versus placebo. Serum potassium the same; total potassium given 245 versus 344 mmol (p = 0.06)." },
+    { c: "Whang, Arch Intern Med 1992", u: P + "1728927/", t: "Review: magnesium deficiency in 38 to 42% of potassium-depleted patients." }
+  ] },
+{ l: "k", s: ["dka"], g: "phys", d: "for",
+  h: "In DKA, hold insulin until K is above 3.5",
+  v: "Sound physiology, since insulin drives potassium into cells. The citation behind it is one case report.",
+  sum: "The 2024 ADA report says to start potassium at 10 mmol/h and delay insulin until the level is above 3.5 mmol/L. It cites a single case report and describes its own advice as largely consensus. The older number was 3.3; the current report says 3.5.",
+  st: [
+    { c: "Umpierrez, Diabetes Care 2024 (ADA consensus report)", u: PMC + "PMC11272983/", t: "Recommendations “are largely based on consensus and opinion rather than rigorous outcomes research”. No evidence grades are given." },
+    { c: "Murthy, Endocr Pract 2005", u: P + "16191494/", t: "The cited source: a case report of one patient with a potassium of 1.9." }
+  ] },
+{ l: "k", s: ["ward"], g: "obs", d: "against",
+  h: "IV potassium works better than oral",
+  v: "The rise per dose is the same by either route.",
+  sum: "In 142 adult ICU patients, 20 mmol raised potassium by 0.27 mmol/L enterally and 0.25 by IV. The only randomized comparison is in 41 children after heart surgery, with the same result. On general wards, 73% of potassium orders were IV, and 74% of those patients could have taken it by mouth.",
+  st: [
+    { c: "DeCarolis, Intensive Crit Care Nurs 2016", u: P + "26869280/", t: "Cross-sectional, 278 doses in 142 VA ICU patients. Rise per 20 mmol 0.25 IV versus 0.27 enteral (p = 0.73). Not randomized." },
+    { c: "Rehman Siddiqui, BMJ Open 2017 (EIPS)", u: P + "28495809/", t: "Randomized, 41 children after cardiac surgery. Change 0.86 enteral versus 0.82 IV mmol/L (p = 0.86)." },
+    { c: "Hemstreet, Curr Med Res Opin 2006", u: P + "17257459/", t: "134 potassium orders in general inpatients. 73% were IV; 85% of those were for normal potassium or mild-to-moderate hypokalemia." }
+  ] },
+
+/* ---------- Magnesium ---------- */
+{ l: "mg", s: ["ward", "icu"], g: "obs", d: "neutral",
+  h: "Keep magnesium above 2.0 mg/dL to prevent arrhythmia",
+  v: "Never tested in a trial. Patients just under the cutoff got more magnesium and had the same arrhythmia rate.",
+  sum: "The number entered practice through the 2004 STEMI guideline, as expert opinion for patients who had already had VF. Across 171,727 ICU admissions, falling just below a protocol cutoff of 1.6 to 2.0 mg/dL meant more magnesium and no change in tachyarrhythmia, hypotension or death. In 65,974 hospital admissions, mortality was lowest at 1.7 to 1.89 mg/dL, and levels of 2.3 or above predicted worse outcomes.",
+  st: [
+    { c: "Goulden, JAMA Intern Med 2026", u: P + "41359319/", t: "Regression discontinuity, 93 ICUs. Magnesium given at cutoffs of 1.6 to 2.0 mg/dL: tachyarrhythmia risk difference 0.1% (-4.2 to 6.9); no effect on hypotension or death." },
+    { c: "Yarnell, Crit Care Med 2026", u: P + "41612529/", t: "4,198 patients around a protocol threshold of 2.3 mg/dL at 5 Ontario hospitals. AF or flutter 16.6% versus 18.3%; a 1.6-point reduction with an interval that crossed zero." },
+    { c: "Wilson, Sci Rep 2022", u: P + "36261592/", t: "Instrumental-variable analysis of 9,114 supplementation opportunities. A 3% relative reduction in AF (p = 0.03)." },
+    { c: "Cheungpasitporn, Mayo Clin Proc 2015", u: P + "26250725/", t: "65,974 admissions. Lowest mortality at 1.7 to 1.89 mg/dL. High magnesium was a stronger predictor of bad outcomes than low magnesium." },
+    { c: "Upala, QJM 2016", u: P + "27016536/", t: "Meta-analysis of 6 ICU studies, 1,550 patients. Low magnesium carried a mortality risk ratio of 1.90 (1.48 to 2.44). Association only." },
+    { c: "Vesterlund, Acta Anaesthesiol Scand 2023", u: P + "36562170/", t: "Systematic review: only 3 ICU trials of magnesium supplementation (235 patients), none at low risk of bias." },
+    { c: "Antman, JACC 2004 (ACC/AHA STEMI guideline)", u: "https://www.jacc.org/doi/full/10.1016/j.jacc.2004.07.002", t: "Source of “magnesium greater than 2.0 mg/dL”: Class IIa, Level of Evidence C, to prevent recurrent VF." }
+  ] },
+{ l: "mg", s: ["cards"], g: "phys", d: "for",
+  h: "Magnesium for torsades de pointes",
+  v: "Give 2 g IV whatever the level. It works as a drug, not as repletion.",
+  sum: "The evidence is one uncontrolled series of 12 patients. A 2 g bolus stopped torsades in 9, and a second bolus stopped it in the other 3. Magnesium had been measured beforehand in 8 of them and was normal in all 8. The AHA statement recommends 2 g IV first, regardless of the serum level.",
+  st: [
+    { c: "Tzivoni, Circulation 1988", u: P + "3338130/", t: "Case series, 12 consecutive patients over 4 years. Torsades stopped within 1 to 5 minutes in 9. The QT interval did not change. Five patients with polymorphic VT and a normal QT did not respond." },
+    { c: "Drew, Circulation 2010 (AHA/ACCF statement)", u: PMC + "PMC3056123/", t: "Magnesium sulfate 2 g IV first-line “irrespective of the serum magnesium level” (Class IIa, Level B)." }
+  ] },
+{ l: "mg", s: ["cards", "ward"], g: "vibes", d: "untested",
+  h: "Keep K and Mg high-normal in patients on QT-prolonging drugs",
+  v: "Expert advice with no magnesium number attached and no outcome data.",
+  sum: "The AHA statement says normal potassium and magnesium “should be maintained aggressively” in at-risk inpatients. It gives no numeric magnesium target. Pushing potassium to 4.5 to 5 is offered only for patients who already have torsades, with the comment that “there is little evidence to support this practice”.",
+  st: [
+    { c: "Drew, Circulation 2010 (AHA/ACCF statement)", u: PMC + "PMC3056123/", t: "Potassium 4.5 to 5 mmol/L: Class IIb, Level of Evidence C. Low magnesium as a risk factor rests on tissue, animal and case-level references, not outcome trials." }
+  ] },
+{ l: "mg", s: ["cardsurg"], g: "trial", d: "mixed",
+  h: "Prophylactic magnesium after heart surgery to prevent atrial fibrillation",
+  v: "Small trials say yes. The large blinded trials say no, and guidelines back beta-blockers and amiodarone.",
+  sum: "Early meta-analyses found AF falling from 28% to 18%. Restricted to double-blind trials, the effect disappears (odds ratio 0.94). The largest trial, 927 patients on a beta-blocker protocol, found no difference. A 2026 trial that infused magnesium to a target of 3.6 to 4.9 mg/dL stopped for futility with more AF in the magnesium arm (37.9% versus 28.6%). The 2023 ACC/AHA guideline does not list magnesium for prevention.",
+  st: [
+    { c: "Miller, Heart 2005", u: P + "15831645/", t: "Meta-analysis, 20 trials, 2,490 patients. AF 28% to 18%, OR 0.54. No effect on length of stay or mortality." },
+    { c: "Cook, Circulation 2009", u: P + "19752363/", t: "Double-blind trial, 927 patients on protocolized beta-blockade. AF 26.4% versus 24.3%." },
+    { c: "De Oliveira, J Cardiothorac Vasc Anesth 2012", u: P + "22560953/", t: "20 studies, 3,696 patients. Low-quality trials OR 0.47; higher-quality trials OR 0.85 (0.66 to 1.11), not significant." },
+    { c: "Cook, Ann Thorac Surg 2013", u: P + "23141526/", t: "Five double-blind intention-to-treat trials: OR 0.94 (p = 0.77). Funnel plot shows small-study bias." },
+    { c: "Ghazizadeh, Heart Int 2025", u: P + "40708765/", t: "24 trials, 3,373 patients: RR 0.55, low certainty. Its search closed before the POMPAE trial." },
+    { c: "Meerman, Crit Care Med 2026 (POMPAE)", u: P + "42206948/", t: "265 patients, infusion targeting 1.5 to 2.0 mmol/L, stopped for futility. AF 37.9% versus 28.6%, RR 1.29 (0.92 to 1.80)." },
+    { c: "Lancaster, Ann Thorac Surg 2016", u: P + "27596917/", t: "Retrospective, 2,041 patients. Magnesium supplementation tracked with more AF (47% versus 36%)." },
+    { c: "Joglar, Circulation 2023 (ACC/AHA AF guideline)", u: PMC + "PMC11095842/", t: "Prevention recommendations are beta-blockers or amiodarone, and posterior pericardiotomy (both 2a). Magnesium is not mentioned for prevention." }
+  ] },
+{ l: "mg", s: ["thoracic"], g: "trial", d: "for",
+  h: "Magnesium to prevent AF after lung or esophageal surgery",
+  v: "One unblinded trial from 1996. The guideline rates it “may be considered” when magnesium is low.",
+  sum: "The AATS guideline says IV magnesium may be considered when the level is low or depletion is suspected (Class IIb, Level C). The basis is one unblinded trial of 200 patients, where atrial arrhythmias were 10.7% versus 26.7% and some controls received digoxin. Pooled trials outside cardiac surgery are not significant.",
+  st: [
+    { c: "Frendl, J Thorac Cardiovasc Surg 2014 (AATS guideline)", u: PMC + "PMC4454633/", t: "Recommendation 4.1.2, Class IIb, Level of Evidence C." },
+    { c: "Terzi, Thorac Cardiovasc Surg 1996", u: P + "9021907/", t: "Unblinded trial, 200 patients. Atrial tachyarrhythmias 10 of 93 versus 27 of 101 (p = 0.008)." },
+    { c: "Curran, PLoS One 2023", u: P + "37883337/", t: "Magnesium prophylaxis outside cardiac surgery: 4 trials, 4,654 patients, OR 0.72 (0.48 to 1.09)." }
+  ] },
+{ l: "mg", s: ["cards"], g: "trial", d: "against",
+  h: "Magnesium in acute MI",
+  v: "Two very large trials found no mortality benefit.",
+  sum: "MAGIC gave 6,213 STEMI patients magnesium or placebo: 30-day mortality was 15.3% versus 15.2%. ISIS-4, with 58,050 patients, also found no benefit.",
+  st: [
+    { c: "MAGIC investigators, Lancet 2002", u: P + "12401244/", t: "Double-blind, 2 g bolus then 17 g over 24 hours. Deaths 475 versus 472, OR 1.0 (0.9 to 1.2)." },
+    { c: "ISIS-4, Lancet 1995", u: P + "7661937/", t: "58,050 patients, open control. A later review reports 5-week mortality of 7.64% with magnesium versus 7.24%." }
+  ] },
+{ l: "mg", s: ["cards", "icu"], g: "trial", d: "for",
+  h: "IV magnesium for fast atrial fibrillation",
+  v: "Added to rate-control drugs, it improves rate control. This is a drug effect, not repletion.",
+  sum: "In 450 emergency patients, adding 4.5 g of magnesium to usual drugs raised the 4-hour response rate by 20.5 points over placebo; 9 g added side effects without more benefit. Across 6 trials, rate control was 63% versus 40%. The 2023 ACC/AHA guideline rates it 2a.",
+  st: [
+    { c: "Bouida, Acad Emerg Med 2019 (LOMAGHI)", u: P + "30025177/", t: "Randomized, 450 patients. Four-hour response +20.5 points with 4.5 g and +15.8 points with 9 g versus placebo." },
+    { c: "Ramesh, J Cardiol 2021", u: P + "34162502/", t: "Meta-analysis, 6 trials, 745 patients. Rate control 63% versus 40% (OR 2.49); conversion to sinus rhythm 21% versus 14%." }
+  ] },
+{ l: "mg", s: ["ward"], g: "phys", d: "against",
+  h: "A normal serum magnesium rules out depletion",
+  v: "About 0.3% of body magnesium is in serum, so the level is a rough guide in both directions.",
+  sum: "Cell magnesium can be low while the serum level is normal. In critically ill patients who retained a magnesium load (the functional test for depletion), only 2 of 12 had a low serum level. This is why a normal level does not exclude magnesium-driven potassium wasting.",
+  st: [
+    { c: "Hansen, J Intensive Care 2018", u: PMC + "PMC5872533/", t: "Review of magnesium measurement in critical illness, including the loading-test data." }
+  ] },
+{ l: "mg", s: ["abd"], g: "vibes", d: "untested",
+  h: "Magnesium for a high-output stoma or short bowel",
+  v: "Expert guidance only: fix salt and water first, then oral magnesium oxide at night.",
+  sum: "Sodium depletion raises aldosterone, which wastes magnesium, so the British guideline corrects water and sodium first. It then gives oral magnesium oxide 12 to 24 mmol daily, with IV or subcutaneous magnesium if that fails. All of this is graded C, meaning expert opinion.",
+  st: [
+    { c: "Nightingale, Gut 2006 (BSG short bowel guideline)", u: PMC + "PMC2806687/", t: "Correct water and sodium depletion first. Oral magnesium oxide 12 mmol at night, up to 24 mmol daily; reduce dietary fat; consider 1-alpha vitamin D. Grade C throughout." }
+  ] },
+{ l: "mg", s: ["ward"], g: "obs", d: "mixed",
+  h: "Oral magnesium versus IV",
+  v: "Oral oxide raises the level about 0.1 mg/dL. IV raises it more, but most of the dose is in the urine by the next day.",
+  sum: "Magnesium oxide is about 4% absorbed, and absorption falls as the dose rises. In cardiovascular inpatients, 800 to 1,600 mg of oxide gave a median rise of 0.1 mg/dL, with no more bowel movements than IV. After a 5 g IV bolus in patients with normal kidneys, 95.5% of the dose was excreted within 12 hours.",
+  st: [
+    { c: "Reed, Am J Health Syst Pharm 2012", u: P + "22761075/", t: "Retrospective, 188 IV and 164 oral courses. Oral oxide: median rise 0.1 mg/dL from a baseline of 1.4 to 1.8. Bowel-movement counts did not differ." },
+    { c: "Firoz, Magnes Res 2001", u: P + "11794633/", t: "Magnesium oxide about 4% absorbed; chloride, lactate and aspartate higher." },
+    { c: "Fine, J Clin Invest 1991", u: P + "1864954/", t: "Fractional absorption falls from 65% at the lowest intake to 11% at the highest." },
+    { c: "Biesenbach, 2018", u: P + "29169799/", t: "Cardiac surgery patients with normal kidneys. After 20 mmol over 1 hour, serum magnesium rose from 2.5 to 4.2 mg/dL and was back to 2.8 by 12 hours; 95.5% of the dose was in the urine." }
+  ] },
+
+/* ---------- Phosphate ---------- */
+{ l: "phos", s: ["ward", "icu"], g: "phys", d: "for",
+  h: "Treat severe (below 1.0 mg/dL) or symptomatic hypophosphatemia",
+  v: "Treat. The basis is case reports and small before-and-after studies of muscle and heart function.",
+  sum: "In 8 ventilated patients with a mean phosphate of 1.7 mg/dL, 10 mmol IV raised diaphragm pressure from 9.75 to 17.25 cm H2O, with no control group and no weaning outcome. Similar small studies show better heart contractility after repletion. A critical care review calls causality “not well documented”.",
+  st: [
+    { c: "Aubier, N Engl J Med 1985", u: P + "3860734/", t: "Uncontrolled, 8 ventilated patients. Transdiaphragmatic pressure 9.75 to 17.25 cm H2O after 10 mmol over 4 hours." },
+    { c: "O'Connor, N Engl J Med 1977", u: P + "904668/", t: "Seven severely hypophosphatemic patients; left ventricular stroke work improved after repletion." },
+    { c: "Gravelyn, Am J Med 1988", u: P + "3364446/", t: "16 of 23 inpatients with phosphate below 2.5 mg/dL had respiratory muscle weakness versus 0 of 11 controls; it improved with repletion." },
+    { c: "Geerse, Crit Care 2010", u: PMC + "PMC2945130/", t: "Review: heart failure is described in case reports, causality is not well documented, and no randomized evidence shows that correcting asymptomatic patients helps." },
+    { c: "Amanzadeh, Nat Clin Pract Nephrol 2006", u: P + "16932412/", t: "Review: outside ventilated patients there is little evidence that moderate hypophosphatemia has clinical consequences; severe hypophosphatemia should be treated." }
+  ] },
+{ l: "phos", s: ["icu", "ward"], g: "obs", d: "neutral",
+  h: "Replete mild or moderate hypophosphatemia (1.0 to 2.5 mg/dL)",
+  v: "No trial. In the best observational analysis, early repletion changed nothing except the rate of overshoot.",
+  sum: "Two systematic reviews found no trial that reported mortality. A target trial emulation of 14,823 ICU patients below 2.5 mg/dL found that repletion within 12 hours changed neither ventilator-free days nor mortality, and raised the odds of hyperphosphatemia. Pooled cohorts show no significant link between low phosphate and death, although one very large cohort does.",
+  st: [
+    { c: "Lin, Respir Med 2026", u: P + "43072570/", t: "Target trial emulation in MIMIC-IV, 14,823 patients. Ventilator-free days difference -0.12 (-0.43 to 0.18); no change in mortality; hyperphosphatemia OR 1.35." },
+    { c: "Reintam Blaser, Clin Nutr 2021", u: P + "33268142/", t: "Systematic review: “insufficient evidence regarding the optimal threshold” for treatment." },
+    { c: "Vesterlund, Acta Anaesthesiol Scand 2023", u: "https://onlinelibrary.wiley.com/doi/full/10.1111/aas.14186", t: "Systematic review of trials: “No trials assessed the effects of phosphate supplementation on mortality.”" },
+    { c: "Sin, J Intensive Care Med 2021", u: P + "32783487/", t: "Meta-analysis, 12 studies, 7,626 patients. Mortality RR 1.13 (0.98 to 1.31); ICU stay 2.2 days longer." },
+    { c: "Attokaran, Anaesth Crit Care Pain Med 2024", u: P + "39089453/", t: "68,699 ICU patients. Adjusted 90-day mortality OR 1.24 for 0.9 to 1.5 mg/dL and 1.49 below 0.9 mg/dL." },
+    { c: "Suzuki, J Crit Care 2013", u: P + "23265292/", t: "2,730 patients. Not an independent predictor of ICU mortality (adjusted OR 0.86)." }
+  ] },
+{ l: "phos", s: ["nutrition", "icu"], g: "trial", d: "for",
+  h: "In refeeding, cut the calories when phosphate falls",
+  v: "The one trial supports slowing the feeds. Both arms got phosphate, so it says nothing about phosphate alone.",
+  sum: "Doig randomized 339 ICU patients whose phosphate fell below 2.0 mg/dL after feeding started. Calorie restriction did not change the primary outcome (p = 0.19), but 60-day survival was 91% versus 78% (p = 0.002). A later analysis suggests the size of the fall matters more than the absolute level.",
+  st: [
+    { c: "Doig, Lancet Respir Med 2015", u: P + "26597128/", t: "Randomized, 13 ICUs. Days alive after ICU discharge 44.8 versus 39.9 (p = 0.19). Alive at day 60: 149 of 164 versus 128 of 163." },
+    { c: "Lauwers, Crit Care 2025", u: P + "39875953/", t: "Secondary analysis of EPaNIC, 3,520 patients. A fall of more than 0.5 mg/dL, not an absolute level below 2.0, identified patients harmed by early parenteral nutrition." }
+  ] },
+{ l: "phos", s: ["nutrition"], g: "vibes", d: "untested",
+  h: "Refeeding risk criteria and starting rates (ASPEN, NICE)",
+  v: "Consensus. The guidelines say so themselves.",
+  sum: "ASPEN 2020 defines refeeding syndrome by a 10% or greater fall in phosphate, potassium or magnesium within 5 days of starting calories, and advises starting at 10 to 20 kcal/kg. It states its recommendations “have not been tested in randomized studies”. NICE advice is expert opinion and case series.",
+  st: [
+    { c: "da Silva, Nutr Clin Pract 2020 (ASPEN consensus)", u: P + "32115791/", t: "“High-quality scientific evidence regarding the clinical syndrome is lacking.” No evidence grading is used." },
+    { c: "Mehanna, BMJ 2008", u: PMC + "PMC2440847/", t: "The NICE recommendations are level D, from cohort and case-series evidence and expert opinion." }
+  ] },
+{ l: "phos", s: ["dka"], g: "trial", d: "against",
+  h: "Routine phosphate in DKA",
+  v: "Two small trials found no benefit, and ionized calcium fell.",
+  sum: "Neither trial found faster recovery with phosphate, and ionized calcium was lower in the treated group. The ADA 2024 report gives phosphate only for weakness or cardiorespiratory compromise with a low level.",
+  st: [
+    { c: "Wilson, Arch Intern Med 1982", u: P + "6802095/", t: "Randomized, 44 patients, three arms. No effect on DKA duration, insulin dose, morbidity or mortality." },
+    { c: "Fisher, J Clin Endocrinol Metab 1983", u: P + "6406531/", t: "Randomized, 30 patients. No difference in time to recovery; ionized calcium significantly lower with phosphate." },
+    { c: "Umpierrez, Diabetes Care 2024 (ADA consensus report)", u: PMC + "PMC11272983/", t: "Routine phosphate is not indicated unless there is muscle weakness with respiratory or cardiac compromise and a low phosphate." }
+  ] },
+{ l: "phos", s: ["icu", "ward"], g: "trial", d: "against",
+  h: "Phosphate has to go IV",
+  v: "Enteral phosphate was non-inferior to IV, at a tenth of the cost.",
+  sum: "In 131 ICU patients with phosphate of 0.9 to 2.3 mg/dL, enteral replacement reached the same level as IV at 24 hours. It cost $3.70 versus $37.70 per patient and spared 408 mL of fluid. The endpoint was the lab value.",
+  st: [
+    { c: "Nguyen, Crit Care Med 2024", u: P + "38537225/", t: "Randomized, single center. Phosphate at 24 hours 0.89 versus 0.82 mmol/L; non-inferior." },
+    { c: "Najdi, Clin Nutr ESPEN 2025", u: P + "41242387/", t: "Randomized, 42 patients, oral versus IV. Normalized in 71.4% versus 42.8%; no difference in new diarrhea." }
+  ] },
+{ l: "phos", s: ["abd"], g: "obs", d: "mixed",
+  h: "Replete the phosphate drop after liver resection",
+  v: "The drop may be a good sign. Studies conflict, and no trial of repletion has been published.",
+  sum: "Almost every patient drops, with the low point on postoperative day 2 to 3, mostly from renal wasting. In 719 hepatectomies, a day-2 phosphate above 2.4 mg/dL carried more liver insufficiency and higher 30-day mortality, as if a falling phosphate marks a regenerating liver. Other series point the other way; a review of 9 studies split 3 to 6.",
+  st: [
+    { c: "Squires, HPB 2014", u: P + "24830898/", t: "719 patients. Day-2 phosphate above 2.4 mg/dL: hepatic insufficiency HR 1.78, 30-day mortality HR 2.70." },
+    { c: "Salem, Ann Surg 2005", u: P + "15650646/", t: "Mechanism study, 20 patients: a 47% average drop with high urinary phosphate excretion." },
+    { c: "George, Surgery 1992", u: P + "1311873/", t: "Retrospective, 44 patients. Phosphate below 1.0 mg/dL tracked with major complications; early replacement appeared protective." },
+    { c: "Riauka, World J Gastrointest Surg 2023", u: P + "36896296/", t: "Systematic review, 9 studies, 1,677 patients: 3 found better and 6 found worse outcomes with low phosphate." }
+  ] },
+
+/* ---------- Calcium ---------- */
+{ l: "ca", s: ["ward", "icu"], g: "obs", d: "against",
+  h: "“Correct” total calcium for albumin",
+  v: "The correction hides true hypocalcemia. Use the uncorrected total, or send an ionized calcium when it matters.",
+  sum: "In 22,658 adults with paired samples, the correction formulas relabelled about 30% of true hypocalcemia as normal, versus 15.3% for the uncorrected total. The error is worst with low albumin and kidney disease, which describes most inpatients.",
+  st: [
+    { c: "Desgagnés, JAMA Netw Open 2025", u: PMC + "PMC11751745/", t: "Population study, Alberta. Variance in ionized calcium explained: 71.7% by uncorrected total, 60.3% by the original Payne formula." },
+    { c: "Smith, Clin Chem 2018", u: P + "30352866/", t: "5,553 inpatients. Stopping the corrected report when albumin was under 3.0 g/dL raised correct classification from 65.6% to 77.6%." },
+    { c: "Kenny, J Hosp Med 2021 (Things We Do for No Reason)", u: PMC + "PMC8340960/", t: "Use uncorrected total calcium, do not order albumin to assess calcium, and get an ionized calcium if it would change management." }
+  ] },
+{ l: "ca", s: ["ward"], g: "phys", d: "for",
+  h: "IV calcium for symptoms or a total calcium below 7.6 mg/dL",
+  v: "Treat. The thresholds are expert guidance; management has never been tested in a trial.",
+  sum: "Symptoms mean tetany, seizure, laryngospasm or a long QT. The Society for Endocrinology gives 10 to 20 mL of 10% calcium gluconate over 10 minutes with ECG monitoring, then an infusion.",
+  st: [
+    { c: "Cooper, BMJ 2008", u: PMC + "PMC2413335/", t: "“The optimal management of hypocalcaemia has not been examined in clinical trials.”" },
+    { c: "Turner, Endocr Connect 2016 (Society for Endocrinology)", u: PMC + "PMC5314808/", t: "Mild and asymptomatic (above 7.6 mg/dL): oral calcium. Severe or symptomatic: IV calcium gluconate." }
+  ] },
+{ l: "ca", s: ["ward"], g: "vibes", d: "untested",
+  h: "Treat asymptomatic mild hypocalcemia on the ward",
+  v: "No study exists either way.",
+  sum: "No trial or controlled cohort was found in non-ICU inpatients. Admission ionized calcium has a U-shaped association with mortality, which says nothing about treatment.",
+  st: [
+    { c: "Thongprayoon, Postgrad Med 2020", u: P + "32066311/", t: "33,255 admissions. U-shaped association of ionized calcium with mortality. Association only." }
+  ] },
+{ l: "ca", s: ["icu"], g: "obs", d: "mixed",
+  h: "Replete a low ionized calcium in the ICU or in sepsis",
+  v: "Unknown, with several signals of harm. Do not chase a mildly low level.",
+  sum: "A Cochrane review found no trial reporting any clinical outcome. In 870 septic patients, calcium tracked with death (OR 1.92) and kidney dysfunction, matching a mouse model. A calcium shortage produced a natural experiment pointing the same way. One large database study found the opposite. A restrictive protocol in septic shock gave less calcium with no change in mortality. A 6,000-patient trial is registered and has not started.",
+  st: [
+    { c: "Forsythe, Cochrane 2008", u: P + "18843706/", t: "Five studies, 159 participants: a small rise in ionized calcium and no outcome data." },
+    { c: "Collage, Crit Care Med 2013", u: P + "23887235/", t: "Septic mice: more inflammation, organ dysfunction and death. In 870 septic patients: death OR 1.92 (1.00 to 3.68), renal dysfunction OR 4.74." },
+    { c: "Dotson, Pharmacotherapy 2016", u: P + "27732742/", t: "Calcium gluconate shortage, 259 ICU patients on parenteral nutrition. Calcium tracked with mortality (OR 2.48), with a dose response." },
+    { c: "Zhang, SpringerPlus 2015", u: P + "26543729/", t: "MIMIC-II, 32,551 patients. Calcium tracked with lower 28-day mortality (HR 0.51). Strong confounding by indication." },
+    { c: "Ko, Emergencias 2024", u: P + "38818986/", t: "Before-and-after study of a restrictive calcium protocol in septic shock, 644 patients. 28-day mortality 35.3% liberal versus 32.3% restrictive." },
+    { c: "Melchers, J Intensive Med 2025", u: P + "40241830/", t: "1,100 hypocalcemic ICU patients. Shock resolved more slowly with calcium; in sepsis with mild hypocalcemia, 180-day mortality HR 1.79." },
+    { c: "CALLA trial registration", u: "https://clinicaltrials.gov/study/NCT07987317", t: "Planned 6,000 patients, treating at ionized calcium under 0.85 versus at or below 1.10 mmol/L. Not yet recruiting." }
+  ] },
+{ l: "ca", s: ["trauma"], g: "obs", d: "for",
+  h: "In massive transfusion, keep ionized calcium normal and treat below 0.9 mmol/L",
+  v: "Reasonable and guideline-backed, but untested. Overshooting looks as dangerous as undershooting.",
+  sum: "Low ionized calcium in trauma carries about 2.5 times the odds of death, but sicker patients receive more citrated blood. The European guideline grades monitoring and correction 1C and concedes that no data show treatment lowers mortality. In 30,183 patients the curve was U-shaped: odds of early death were 2.69 below 0.90 and 2.87 at 1.40 or above. The first randomized trial is still recruiting.",
+  st: [
+    { c: "Rossaint, Crit Care 2023 (European trauma guideline)", u: PMC + "PMC9977110/", t: "Recommendation 31, Grade 1C. “No data demonstrate that the prevention or treatment of ionised hypocalcaemia reduces mortality.”" },
+    { c: "Srichuachom, Scand J Trauma Resusc Emerg Med 2025", u: P + "40098024/", t: "Meta-analysis, 15 studies. Mortality OR 2.44 (1.76 to 3.40); hypocalcemia in 56%." },
+    { c: "Giancarelli, J Surg Res 2016", u: P + "27083965/", t: "156 massive-transfusion patients. Mortality 49% below 0.90 mmol/L versus 24%; the sicker group also received more blood." },
+    { c: "Helsloot, Crit Care 2023", u: P + "37415194/", t: "30,183 trauma patients. Six-hour mortality OR 2.69 below 0.90 and 2.87 at 1.40 mmol/L or above." },
+    { c: "Helsloot, Crit Care 2024", u: P + "38970063/", t: "1,447 matched pairs. Calcium gave no early survival benefit." },
+    { c: "Alghanem, Transfusion 2024", u: P + "39351914/", t: "506 patients. No calcium-to-blood ratio predicted severe hypocalcemia; more than about 0.9 mmol of calcium per blood product predicted hypercalcemia." },
+    { c: "CAVALIER trial registration", u: "https://clinicaltrials.gov/study/NCT05958342", t: "Double-blind, prehospital calcium gluconate 1 g versus saline, planned 1,050 patients. Recruiting." }
+  ] },
+{ l: "ca", s: ["endo"], g: "trial", d: "for",
+  h: "Calcium plus active vitamin D after total thyroidectomy",
+  v: "This one has trials. It roughly halves symptomatic hypocalcemia.",
+  sum: "Across 9 randomized trials, symptomatic hypocalcemia was 6.8% with calcium plus vitamin D versus 25.9% with nothing. A 600-patient trial found 5.6% versus 12.3%. Calcium alone shows no clear benefit. Giving it only when the postoperative PTH is below 15 pg/mL is an accepted alternative. Neither approach changes permanent hypoparathyroidism.",
+  st: [
+    { c: "Alhefdhi, Oncologist 2013", u: P + "23635556/", t: "Meta-analysis, 9 trials, 2,285 patients. Calcium alone 10.1% versus 18.8%; calcium plus vitamin D 6.8% versus 25.9%." },
+    { c: "Gkanis, Surgery 2026", u: P + "41604835/", t: "Open-label trial, 600 patients. Symptomatic hypocalcemia 5.6% versus 12.3%; IV calcium needed in 1.8% versus 9.3%." },
+    { c: "Gkanis, BJS Open 2026", u: P + "42397982/", t: "Network meta-analysis, 20 trials. Calcium plus vitamin D OR 0.31; calcium alone not significant." },
+    { c: "Orloff, Thyroid 2018 (ATA statement)", u: P + "29848235/", t: "PTH under 15 pg/mL marks higher risk. Empiric, PTH-guided and serial-calcium strategies are all acceptable. Watch for rebound hypercalcemia." },
+    { c: "Garcia-Lozano, JAMA Otolaryngol 2026", u: P + "41712216/", t: "Randomized, 258 patients, PTH-guided versus routine supplementation. Symptomatic hypocalcemia OR 0.68 (0.29 to 1.57); the selective arm used less calcium." }
+  ] },
+{ l: "ca", s: ["endo"], g: "vibes", d: "untested",
+  h: "Prophylactic calcium for hungry bone syndrome after parathyroidectomy",
+  v: "No randomized trials. Practice is local protocol and experience.",
+  sum: "A review found “insufficient data-based evidence” on how to prevent or treat it. The syndrome occurs in 25 to 90% of patients with radiological bone disease and in 0 to 6% without.",
+  st: [
+    { c: "Witteveen, Eur J Endocrinol 2013", u: P + "23152439/", t: "Systematic review of hungry bone syndrome after parathyroidectomy for primary hyperparathyroidism." }
+  ] },
+{ l: "ca", s: ["icu", "cards"], g: "trial", d: "against",
+  h: "Routine calcium in cardiac arrest",
+  v: "The trial stopped early for possible harm.",
+  sum: "COCA gave calcium chloride or saline in out-of-hospital arrest. Return of circulation was 19% with calcium versus 27%. The trial did not test arrest from hyperkalemia or calcium-channel blocker overdose, where calcium remains standard.",
+  st: [
+    { c: "Vallentin, JAMA 2021 (COCA)", u: P + "34847226/", t: "Double-blind, 391 analyzed. Sustained return of circulation RR 0.72 (0.49 to 1.03); 30-day survival 5.2% versus 9.1%." }
+  ] }
+];
+
+const DOSING = [
+  { r: "10 mEq of potassium raises K by about 0.1", m: "Measured: 20 mEq IV raised K by a mean of 0.25 across 495 infusions in a medical ICU. The peak right after a 20 mEq dose over 1 hour was 0.5, which is higher than the settled value.", v: "Roughly right. From uncontrolled ICU series.", src: [["Kruse 1990", P + "2310280/"], ["Hamill 1991", P + "2026032/"]] },
+  { r: "No more than 10 mEq/h of potassium by peripheral vein, 20 by central", m: "The drug label says rates “should not usually exceed 10 mEq/hour” when K is above 2.5, and allows up to 40 mEq/h with monitoring when K is below 2 with ECG changes or paralysis. It prefers a central line because of pain. The label has no 20 mEq/h figure, and no trial has compared rates or routes.", v: "Safety convention.", src: [["FDA label", "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=559a0a8c-a8fe-40a5-b196-21f9308780ab"]] },
+  { r: "1 g of IV magnesium sulfate raises Mg by 0.1 to 0.15 mg/dL", m: "Measured at 0.13 mg/dL per gram in ICU patients, and less with good kidneys (0.10). When a medical ICU dosed by this rule, the target was reached in 49 of 89 rechecked episodes.", v: "About right on average. Unreliable in one patient.", src: [["Mathews 2022", P + "36505214/"], ["Hammond 2019", P + "28703019/"]] },
+  { r: "Half of IV magnesium is lost in the urine, so run it slowly", m: "No primary source for “half” was found. After a 5 g bolus in patients with normal kidneys, 95.5% was in the urine within 12 hours. Two retrospective cohorts found that slower infusions did not reduce the need for more magnesium.", v: "The loss is real and larger than half. Slowing the infusion is unproven.", src: [["Biesenbach 2018", P + "29169799/"], ["Doshi 2020", P + "31983769/"], ["Ku 2018", P + "29508140/"]] },
+  { r: "Weight-based IV phosphate (0.32, 0.64 or 1 mmol/kg by severity)", m: "In 79 trauma patients on nutrition support, these doses for levels of 2.3 to 3.0, 1.6 to 2.2 and 1.5 mg/dL or lower brought everyone to normal by day 3 without changing calcium or potassium. Similar protocols normalize the level in most patients. None measured a clinical outcome.", v: "Works for the number. Before-and-after studies.", src: [["Brown 2006", P + "16639067/"], ["Taylor 2004", P + "14759775/"], ["Perreault 1997", P + "9184705/"]] },
+  { r: "Give calcium with every few units of blood", m: "In 506 transfused patients, no ratio of calcium to blood products predicted who became severely hypocalcemic. More than about 0.9 mmol of calcium per product predicted hypercalcemia.", v: "No tested ratio. Dose to the ionized calcium.", src: [["Alghanem 2024", P + "39351914/"]] }
+];
+
+const EXTRAS = [["Hijazi, Ann Saudi Med 2005", P + "15977686/"], ["Kanji, Intensive Crit Care Nurs 2009", P + "19398203/"], ["Todd, Am J Surg 2009", P + "19969151/"], ["Couture, Can J Hosp Pharm 2013", P + "23616673/"], ["Pearson, J Intensive Care Med 2018", P + "27881698/"], ["Joseph, Sci Rep 2018", P + "30093668/"], ["Yarnell, PLoS One 2026", P + "42391217/"], ["Bachmann, Sci Rep 2025", P + "40263430/"], ["Kruse, Arch Intern Med 1990", P + "2310280/"], ["Hamill, Crit Care Med 1991", P + "2026032/"], ["Potassium chloride injection, FDA label", "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=559a0a8c-a8fe-40a5-b196-21f9308780ab"], ["Mathews, 2022", P + "36505214/"], ["Hammond, 2019", P + "28703019/"], ["Doshi, 2020", P + "31983769/"], ["Ku, 2018", P + "29508140/"], ["Brown, JPEN 2006", P + "16639067/"], ["Taylor, J Am Coll Surg 2004", P + "14759775/"], ["Perreault, Ann Pharmacother 1997", P + "9184705/"]];
+
+const SYN = {
+  k: { head: "Replete below 3.5. Four is habit.", lines: [
+    ["Heart surgery: 3.6 was as good as 4.5.", [0]],
+    ["MI, heart failure, ICU: above 4 adds nothing.", [1, 2, 4, 3]],
+    ["3.0 to 3.5: never tested. Below 3.0: treat.", [5, 6]],
+    ["Oral works as well as IV.", [10]],
+    ["Ileus: no evidence.", [7]],
+    ["Will not correct: give Mg.", [8, 9]] ] },
+  mg: { head: "Two is habit. It works as a drug.", lines: [
+    ["Above 2: no fewer arrhythmias.", [0, 2]],
+    ["Torsades, fast AF: give at any level.", [1, 6]],
+    ["MI, AF prevention after surgery: no benefit.", [5, 3, 4]],
+    ["An IV dose is mostly urine by morning.", [9, 7]],
+    ["Stoma: fix salt and water first.", [8]] ] },
+  phos: { head: "Treat below 1.0. The rest is habit.", lines: [
+    ["Below 1.0 or weak: treat.", [0]],
+    ["1.0 to 2.5: repletion changed nothing.", [1]],
+    ["Refeeding: slow the feeds.", [2, 3]],
+    ["Enteral works as well as IV.", [5]],
+    ["DKA: no benefit.", [4]],
+    ["Liver resection: the drop may be a good sign.", [6]] ] },
+  ca: { head: "Do not correct for albumin. Treat symptoms.", lines: [
+    ["Corrected calcium hides true lows.", [0]],
+    ["Symptoms, long QT, Ca below 7.6: treat.", [1, 2]],
+    ["Sepsis: calcium is linked to harm.", [3]],
+    ["Massive transfusion: treat iCa below 0.9. Do not overshoot.", [4]],
+    ["Thyroidectomy: calcium plus vitamin D works.", [5, 6]],
+    ["Cardiac arrest: no.", [7]] ] }
+};
+const GL = {
+  k: [
+    ["No society sets a routine inpatient threshold", "https://kdigo.org/wp-content/uploads/2018/04/KDIGO-Potassium-Management-Final-publication.pdf", "KDIGO 2020: treatment thresholds “have not been defined”."],
+    ["ACC/AHA ACS 2025", "https://www.ahajournals.org/doi/full/10.1161/CIR.0000000000001309", "No potassium target. Neither does the 2013 STEMI guideline; the 2004 “K above 4” was not carried forward."],
+    ["ACC/AHA STEMI 2004", "https://www.jacc.org/doi/full/10.1016/j.jacc.2004.07.002", "K above 4.0 only after VF or polymorphic VT. Expert opinion."],
+    ["AHA/ACC/HRS ventricular arrhythmia 2017", "https://www.ahajournals.org/doi/full/10.1161/CIR.0000000000000549", "In torsades, replete K to 4.0 or more. Class I, limited data."],
+    ["ESC heart failure 2021", "https://academic.oup.com/eurheartj/article/42/36/3599/6358045", "Hypokalemia is below 3.5; oral supplements first. No graded target. The 2022 US heart failure guideline is silent."],
+    ["STS postoperative AF 2026", P + "42009116/", "Routine K repletion not recommended to prevent AF after heart surgery. Wording from press coverage; full text not opened."],
+    ["ADA DKA 2024", PMC + "PMC11272983/", "Hold insulin until K is above 3.5; keep K 4 to 5. Consensus."],
+    ["AHA ACLS 2020", "https://www.ahajournals.org/doi/full/10.1161/CIR.0000000000000916", "No IV potassium bolus in cardiac arrest."] ],
+  mg: [
+    ["No society sets a routine inpatient threshold", "https://www.ahajournals.org/doi/full/10.1161/CIR.0000000000001309", "ACC/AHA ACS 2025 gives no magnesium target. “Mg above 2” comes from the 2004 STEMI guideline, after VF only."],
+    ["AHA/ACC/HRS ventricular arrhythmia 2017", "https://www.ahajournals.org/doi/full/10.1161/CIR.0000000000000549", "IV Mg for torsades, and replete Mg to normal. Class I, limited data."],
+    ["ESC ventricular arrhythmia 2022", "https://academic.oup.com/eurheartj/article/43/40/3997/6675633", "IV Mg for torsades even with a normal level. No numeric target."],
+    ["ACC/AHA AF 2023", PMC + "PMC11095842/", "IV Mg is reasonable to add for rate control. Not listed for AF prevention after heart surgery."],
+    ["ESC AF 2024", "https://academic.oup.com/eurheartj/article/45/36/3314/7738779", "Mg “lacks scientific evidence” for preventing perioperative AF."],
+    ["ERAS Cardiac 2024", "https://www.annalsthoracicsurgery.org/article/S0003-4975(23)01317-6/fulltext", "Routine Mg “has not been shown to be beneficial in studies at low risk of bias”."],
+    ["STS postoperative AF 2026", P + "42009116/", "IV Mg may be considered. Wording from press coverage; full text not opened."],
+    ["AATS 2014", PMC + "PMC4454633/", "After lung or esophageal surgery, IV Mg may be considered if the level is low. Weakest grade."],
+    ["AHA ACLS 2025", "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support", "No routine Mg in cardiac arrest. May be considered for torsades."],
+    ["BSG short bowel 2006", PMC + "PMC2806687/", "Fix salt and water first, then oral Mg oxide. Expert opinion."] ],
+  phos: [
+    ["ESPEN ICU 2019 and 2023", "https://www.clinicalnutritionjournal.com/article/S0261-5614(18)32432-4/fulltext", "Refeeding hypophosphatemia (below 2.0, or a drop of more than 0.5 mg/dL): restrict calories for 48 hours (Grade B). Check electrolytes daily in week one."],
+    ["ASPEN/SCCM 2016", "https://aspenjournals.onlinelibrary.wiley.com/doi/full/10.1177/0148607115621863", "Monitor phosphate and replace per hospital protocol. Expert consensus."],
+    ["ASPEN refeeding 2020", P + "32115791/", "Start at 10 to 20 kcal/kg; halve calories if electrolytes fall fast. Consensus, ungraded."],
+    ["NICE CG32", "https://www.nice.org.uk/guidance/cg32/chapter/Recommendations", "Start at 10 kcal/kg/day at most, with phosphate 0.3 to 0.6 mmol/kg/day. Do not delay feeding to correct levels first."],
+    ["ADA DKA 2024", PMC + "PMC11272983/", "No routine phosphate."] ],
+  ca: [
+    ["ACS transfusion in trauma 2026", "https://www.facs.org/media/4y2arm2q/acs-tqp-best-practices-for-transfusion.pdf", "Keep ionized Ca 1.0 to 1.3. Consider calcium after each 2 or more units (calcium chloride 20 mg/kg, maximum 1 g). Ungraded."],
+    ["European trauma guideline 2023", PMC + "PMC9977110/", "Keep ionized Ca normal during massive transfusion; correct with calcium chloride. Grade 1C."],
+    ["International hypoparathyroidism guideline 2022", "https://academic.oup.com/jbmr/article/37/12/2568/7500085", "PTH below 10 after thyroidectomy: calcium 2 to 3 g and calcitriol 0.5 to 1.5 mcg daily."],
+    ["ATA 2018", P + "29848235/", "After thyroidectomy: empiric, PTH-guided or serial-calcium strategies are all acceptable."],
+    ["Society for Endocrinology 2016", PMC + "PMC5314808/", "IV calcium gluconate for symptoms or Ca below 7.6; oral if mild."],
+    ["AHA ACLS 2025", "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support", "No routine calcium in cardiac arrest."],
+    ["Surviving Sepsis 2021 and 2026", PMC + "PMC8486643/", "Silent on calcium and on electrolyte repletion."] ]
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+document.getElementById("sections").innerHTML = LYTES.map(L => { const rows = PRACTICES.filter(p => p.l === L.k); return `<details class="lyte sec" id="${L.id}">
+  <summary><b>${L.name}</b><span>${esc(SYN[L.k].head)}</span></summary>
+  ${SYN[L.k].lines.map(x => `<details class="row"><summary><span>${esc(x[0])}</span></summary><div class="more">
+    ${x[1].map(i => rows[i]).map(p => `<div class="item"><p>${esc(p.v)}</p>
+      <details class="st"><summary>Evidence and ${p.st.length} ${p.st.length === 1 ? "study" : "studies"}</summary><p class="sum">${esc(p.sum)}</p><ul>${p.st.map(t => `<li><a href="${esc(t.u)}">${esc(t.c)}</a>. ${esc(t.t)}</li>`).join("")}</ul></details></div>`).join("")}
+  </div></details>`).join("")}
+  <details class="row"><summary><span>What the guidelines say</span></summary><div class="more"><ul>${GL[L.k].map(g => `<li><a href="${esc(g[1])}">${esc(g[0])}</a>. ${esc(g[2])}</li>`).join("")}</ul></div></details>
+</details>`; }).join("");
+document.getElementById("dosingBody").innerHTML = DOSING.map(d => `<tr><td><b>${esc(d.r)}</b></td><td data-label="What was measured">${esc(d.m)} ${d.src.map(s => `<a href="${esc(s[1])}">${esc(s[0])}</a>`).join(", ")}</td><td data-label="Verdict">${esc(d.v)}</td></tr>`).join("");
+const seen = new Map();
+PRACTICES.forEach(p => p.st.forEach(s => { if (!seen.has(s.u)) seen.set(s.u, s.c); }));
+EXTRAS.forEach(x => { if (!seen.has(x[1])) seen.set(x[1], x[0]); });
+document.getElementById("sourceList").innerHTML = [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([u, c]) => `<li><a href="${esc(u)}">${esc(c)}</a></li>`).join("");
+const btn = document.getElementById("toggleAll");
+btn.addEventListener("click", () => { const open = btn.textContent === "Open all"; document.querySelectorAll("details.lyte").forEach(d => { d.open = open; }); btn.textContent = open ? "Close all" : "Open all"; });
+</script>
+</body>
+</html>
