@@ -90,10 +90,10 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 .sw { width: 22px; height: 12px; border-radius: 3px; display: inline-block; }
 .plot { position: relative; padding: 2px 0 4px; }
 .lane { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: end; height: 52px; }
-.lane.ev { height: 46px; } .lane.ev.tight { height: 32px; } .lane.ev .track { height: 24px; background: none; } .lane.ev .track u { bottom: 26px; } .lane.ev b { line-height: 24px; } .lane.ev em { top: 3px; }
+.lane.ev { height: 32px; } .lane.ev .track { height: 24px; background: none; } .lane.ev .track u { bottom: 26px; } .lane.ev b { line-height: 24px; } .lane.ev em { top: 3px; }
 .treat { background: #0f5c63; } .none { background: #cdd4d1; }
 .rule { font: 700 24px/1.25 var(--display); } .why { font-size: 16.5px; }
-.lane b { font-size: 15px; line-height: 30px; }
+.lane b { font-size: 15px; line-height: 30px; } .lane b.two { line-height: 15px; }
 .track { position: relative; height: 30px; }
 .track i { position: absolute; top: 0; bottom: 0; } .track i.first { border-radius: 4px 0 0 4px; } .track i.last { border-radius: 0 4px 4px 0; }
 .track em { white-space: nowrap; position: absolute; top: 6px; transform: translateX(-50%); font: 700 14px/18px var(--body); color: #fff; z-index: 4; }
@@ -146,7 +146,7 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 .dout dl { margin: 0; display: flex; flex-direction: column; gap: 12px; } .dout dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 2px 16px; }
 .dout dt { color: var(--muted); font-weight: 600; line-height: 27px; } .dout dd { margin: 0; } .dout dd b { font-size: 19px; line-height: 27px; display: block; } .dout dd span { font-size: 16px; }
 .dout ul { margin: 12px 0 0; padding-left: 20px; font-size: 16px; display: flex; flex-direction: column; gap: 3px; }
-@media (max-width: 860px) { #doseTool { padding: 14px; } #doseTool.has .why { display: none; } .track em { font-size: 12.5px; padding: 0 !important; } .dout dl > div { grid-template-columns: minmax(0, 1fr); } .dcols { grid-template-columns: minmax(0, 1fr); } .dout dt { line-height: 1.3; } .dlytes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } }
+@media (max-width: 860px) { #doseTool { padding: 14px; } #doseTool.has .why { display: none; } } @media (max-width: 520px) { .track u.nl { transform: translateX(-64%); } .track u.nr { transform: translateX(-36%); } } @media (max-width: 860px) { .track em { font-size: 12.5px; padding: 0 !important; } .dout dl > div { grid-template-columns: minmax(0, 1fr); } .dcols { grid-template-columns: minmax(0, 1fr); } .dout dt { line-height: 1.3; } .dlytes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } }
 </style>
 </head>
 <body>
@@ -860,7 +860,7 @@ function plot(r, val) {
   const cuts = zs => [...new Set(zs.flatMap(z => [z[0], z[1]]).filter(v => v !== null))].sort((a, b) => a - b);
   const seg = z => { const a = z[0] === null ? r.lo : z[0], b = z[1] === null ? r.hi : z[1]; return `<i class="${z[2]}${z[0] === null ? " first" : ""}${z[1] === null ? " last" : ""}" style="left:${pc(a)}%;width:calc(${pc(b) - pc(a)}% - ${z[1] === null ? 0 : 2}px)"></i>`; };
   const flat = zs => { const c = [null, ...cuts(zs), null], out = []; for (let k = 0; k + 1 < c.length; k++) { const a = c[k] === null ? -1e9 : c[k], b = c[k + 1] === null ? 1e9 : c[k + 1]; const top = zs.filter(z => (z[0] === null ? -1e9 : z[0]) <= a && (z[1] === null ? 1e9 : z[1]) >= b).pop(); if (!top) continue; const p = out[out.length - 1]; if (p && p[2] === top[2] && p[1] === c[k]) p[1] = c[k + 1]; else out.push([c[k], c[k + 1], top[2]]); } return out; };
-  const nums = c => c.map((v, i) => { const near = w => w !== undefined && Math.abs(pc(w) - pc(v)) < 10; return `<u style="left:${pc(v)}%${near(c[i + 1]) === near(c[i - 1]) ? "" : near(c[i + 1]) ? ";transform:translateX(-72%)" : ";transform:translateX(-28%)"}">${fmt(v)}</u>`; }).join("");
+  const nums = c => c.map((v, i) => { const near = w => w !== undefined && Math.abs(pc(w) - pc(v)) < 16, l = near(c[i - 1]), n = near(c[i + 1]); return `<u class="${n && !l ? "nl" : l && !n ? "nr" : ""}" style="left:${pc(v)}%">${fmt(v)}</u>`; }).join("");
   const word = (t, a, b, c) => `<em class="${c || ""}" style="left:${(pc(a) + pc(b)) / 2}%">${t}</em>`;
   const symHigh = sym.find(z => z[1] === null), symLow = sym.find(z => z[0] === null);
   const main = [...high, ...aim, ...pol, ...sym], mc = cuts(main), ec = cuts(ev);
@@ -869,8 +869,8 @@ function plot(r, val) {
   const mark = mp === null ? "" : `<div class="you" aria-hidden="true"><i style="left:${mp}%"></i><b style="left:${mp}%;transform:translateX(${mp > 94 ? -85 : mp < 6 ? -15 : -50}%)">${val < r.lo ? "\u2190 " : ""}${esc(String(val))}${val > r.hi ? " \u2192" : ""}</b></div>`;
   return `<div class="plot${mark ? " marked" : ""}">
   <div class="gridl" aria-hidden="true">${[...new Set([...mc, ...ec])].map(v => `<i style="left:${pc(v)}%"></i>`).join("")}</div>
-  <div class="lane" role="img" aria-label="${[1, 2, 3, 0].map(say).join(". ")}"><b>Range</b><div class="track">${flat(main).map(seg).join("")}${symLow[1] < pol[0][1] ? word("Low", symLow[1], pol[0][1], "dk") : word("Low", r.lo, pol[0][1], "red")}${pol[1] ? word("Aim", pol[1][1], aim[0][1]) : word("Aim", aim[0][0], aim[0][1])}${word("High", high[0][0], symHigh ? symHigh[0] : r.hi, "dk")}${nums(mc)}</div></div>
-  <div class="lane ev${ec.some(v => !mc.includes(v)) ? "" : " tight"}" role="img" aria-label="${esc("Evidence. " + r.ev.map(z => (z[0] === null ? "Below " + z[1] : "From " + z[0] + " up") + ": " + z[3]).join(". "))}"><b>Evidence</b><div class="track">${ev.map(seg).join("")}${word(ev[0][3], r.lo, ev[0][1])}${word(ev[1][3], ev[1][0], r.hi, "dk")}${nums(ec.filter(v => !mc.includes(v)))}</div></div>${mark}</div>`; }
+  <div class="lane" role="img" aria-label="${[1, 2, 3, 0].map(say).join(". ")}"><b class="two">Max\u2019s<br>Policy</b><div class="track">${flat(main).map(seg).join("")}${symLow[1] < pol[0][1] ? word("Low", symLow[1], pol[0][1], "dk") : word("Low", r.lo, pol[0][1], "red")}${pol[1] ? word("Aim", pol[1][1], aim[0][1]) : word("Aim", aim[0][0], aim[0][1])}${word("High", high[0][0], symHigh ? symHigh[0] : r.hi, "dk")}${nums(cuts([...main, ...ev]))}</div></div>
+  <div class="lane ev" role="img" aria-label="${esc("Evidence. " + r.ev.map(z => (z[0] === null ? "Below " + z[1] : "From " + z[0] + " up") + ": " + z[3]).join(". "))}"><b>Evidence</b><div class="track">${ev.map(seg).join("")}${word(ev[0][3], r.lo, ev[0][1])}${word(ev[1][3], ev[1][0], r.hi, "dk")}</div></div>${mark}</div>`; }
 document.getElementById("dosingBody").innerHTML = DOSING.map(d => `<tr><td><b>${esc(d.r)}</b></td><td data-label="What was measured">${esc(d.m)} ${d.src.map(s => `<a href="${esc(s[1])}">${esc(s[0])}</a>`).join(", ")}</td><td data-label="Verdict">${esc(d.v)}</td></tr>`).join("");
 const seen = new Map();
 PRACTICES.forEach(p => p.st.forEach(s => { if (!seen.has(s.u)) seen.set(s.u, s.c); }));
