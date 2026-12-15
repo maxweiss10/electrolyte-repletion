@@ -119,7 +119,7 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 .track u { position: absolute; bottom: 32px; transform: translateX(-50%); text-decoration: none; font: 700 14.5px/1 var(--body); font-variant-numeric: tabular-nums; background: #fff; padding: 1px; z-index: 2; }
 .gridl { position: absolute; top: 12px; bottom: 4px; left: 76px; right: 0; pointer-events: none; }
 .gridl i { position: absolute; top: 0; bottom: 0; border-left: 1px solid #cfd6d3; }
-.harm { background: #b3261e; } .helps, .mine, .high { background: #eb9a33; } .flat, .aim { background: #2f7d4f; } .ok { background: #d3e6da; }
+.harm { background: #b3261e; } .helps, .mine, .high { background: #eb9a33; } .flat, .aim { background: #2f7d4f; } .ok { background: #d3e6da; } .mixed { background: #eb9a33; }
 .untested { background: repeating-linear-gradient(135deg, #aab3b0 0 2px, #fff 2px 6px); box-shadow: inset 0 0 0 1px #aab3b0; }
 .mine2 { background: repeating-linear-gradient(135deg, #eb9a33 0 4px, #2f7d4f 4px 8px); }
 .rcard details { margin-top: 6px; } .rcard details > summary { cursor: pointer; font: 600 15px/1.3 var(--body); color: var(--accent); padding: 4px 0; width: fit-content; }
@@ -192,7 +192,7 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
     <div id="doseTool"></div>
     <p class="fine">Adults. Doses follow my pearl and the White Book. Not an order set.</p></section>
   <section class="sec" id="ranges"><div class="sechead"><h2>The ranges</h2></div>
-    <div class="rkey"><p><b>Range</b><span><i class="sw aim"></i>Aim</span><span><i class="sw mine"></i>Low or high</span><span><i class="sw harm"></i>Symptoms likely</span><span><i class="sw mine2"></i>Low only if CAD or arrhythmia</span></p><p><b>Evidence</b><span><i class="sw flat"></i>Repleting adds nothing</span><span><i class="sw helps"></i>Treating helps</span><span><i class="sw harm"></i>Worse outcomes</span><span><i class="sw untested"></i>Untested</span></p></div>
+    <div class="rkey"><p><b>Range</b><span><i class="sw aim"></i>Aim</span><span><i class="sw mine"></i>Low or high</span><span><i class="sw harm"></i>Symptoms likely</span><span><i class="sw mine2"></i>Low only if CAD or arrhythmia</span></p><p><b>Deaths</b><span><i class="sw flat"></i>Fewest</span><span><i class="sw mixed"></i>Studies disagree</span><span><i class="sw harm"></i>More</span></p><p>Linked to the level, not proven to be caused by it.</p></div>
     <div id="rangeCards" class="rgrid"></div></section>
   <section class="sec" id="evidence"><div class="sechead"><h2>The evidence</h2></div><div id="sections"></div></section>
 
@@ -222,20 +222,10 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
     <details class="fold"><summary>Sources</summary><div>
       <ul class="sources" id="sourceList"></ul>
     </div></details>
-    <p class="fine" style="margin-top:14px">Checked 13 Dec 2026. Not a protocol.</p>
+    <p class="fine" style="margin-top:14px">Checked 14 Dec 2026. Not a protocol.</p>
   </section>
   <section class="sec" id="my-practice">
       <div class="sechead"><h2>What I do</h2></div>
-      <div class="tablewrap"><table class="wb stack">
-        <thead><tr><th style="width:16%">Lyte</th><th style="width:34%">Goal</th><th>Usual dose</th></tr></thead>
-        <tbody>
-        <tr><td class="lyte">Potassium</td><td class="goal" data-label="Goal"><b>&#8805;3.5</b> <i>(&#8805;4 if CAD or arrhythmia)</i></td><td data-label="Usual dose">KCl <b>20 mEq</b> PO</td></tr>
-        <tr><td class="lyte">Magnesium</td><td class="goal" data-label="Goal"><b>&#8805;1.7</b> <i>(&#8805;2 if CAD or arrhythmia)</i></td><td data-label="Usual dose">Mg sulfate <b>2 g</b> IV</td></tr>
-        <tr><td class="lyte">Phosphorus</td><td class="goal" data-label="Goal"><b>&#8805;2</b></td><td data-label="Usual dose">Phos packet <b>QID</b> PO</td></tr>
-        <tr><td class="lyte">Calcium</td><td class="goal" data-label="Goal">Ca <b>&#8805;7.5</b>, iCa <b>&#8805;1.15</b></td><td data-label="Usual dose">Ca carbonate <b>1250 mg BID</b> PO</td></tr>
-        </tbody>
-      </table></div>
-      <details class="fold" style="margin-top:10px"><summary>Full table</summary><div>
       <div class="tablewrap"><table class="wb stack">
         <thead><tr><th style="width:12%">Lyte</th><th style="width:15%">Goal</th><th style="width:22%">Rule of thumb</th><th style="width:19%">Route</th><th>Repletion</th></tr></thead>
         <tbody>
@@ -281,7 +271,7 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
         The White Book repletion table says to correct for albumin, but albumin-adjusted calcium agrees with ionized calcium <b>worse</b> than the unadjusted total, most of all when albumin is low. Use the <b>unadjusted total calcium</b>, or check an <b>ionized calcium</b> when it matters.
       </div>
       <p class="wbfoot">Source: MGH White Book, Nephrology: IV Fluids &amp; Electrolyte Repletion (Ginny Sun); Sodium Disorders (Dustin Shaw). Magnesium rise: the White Book prints 0.5; measured ICU rises are smaller and fade within hours, so recheck.</p>
-      </div></details>
+      
     </section>
 </main>
 <script>
@@ -375,8 +365,10 @@ const PRACTICES = [
 { l: "k", s: ["ward"], g: "vibes", d: "untested",
   h: "Replete mild hypokalemia (3.0 to 3.5) on the ward",
   v: "Reasonable, but 3.5 is the lab's reference limit, not a tested number.",
-  sum: "No randomized trial has tested repleting mild hypokalemia, or repleting to 4.0, in general medical or noncardiac surgical ward patients. Risk does rise below 3.5 in cohorts, so treating is sensible. Low preoperative potassium tracks with longer stay after noncardiac surgery, which is association only.",
+  sum: "Deaths are higher at this level, but no randomized trial has tested repleting mild hypokalemia, or repleting to 4.0, in general medical or noncardiac surgical ward patients. Risk does rise below 3.5 in cohorts, so treating is sensible. Low preoperative potassium tracks with longer stay after noncardiac surgery, which is association only.",
   st: [
+    { c: "Wongtanasarasin, Medicina 2023", u: P + "38003961/", t: "Emergency patients with potassium 3.0 to 3.4, 724 matched. Hospital deaths were no different with replacement (adjusted OR 0.81, 0.36 to 1.79). Too small to rule out a benefit." },
+    { c: "Cheungpasitporn, QJM 2018", u: P + "28637264/", t: "73,983 inpatients. Odds of hospital death 3.26 below 3.0, 2.40 at 3.0 to 3.5, 1.38 at 3.5 to 4.0, 1.89 at 5.0 to 5.5 and 3.62 at 5.5 or above, versus 4.0 to 4.5. Association only." },
     { c: "Patel, Nephron 2026", u: P + "42054255/", t: "12,574 noncardiac surgery patients. Preoperative potassium of 3.5 or lower was associated with longer stay and sepsis. Association only." }
   ] },
 { l: "k", s: ["ward"], g: "phys", d: "for",
@@ -672,13 +664,13 @@ const DOSING = [
   { r: "Give calcium with every few units of blood", m: "In 506 transfused patients, no ratio of calcium to blood products predicted who became severely hypocalcemic. More than about 0.9 mmol of calcium per product predicted hypercalcemia.", v: "No tested ratio. Dose to the ionized calcium.", src: [["Alghanem 2024", P + "39351914/"]] }
 ];
 
-const EXTRAS = [["Hijazi, Ann Saudi Med 2005", P + "15977686/"], ["Kanji, Intensive Crit Care Nurs 2009", P + "19398203/"], ["Todd, Am J Surg 2009", P + "19969151/"], ["Couture, Can J Hosp Pharm 2013", P + "23616673/"], ["Pearson, J Intensive Care Med 2018", P + "27881698/"], ["Joseph, Sci Rep 2018", P + "30093668/"], ["Yarnell, PLoS One 2026", P + "42391217/"], ["Bachmann, Sci Rep 2025", P + "40263430/"], ["Kruse, Arch Intern Med 1990", P + "2310280/"], ["Hamill, Crit Care Med 1991", P + "2026032/"], ["Potassium chloride injection, FDA label", "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=559a0a8c-a8fe-40a5-b196-21f9308780ab"], ["Mathews, 2022", P + "36505214/"], ["Hammond, 2019", P + "28703019/"], ["Doshi, 2020", P + "31983769/"], ["Ku, 2018", P + "29508140/"], ["Brown, JPEN 2006", P + "16639067/"], ["Taylor, J Am Coll Surg 2004", P + "14759775/"], ["Perreault, Ann Pharmacother 1997", P + "9184705/"]];
+const EXTRAS = [["Cheungpasitporn, Hosp Pract 2018 (phosphate)", P + "29848117/"], ["Cheungpasitporn, Endocr Res 2018 (calcium)", P + "29381079/"], ["Cheungpasitporn, Hosp Pract 2020 (magnesium)", P + "32005074/"], ["Egi, Crit Care Med 2011", P + "21099425/"], ["Hijazi, Ann Saudi Med 2005", P + "15977686/"], ["Kanji, Intensive Crit Care Nurs 2009", P + "19398203/"], ["Todd, Am J Surg 2009", P + "19969151/"], ["Couture, Can J Hosp Pharm 2013", P + "23616673/"], ["Pearson, J Intensive Care Med 2018", P + "27881698/"], ["Joseph, Sci Rep 2018", P + "30093668/"], ["Yarnell, PLoS One 2026", P + "42391217/"], ["Bachmann, Sci Rep 2025", P + "40263430/"], ["Kruse, Arch Intern Med 1990", P + "2310280/"], ["Hamill, Crit Care Med 1991", P + "2026032/"], ["Potassium chloride injection, FDA label", "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=559a0a8c-a8fe-40a5-b196-21f9308780ab"], ["Mathews, 2022", P + "36505214/"], ["Hammond, 2019", P + "28703019/"], ["Doshi, 2020", P + "31983769/"], ["Ku, 2018", P + "29508140/"], ["Brown, JPEN 2006", P + "16639067/"], ["Taylor, J Am Coll Surg 2004", P + "14759775/"], ["Perreault, Ann Pharmacother 1997", P + "9184705/"]];
 
 const SYN = {
   k: { head: "Replete below 3.5. Four is habit.", lines: [
     ["Heart surgery: 3.6 was as good as 4.5.", [0]],
     ["MI, heart failure, ICU: above 4 adds nothing.", [1, 2, 4, 3]],
-    ["3.0 to 3.5: never tested. Below 3.0: treat.", [5, 6]],
+    ["3.0 to 3.5: more deaths, but no proof repleting helps. Below 3.0: treat.", [5, 6]],
     ["Oral works as well as IV.", [10]],
     ["Ileus: no evidence.", [7]],
     ["Will not correct: give Mg.", [8, 9]] ] },
@@ -744,44 +736,49 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const RANGES = [
   { n: "Potassium", u: "mEq/L", lo: 2.5, hi: 6.5, lanes: [
     ["Symptoms", "below 3.0 (VT/VF risk below 2.5), above 6.0", [[null, 3, "harm"], [6, null, "harm"]]],
-    ["Evidence", "3.5 to 4.5: higher was no better. In MI, more VF below 3.0 and more deaths above 4.5.", [[null, 3, "harm"], [3, 3.5, "untested"], [3.5, 4.5, "flat"], [4.5, null, "harm"]]],
+    ["Deaths", "In 73,983 inpatients, deaths were fewest at 4.0 to 4.5. Odds were 3.3 times higher below 3.0, 2.4 at 3.0 to 3.5, 1.4 at 3.5 to 4.0, and 1.9 at 5.0 to 5.5. In MI, deaths were fewest at 3.5 to 4.5 and doubled at 4.5 to 5.0.", [[null, 3.5, "harm"], [3.5, 4, "mixed"], [4, 4.5, "flat"], [4.5, 5, "mixed"], [5, null, "harm"]]],
     ["Policy", "replete below 3.5; below 4.0 if CAD or arrhythmia", [[null, 3.5, "mine"], [3.5, 4, "mine2"]]],
     ["Aim", "3.5 to 4.5", [[3.5, 4.5, "aim"]]],
     ["Too high", "above 5.0; emergency above 6.0 or any ECG change", [[5, null, "high"]]] ],
+    rep: "3.5 to 4.5: no. 3.0 to 3.4: no, in one small study. Below 3.0: assumed, never tested.",
     note: "Exceptions: torsades 4.5 to 5. DKA 4 to 5. Hemodialysis: replete only below 3.0.",
-    src: "From the White Book (p. 99, 101): replete below 3.5 or 4.0, dialysis below 3.0, symptoms below 3.0, treat above 6.0. Not in the White Book: the 4.5 top of the aim (evidence) and the 5.0 high line (usual lab limit). Evidence: TIGHT K 2024 (heart surgery, replete below 3.6 or below 4.5), Bosch 2024 (ICU), Goyal 2012 (MI; arrests also rose at 5.0 and above). Symptoms can appear at other levels if the change is fast, and the ECG does not track the number." },
+    src: "From the White Book (p. 99, 101): replete below 3.5 or 4.0, dialysis below 3.0, symptoms below 3.0, treat above 6.0. Not in the White Book: the 4.5 top of the aim (evidence) and the 5.0 high line (usual lab limit). Deaths: Cheungpasitporn 2018 (all inpatients), Goyal 2012 (MI). Repleting: TIGHT K 2024 (heart surgery, replete below 3.6 or below 4.5), Bosch 2024 (ICU), Wongtanasarasin 2023 (3.0 to 3.4, 724 matched ED patients). Symptoms can appear at other levels if the change is fast, and the ECG does not track the number." },
   { n: "Magnesium", u: "mg/dL", lo: 0.9, hi: 4.3, lanes: [
     ["Symptoms", "below about 1.2, above 4", [[null, 1.2, "harm"], [4, null, "harm"]]],
-    ["Evidence", "1.6 to 2.3: no fewer arrhythmias. Above 2.3: worse outcomes, association only.", [[null, 1.6, "untested"], [1.6, 2.3, "flat"], [2.3, null, "harm"]]],
+    ["Deaths", "In 65,974 inpatients, hospital deaths were fewest at 1.7 to 1.89 and higher below 1.7 and at 2.3 or above. At one year, low levels no longer mattered and high ones still did.", [[null, 1.7, "harm"], [1.7, 2.3, "flat"], [2.3, null, "harm"]]],
     ["Policy", "replete below 1.7; below 2.0 if CAD or arrhythmia", [[null, 1.7, "mine"], [1.7, 2, "mine2"]]],
     ["Aim", "1.7 to 2.3", [[1.7, 2.3, "aim"]]],
     ["Too high", "above 2.3 stop; toxic above 4", [[2.3, null, "high"]]] ],
+    rep: "1.6 to 2.3: no. Below 1.6: never tested.",
     note: "Exceptions: torsades and fast AF. Give it at any level.",
-    src: "From the White Book (p. 100, 101): replete below 1.7 or 2.0, symptoms above 4. Not in the White Book: the 2.3 top (evidence) and the 1.2 symptom line (StatPearls, NBK500003). Evidence: Goulden 2026 (cutoffs 1.6 to 2.0), Yarnell 2026 (cutoff 2.3), Cheungpasitporn 2015 (lowest mortality 1.7 to 1.89, worse at 2.3 and above). A normal level does not rule out depletion." },
+    src: "From the White Book (p. 100, 101): replete below 1.7 or 2.0, symptoms above 4. Not in the White Book: the 2.3 top (evidence) and the 1.2 symptom line (StatPearls, NBK500003). Deaths: Cheungpasitporn 2015 and 2020. Repleting: Goulden 2026 (cutoffs 1.6 to 2.0), Yarnell 2026 (cutoff 2.3). A normal level does not rule out depletion." },
   { n: "Phosphate", u: "mg/dL", lo: 0, hi: 6.5, lanes: [
     ["Symptoms", "below 1.0. High phosphate only causes them by dropping calcium.", [[null, 1, "harm"]]],
-    ["Evidence", "below 1.0: small uncontrolled studies, stronger muscle. 1.0 to 2.5: no difference.", [[null, 1, "helps"], [1, 2.5, "flat"], [2.5, null, "untested"]]],
+    ["Deaths", "In 42,336 inpatients, deaths were fewest at 3.1 to 4.2. Odds were 1.6 times higher below 2.5, 1.6 at 4.3 to 4.8, and 3.9 at 4.9 or above. ICU studies disagree on 1.5 to 2.5.", [[null, 1.5, "harm"], [1.5, 2.5, "mixed"], [2.5, 4.2, "flat"], [4.2, null, "harm"]]],
     ["Policy", "replete below 2.0; IV below 1.0, or below 1.5 with symptoms", [[null, 2, "mine"]]],
     ["Aim", "2.0 to 4.5", [[2, 4.5, "aim"]]],
     ["Too high", "above 4.5 (usual lab limit)", [[4.5, null, "high"]]] ],
+    rep: "1.0 to 2.5: no. Below 1.0: stronger muscle in small studies.",
     note: "Exception: refeeding. A fall of more than 0.5 matters more than the number, so slow the feeds.",
-    src: "From the White Book (p. 100, 101): replete below 2.0, symptoms below 1.0, IV cutoffs. Not in the White Book: the 4.5 high line (usual lab limit). Evidence: Aubier 1985 and similar small studies (muscle strength improved, some patients were above 1.0), Lin 2026 (14,823 ICU patients below 2.5), Lauwers 2025 (refeeding)." },
+    src: "From the White Book (p. 100, 101): replete below 2.0, symptoms below 1.0, IV cutoffs. Not in the White Book: the 4.5 high line (usual lab limit). Deaths: Cheungpasitporn 2018, Attokaran 2024, Sin 2021, Suzuki 2013. Repleting: Aubier 1985 and similar small studies (muscle strength improved, some patients were above 1.0), Lin 2026 (14,823 ICU patients below 2.5), Lauwers 2025 (refeeding)." },
   { n: "Calcium, total", u: "mg/dL, uncorrected", lo: 5.5, hi: 15, lanes: [
     ["Symptoms", "below 7.5, above 12", [[null, 7.5, "harm"], [12, null, "harm"]]],
-    ["Evidence", "no repletion threshold was ever tested. Below 7.6 is expert advice.", [[null, 8.5, "untested"]]],
+    ["Deaths", "In 18,437 inpatients, odds of death were 2.9 times higher below 7.9, 1.7 at 7.9 to 8.4, and 1.7 at 10.1 or above.", [[null, 8.4, "harm"], [8.4, 10.1, "flat"], [10.1, null, "harm"]]],
     ["Policy", "replete below 7.5, or for symptoms or a long QTc", [[null, 7.5, "mine"]]],
     ["Aim", "7.5 to 10.5 without symptoms", [[7.5, 10.5, "aim"]]],
     ["Too high", "above 10.5; urgent above 14", [[10.5, null, "high"]]] ],
+    rep: "Never tested at any level.",
     note: "Low albumin? Skip the correction and send an ionized calcium.",
-    src: "From the White Book (p. 101, 177): replete below 7.5, low below 8.5, high above 10.5, severe above 14. Symptoms above 12: Merck Manual; the White Book calls 12 to 14 moderate. Below 7.6: Society for Endocrinology 2016. Symptoms depend on how fast it changed." },
+    src: "From the White Book (p. 101, 177): replete below 7.5, low below 8.5, high above 10.5, severe above 14. Symptoms above 12: Merck Manual; the White Book calls 12 to 14 moderate. Deaths: Cheungpasitporn 2018. Symptoms depend on how fast it changed." },
   { n: "Calcium, ionized", u: "mmol/L", lo: 0.6, hi: 1.6, lanes: [
     ["Symptoms", "below 0.8", [[null, 0.8, "harm"]]],
-    ["Evidence", "trauma: more deaths below 0.9 and above 1.4. Between: no trial; in sepsis, calcium is linked to harm.", [[null, 0.9, "harm"], [0.9, 1.4, "untested"], [1.4, null, "harm"]]],
+    ["Deaths", "In 33,255 inpatients, deaths rose below 1.15 and at 1.30 or above. In 7,024 ICU patients, only below 0.8 and above 1.4 held up. In trauma, below 0.9 and at 1.4 or above.", [[null, 0.9, "harm"], [0.9, 1.15, "mixed"], [1.15, 1.3, "flat"], [1.3, 1.4, "mixed"], [1.4, null, "harm"]]],
     ["Policy", "replete below 1.15; IV below 1.0", [[null, 1.15, "mine"]]],
     ["Aim", "1.15 to 1.3", [[1.15, 1.3, "aim"]]],
     ["Too high", "above 1.3", [[1.3, null, "high"]]] ],
+    rep: "No trial. In sepsis, giving calcium was linked to harm.",
     note: "My 1.15 cutoff is stricter than the evidence asks for, mainly in sepsis. The trauma guidance accepts 1.0 to 1.3.",
-    src: "From the White Book (p. 101, 177): replete below 1.15, IV below 1.0, severe below 0.8, high above 1.3. Evidence: Helsloot 2023 (30,183 trauma patients, association only), Collage 2013 and Melchers 2025 (sepsis and ICU cohorts; one large cohort found the opposite). Upper limit: ACS trauma transfusion guidance 2026." }
+    src: "From the White Book (p. 101, 177): replete below 1.15, IV below 1.0, severe below 0.8, high above 1.3. Deaths: Thongprayoon 2020, Egi 2011 (ICU), Helsloot 2023 (trauma). Repleting: Collage 2013 and Melchers 2025 (sepsis and ICU cohorts; one large cohort found the opposite). Upper limit: ACS trauma transfusion guidance 2026." }
 ];
 /* Two bars per card. Range = policy, aim and too high on one line, with symptom levels painted over the ends. */
 /* Dose picker. advise() is pure: level + answers in, asks + orders out. Doses follow the pearl / White Book. */
@@ -907,8 +904,8 @@ function plot(r, val) {
   return `<div class="plot${mark ? " marked" : ""}">
   <div class="gridl" aria-hidden="true">${[...new Set([...mc, ...ec])].map(v => `<i style="left:${pc(v)}%"></i>`).join("")}</div>
   <div class="lane" role="img" aria-label="${[2, 3, 4, 0].map(say).join(". ")}"><b>Range</b><div class="track">${main.map(seg).join("")}${symLow[1] < pol[0][1] ? word("Low", symLow[1], pol[0][1], "dk") : word("Low", r.lo, pol[0][1], "red")}${pol[1] ? word("Aim", aim[0][1], aim[0][1], "end") : word("Aim", aim[0][0], aim[0][1])}${word("High", high[0][0], symHigh ? symHigh[0] : r.hi, "dk")}${nums(mc)}</div></div>
-  <div class="lane ev" role="img" aria-label="${say(1)}"><b>Evidence</b><div class="track">${ev.map(seg).join("")}${nums(ec.filter(v => !mc.includes(v)))}</div></div>${mark}</div>`; }
-document.getElementById("rangeCards").innerHTML = RANGES.map(r => `<div class="rcard"><h3>${esc(r.n)}<small>${esc(r.u)}</small></h3>${plot(r)}
+  <div class="lane ev" role="img" aria-label="${say(1)}"><b>Deaths</b><div class="track">${ev.map(seg).join("")}${nums(ec.filter(v => !mc.includes(v)))}</div></div>${mark}</div>`; }
+document.getElementById("rangeCards").innerHTML = RANGES.map(r => `<div class="rcard"><h3>${esc(r.n)}<small>${esc(r.u)}</small></h3>${plot(r)}<p class="rnote"><b>Does repleting help?</b> ${esc(r.rep)}</p>
   <details><summary>Details</summary><p>${esc(r.note)}</p>${r.lanes.map(l => `<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join("")}<p class="fine">${esc(r.src)}</p></details></div>`).join("");
 document.getElementById("sections").innerHTML = LYTES.map(L => { const rows = PRACTICES.filter(p => p.l === L.k); return `<details class="lyte sec" id="${L.id}">
   <summary><b>${L.name}</b><span>${esc(SYN[L.k].head)}</span></summary>
