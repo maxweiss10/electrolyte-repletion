@@ -84,24 +84,18 @@ details.st > ul { margin-top: 6px; }
 
 details.row > summary { font-size: 17px !important; padding: 10px 4px !important; }
 .sum { margin-top: 6px; font-size: 16px; }
-.rkey { margin: 0; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
-.rkey p { display: flex; flex-wrap: wrap; gap: 4px 16px; } .rkey b { color: var(--ink); }
-.rkey span { display: inline-flex; align-items: center; gap: 7px; }
 .sw { width: 22px; height: 12px; border-radius: 3px; display: inline-block; }
-.plot { position: relative; padding: 2px 0 4px; }
-.plot { --lab: 66px; } .lane { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); align-items: start; height: 50px; padding-top: 4px; }
-.lane b { font-size: 15px; line-height: 15px; }
-.flag { padding-left: var(--lab); } .flag div { position: relative; height: 33px; } .flag span { position: absolute; top: 4px; background: #56616b; color: #fff; font: 700 13.5px/1 var(--body); padding: 5px 8px; border-radius: 4px; white-space: nowrap; }
-.track q { position: absolute; top: -5px; bottom: -6px; width: 4px; margin-left: -3px; background: #56616b; box-shadow: 0 0 0 1.5px #fff; z-index: 1; quotes: none; } .track q::before, .track q::after { content: none; }
-.track { height: 24px; background: none; } .lane.ev .track u { bottom: 26px; } .lane.ev b { line-height: 24px; } .lane.ev em { top: 3px; }
-.treat { background: #0f5c63; } .none { background: #cdd4d1; }
-.rule { font: 700 24px/1.25 var(--display); } .why { font-size: 16.5px; }
+.plot { --bar: 44px; position: relative; padding-top: 30px; }
+.lane b { position: absolute; top: 0; left: 0; font-size: 16px; line-height: 20px; }
+.flag i { display: block; height: 10px; border: solid #56616b; border-width: 0 4px 4px 0; border-radius: 0 0 2px 0; margin-left: 1px; } .flag span { display: block; margin-top: 6px; color: #56616b; font: 700 16px/20px var(--body); }
+.track q { position: absolute; top: -6px; bottom: -6px; width: 4px; margin-left: -3px; background: #56616b; box-shadow: 0 0 0 2px #fff; z-index: 1; quotes: none; } .track q::before, .track q::after { content: none; }
+.rule { font: 700 26px/1.25 var(--display); } .why { font-size: 16.5px; }
 
-.track { position: relative; height: 30px; }
+.track { position: relative; height: var(--bar); margin-bottom: 33px; }
 .track i { position: absolute; top: 0; bottom: 0; } .track i.first { border-radius: 4px 0 0 4px; } .track i.last { border-radius: 0 4px 4px 0; }
-.track em { white-space: nowrap; position: absolute; top: 6px; transform: translateX(-50%); font: 700 14px/18px var(--body); color: #fff; z-index: 4; }
-.track em.sy { font-size: 13px; } .track em.dk { color: #1b2321; }
-.track u { position: absolute; top: 33px; transform: translateX(-50%); text-decoration: none; font: 700 14.5px/1 var(--body); font-variant-numeric: tabular-nums; background: #fff; padding: 1px; z-index: 2; }
+.track em { white-space: nowrap; position: absolute; top: calc(var(--bar) / 2 - 10px); transform: translateX(-50%); font: 700 16px/20px var(--body); color: #fff; z-index: 4; }
+.track em.dk { color: #1b2321; }
+.track u { position: absolute; top: calc(var(--bar) + 10px); transform: translateX(-50%); text-decoration: none; font: 700 17px/1 var(--body); font-variant-numeric: tabular-nums; background: #fff; padding: 1px; z-index: 2; }
 .harm { background: #b3261e; } .helps, .mine, .high { background: #eb9a33; } .flat, .aim { background: #2f7d4f; }
 .untested { background: repeating-linear-gradient(135deg, #aab3b0 0 2px, #fff 2px 6px); box-shadow: inset 0 0 0 1px #aab3b0; }
 .mine2 { background: repeating-linear-gradient(135deg, #eb9a33 0 4px, #2f7d4f 4px 8px); }
@@ -126,28 +120,30 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
   .wb td.lyte a { margin-top: 0; }
 }
 
-#doseTool { border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px 12px; margin: 0 0 8px; display: flex; flex-direction: column; gap: 20px; }
-.dcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 48px; align-items: start; } .dcols > div { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+#doseTool { border: 1px solid var(--line); border-radius: 8px; padding: 26px 28px 12px; margin: 0 0 8px; display: flex; flex-direction: column; gap: 24px; }
+.dcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 56px; align-items: start; padding-top: 6px; } .dcols > div { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .dhint { color: var(--muted); } .faq { border-top: 1px solid var(--line); } .faq > summary { cursor: pointer; font: 700 18px/1.3 var(--display); padding: 13px 4px; } .dlearn { border-top: 1px solid var(--line); padding-left: 14px; } .dlearn details.row:last-child { border-bottom: 0; }
 .dlearn .more p, .dlearn .more ul { max-width: 80ch; } .dlearn .st .item { margin: 8px 0 14px; } .dlearn .st .item p { font-size: 15.5px; }
 #doseTool [hidden], .dasks:empty, .dout:empty { display: none !important; }
 #doseTool button { font: 600 16px/1.25 var(--body); color: var(--ink); background: #fff; border: 1px solid #9aa5a1; border-radius: 6px; padding: 11px 14px; min-height: 44px; cursor: pointer; text-align: left; }
 #doseTool button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-.dlytes { display: grid; grid-template-columns: repeat(5, minmax(0, 110px)); gap: 8px; } .dlytes button { text-align: center !important; padding: 11px 4px !important; font-size: 18px !important; }
-.dform { display: flex; align-items: center; gap: 10px; font-size: 17px; } .dform label { font-weight: 700; }
+.dlytes { display: grid; grid-template-columns: repeat(5, 96px); gap: 8px; } .dlytes button { text-align: center !important; padding: 11px 4px !important; font-size: 18px !important; }
+.dtop { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 36px; } .dform { display: flex; align-items: center; gap: 10px; font-size: 17px; } .dform label { font-weight: 700; }
 .dform input { width: 92px; font: 700 20px/1 var(--body); padding: 10px; border: 1px solid #9aa5a1; border-radius: 6px; color: var(--ink); background: #fff; }
 .dform input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; } .dunit { color: var(--muted); font-size: 15px; }
-.dplot { max-width: 760px; } .dplot:empty { display: none; }
-.plot.marked { padding-top: 42px; } .plot.marked em { background: #2f7d4f; padding: 0 2px; } .plot.marked em.dk { background: #eb9a33; } .plot.marked em.red { background: #b3261e; }
-.you { position: absolute; top: 0; height: 54px; left: var(--lab); right: 0; z-index: 1; pointer-events: none; }
-.you i { position: absolute; top: 26px; bottom: 0; width: 6px; margin-left: -3px; background: #111; box-shadow: 0 0 0 2px #fff; border-radius: 0 0 3px 3px; }
-.you b { position: absolute; top: 0; background: #111; color: #fff; font: 700 20px/1 var(--body); padding: 6px 11px; border-radius: 6px; white-space: nowrap; }
+.dplot:empty { display: none; }
+.plot.marked { padding-top: 84px; }
+.you { position: absolute; top: 26px; height: 66px; left: 0; right: 0; z-index: 1; pointer-events: none; }
+.you i { position: absolute; top: 30px; bottom: 0; width: 6px; margin-left: -3px; background: #111; box-shadow: 0 0 0 2px #fff; border-radius: 0 0 3px 3px; }
+.you b { position: absolute; top: 0; background: #111; color: #fff; font: 700 23px/1 var(--body); padding: 8px 14px; border-radius: 7px; white-space: nowrap; }
 .dasks { display: flex; flex-wrap: wrap; gap: 8px; }
 .dhead { font: 700 21px/1.3 var(--display); }
-.dout dl { margin: 0; display: flex; flex-direction: column; gap: 12px; } .dout dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 2px 16px; }
-.dout dt { color: var(--muted); font-weight: 600; line-height: 27px; } .dout dd { margin: 0; } .dout dd b { font-size: 19px; line-height: 27px; display: block; } .dout dd span { font-size: 16px; }
+.dout dl { margin: 0; display: flex; flex-direction: column; gap: 12px; } .dout dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 16px; }
+.dout dt { color: var(--muted); font-weight: 600; line-height: 22px; padding-top: 3px; } .dout dd { margin: 0; } .dout dd b { font-size: 19px; line-height: 27px; display: block; } .dout dd span { font-size: 16px; }
 .dout ul { margin: 12px 0 0; padding-left: 20px; font-size: 16px; display: flex; flex-direction: column; gap: 3px; }
-@media (max-width: 860px) { #doseTool { padding: 14px; } #doseTool.has .why { display: none; } } @media (max-width: 520px) { .plot { --lab: 56px; } .lane b { font-size: 13px; } .track u.nl { transform: translateX(-64%); } .track u.nr { transform: translateX(-36%); } } @media (max-width: 860px) { .track em { font-size: 12.5px; padding: 0 !important; } .track em.sy { font-size: 10.5px; } .dout dl > div { grid-template-columns: minmax(0, 1fr); } .dcols { grid-template-columns: minmax(0, 1fr); } .dout dt { line-height: 1.3; } .dlytes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } }
+@media (max-width: 860px) { #doseTool { padding: 18px 16px 8px; gap: 22px; } .rule { font-size: 23px; } }
+@media (max-width: 520px) { .plot { --bar: 42px; } .track em { font-size: 14px; } .track em.sy { font-size: 12px; } .track u { font-size: 15.5px; } .track u.nl { transform: translateX(-60%); } .track u.nr { transform: translateX(-40%); } }
+@media (max-width: 860px) { .dout dl > div { grid-template-columns: minmax(0, 1fr); } .dcols { grid-template-columns: minmax(0, 1fr); } .dout dt { line-height: 1.3; } .dtop { gap: 20px; } .dlytes { width: 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } }
 </style>
 </head>
 <body>
@@ -823,10 +819,12 @@ function learn(r) {
 }
 (function () {
   const box = document.getElementById("doseTool"), keys = Object.keys(DOSE); let key = "k", f = {};
-  box.innerHTML = `<div class="dlytes" role="group" aria-label="Electrolyte">${keys.map(k => `<button type="button" data-k="${k}">${{ k: "K", mg: "Mg", phos: "Phos", ca: "Ca", ica: "iCa" }[k]}</button>`).join("")}</div>
-    <div class="dcols"><div><div class="dform"><label for="dval"></label><input id="dval" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span class="dunit"></span></div>
-      <p class="rule"></p><div class="dplot"></div><p class="why"></p><p class="fine">*Heavily based on MGH\u2019s White Book</p></div>
-    <div class="dans"><div class="dasks" role="group" aria-label="Anything that applies"></div><div class="dout" aria-live="polite"></div></div></div>
+  box.innerHTML = `<div class="dtop"><div class="dlytes" role="group" aria-label="Electrolyte">${keys.map(k => `<button type="button" data-k="${k}">${{ k: "K", mg: "Mg", phos: "Phos", ca: "Ca", ica: "iCa" }[k]}</button>`).join("")}</div>
+    <div class="dform"><label for="dval"></label><input id="dval" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span class="dunit"></span></div></div>
+    <p class="rule"></p><div class="dplot"></div>
+    <div class="dasks" role="group" aria-label="Anything that applies"></div>
+    <div class="dcols"><div class="dans"><div class="dout" aria-live="polite"></div></div>
+    <div class="dev"><p class="why"></p><p class="fine">*Heavily based on MGH\u2019s White Book</p></div></div>
     <details class="faq"><summary>FAQ</summary><div class="dlearn"></div></details>`;
   const $ = q => box.querySelector(q), input = $("#dval");
   function pick(k) {
@@ -838,7 +836,6 @@ function learn(r) {
   function draw() {
     const raw = input.value.trim().replace(",", "."), v = /^\d*\.?\d+$|^\d+\.$/.test(raw) ? parseFloat(raw) : NaN;
     $(".dplot").innerHTML = plot(RANGES[keys.indexOf(key)], isNaN(v) || v < DOSE[key].min ? undefined : v);
-    box.classList.toggle("has", !isNaN(v));
     if (!raw || isNaN(v)) { $(".dasks").innerHTML = ""; $(".dout").innerHTML = `<p class="dhint">${raw ? "Enter a number." : "Enter a level to get the dose."}</p>`; return; }
     const r = advise(key, v, f);
     const had = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : null;
@@ -870,8 +867,8 @@ function plot(r, val) {
   const mark = mp === null ? "" : `<div class="you" aria-hidden="true"><i style="left:${mp}%"></i><b style="left:${mp}%;transform:translateX(${mp > 94 ? -85 : mp < 6 ? -15 : -50}%)">${val < r.lo ? "\u2190 " : ""}${esc(String(val))}${val > r.hi ? " \u2192" : ""}</b></div>`;
   const sx = z => word("Symptoms", z[0] === null ? r.lo : z[0], z[1] === null ? r.hi : z[1], "red sy");
   return `<div class="plot${mark ? " marked" : ""}">
-  <div class="lane" role="img" aria-label="${[1, 2, 3, 0].map(say).join(". ")}"><b>Max\u2019s<br>Policy*</b><div class="track">${flat(main).map(seg).join("")}${symLow[1] < pol[0][1] ? word("Low", Math.max(symLow[1], cut < pol[0][1] ? cut : 0), pol[0][1], "dk") : ""}${sym.map(sx).join("")}${pol[1] ? word("Aim", pol[1][1], aim[0][1]) : word("Aim", aim[0][0], aim[0][1])}${word("High", high[0][0], symHigh ? symHigh[0] : r.hi, "dk")}<q style="left:${pc(cut)}%"></q>${nums(cuts([...main, ...ev]))}</div></div>
-  <div class="flag"><div><span style="left:${pc(cut)}%;transform:translateX(-${pc(cut)}%)">\u2190 Actual repletion evidence</span></div></div>${mark}</div>`; }
+  <div class="lane" role="img" aria-label="${[1, 2, 3, 0].map(say).join(". ")}"><b>Max\u2019s Policy*</b><div class="track">${flat(main).map(seg).join("")}${symLow[1] < pol[0][1] ? word("Low", Math.max(symLow[1], cut < pol[0][1] ? cut : 0), pol[0][1], "dk") : ""}${sym.map(sx).join("")}${pol[1] ? word("Aim", pol[1][1], aim[0][1]) : word("Aim", aim[0][0], aim[0][1])}${word("High", high[0][0], symHigh ? symHigh[0] : r.hi, "dk")}<q style="left:${pc(cut)}%"></q>${nums(cuts([...main, ...ev]))}</div></div>
+  <div class="flag"><i style="width:${pc(cut)}%"></i><span>Actual repletion evidence</span></div>${mark}</div>`; }
 document.getElementById("dosingBody").innerHTML = DOSING.map(d => `<tr><td><b>${esc(d.r)}</b></td><td data-label="What was measured">${esc(d.m)} ${d.src.map(s => `<a href="${esc(s[1])}">${esc(s[0])}</a>`).join(", ")}</td><td data-label="Verdict">${esc(d.v)}</td></tr>`).join("");
 const seen = new Map();
 PRACTICES.forEach(p => p.st.forEach(s => { if (!seen.has(s.u)) seen.set(s.u, s.c); }));
