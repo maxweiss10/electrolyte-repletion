@@ -25,11 +25,6 @@ a { color: var(--accent); text-underline-offset: 2px; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 h1, h2 { font-family: var(--display); margin: 0; line-height: 1.15; text-wrap: balance; }
 p { margin: 0; }
-.bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
-.bar div { max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 4px; overflow-x: auto; }
-.bar a { flex: none; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 16px; padding: 14px 10px; }
-.bar a:hover { color: var(--accent); }
-.bar button { flex: none; margin-left: auto; font: 600 15px/1 var(--body); color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; cursor: pointer; }
 main { max-width: 1240px; margin: 0 auto; padding: 28px 24px 80px; display: flex; flex-direction: column; gap: 36px; }
 h1 { font-size: 34px; }
 .lead { font-size: 18px; margin-top: 8px; max-width: 80ch; }
@@ -76,9 +71,6 @@ details.fold > div { padding: 0 16px 16px; }
 .sources li { break-inside: avoid; padding: 3px 0; }
 .fine { color: var(--muted); font-size: 14.5px; max-width: 90ch; }
 
-.syn { list-style: none; margin: 12px 0 12px; padding: 0 4px; display: flex; flex-direction: column; gap: 9px; font-size: 18px; }
-.syn li { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 18px; align-items: baseline; }
-.syn .chip { justify-self: start; }
 details.fold.deep > summary { font: 600 15px/1.3 var(--body); color: var(--accent); padding: 10px 14px; }
 details.fold.deep > div { padding: 0 14px 6px; }
 
@@ -90,27 +82,18 @@ details.row > summary { grid-template-columns: minmax(0, 1fr) 18px !important; f
 details.st > summary { cursor: pointer; font: 600 15px/1.3 var(--body); color: var(--accent); padding: 4px 0; width: fit-content; }
 details.st > ul { margin-top: 6px; }
 
-details.lyte { border-bottom: 1px solid var(--line); }
-details.lyte > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 150px minmax(0, 1fr) 18px; gap: 16px; padding: 16px 4px; font-size: 19px; align-items: baseline; }
-details.lyte > summary::-webkit-details-marker { display: none; }
-details.lyte > summary b { font-family: var(--display); font-size: 20px; }
-details.lyte > summary::after { content: "+"; color: var(--muted); font-size: 22px; }
-details.lyte[open] > summary::after { content: "\2212"; }
-details.lyte > details.row { margin-left: 166px; }
-details.lyte > details.row:last-child { border-bottom: 0; margin-bottom: 10px; }
 details.row > summary { font-size: 17px !important; padding: 10px 4px !important; }
 .sum { margin-top: 6px; font-size: 16px; }
-.rkey { margin: 14px 0 0; font-size: 15px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 44px; }
+.rkey { margin: 0; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .rkey p { display: flex; flex-wrap: wrap; gap: 4px 16px; } .rkey b { color: var(--ink); }
 .rkey span { display: inline-flex; align-items: center; gap: 7px; }
 .sw { width: 22px; height: 12px; border-radius: 3px; display: inline-block; }
-.rgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 14px; }
-.rcard { border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px 12px; min-width: 0; }
-.rcard h3 { margin: 0 0 8px; font: 700 20px/1.2 var(--display); }
-.rcard h3 small { font: 400 15px/1.2 var(--body); color: var(--muted); margin-left: 6px; }
 .plot { position: relative; padding: 2px 0 4px; }
 .lane { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: end; height: 52px; }
-.lane.ev { height: 42px; } .lane.ev .track { height: 14px; } .lane.ev .track u { bottom: 16px; } .lane.ev b { line-height: 14px; }
+.lane.ev { height: 46px; } .lane.ev .track { height: 24px; background: none; } .lane.ev .track u { bottom: 26px; } .lane.ev b { line-height: 24px; } .lane.ev em { top: 3px; }
+.track s { position: absolute; top: 2px; padding-left: 7px; text-decoration: none; font: 700 14px/20px var(--body); color: var(--ink); white-space: nowrap; }
+.treat { background: #0f5c63; } .none { background: #8b9592; } .unk { background: repeating-linear-gradient(135deg, #8b9592 0 2px, #fff 2px 6px); box-shadow: inset 0 0 0 1px #8b9592; }
+.rule { font: 700 24px/1.25 var(--display); } .why { font-size: 16.5px; }
 .lane b { font-size: 15px; line-height: 30px; }
 .track { position: relative; height: 30px; background: #f0f2f1; border-radius: 3px; }
 .track i { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
@@ -119,25 +102,12 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 .track u { position: absolute; bottom: 32px; transform: translateX(-50%); text-decoration: none; font: 700 14.5px/1 var(--body); font-variant-numeric: tabular-nums; background: #fff; padding: 1px; z-index: 2; }
 .gridl { position: absolute; top: 12px; bottom: 4px; left: 76px; right: 0; pointer-events: none; }
 .gridl i { position: absolute; top: 0; bottom: 0; border-left: 1px solid #cfd6d3; }
-.harm { background: #b3261e; } .helps, .mine, .high { background: #eb9a33; } .flat, .aim { background: #2f7d4f; } .ok { background: #d3e6da; } .mixed { background: #eb9a33; }
+.harm { background: #b3261e; } .helps, .mine, .high { background: #eb9a33; } .flat, .aim { background: #2f7d4f; }
 .untested { background: repeating-linear-gradient(135deg, #aab3b0 0 2px, #fff 2px 6px); box-shadow: inset 0 0 0 1px #aab3b0; }
 .mine2 { background: repeating-linear-gradient(135deg, #eb9a33 0 4px, #2f7d4f 4px 8px); }
-.rcard details { margin-top: 6px; } .rcard details > summary { cursor: pointer; font: 600 15px/1.3 var(--body); color: var(--accent); padding: 4px 0; width: fit-content; }
-.rcard details p { font-size: 15px; margin-top: 5px; }
 @media (max-width: 860px) {
-  .rgrid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .rcard { padding: 14px 14px 10px; }
 
-  details.lyte > summary { grid-template-columns: minmax(0, 1fr) 18px; gap: 2px 10px; }
-  details.lyte > summary b, details.lyte > summary span { grid-column: 1; }
-  details.lyte > summary::after { grid-column: 2; grid-row: 1; }
-  details.lyte > details.row { margin-left: 12px; }
-  .syn li { grid-template-columns: minmax(0, 1fr); gap: 3px; }
-  .syn { font-size: 17px; gap: 12px; }
-  .bar div { padding: 0 8px; }
-  .bar a { padding: 14px 7px; font-size: 15px; }
   
-  .bar button { padding: 8px 9px; font-size: 14px; }
   main { padding: 20px 16px 60px; gap: 28px; }
   h1 { font-size: 27px; }
   details.row > summary { grid-template-columns: minmax(0, 1fr) 18px; gap: 4px 10px; padding: 12px 0; }
@@ -156,7 +126,10 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
   .wb td.lyte a { margin-top: 0; }
 }
 
-#doseTool { border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin: 14px 0 8px; display: flex; flex-direction: column; gap: 14px; }
+#doseTool { border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px 12px; margin: 0 0 8px; display: flex; flex-direction: column; gap: 20px; }
+.dcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 48px; align-items: start; } .dcols > div { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.dhint { color: var(--muted); } .dlearn { border-top: 1px solid var(--line); } .dlearn details.row:last-child { border-bottom: 0; }
+.dlearn .more p, .dlearn .more ul { max-width: 80ch; } .dlearn .st .item { margin: 8px 0 14px; } .dlearn .st .item p { font-size: 15.5px; }
 #doseTool [hidden], .dasks:empty, .dout:empty { display: none !important; }
 #doseTool button { font: 600 16px/1.25 var(--body); color: var(--ink); background: #fff; border: 1px solid #9aa5a1; border-radius: 6px; padding: 11px 14px; min-height: 44px; cursor: pointer; text-align: left; }
 #doseTool button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -165,38 +138,30 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 .dform input { width: 92px; font: 700 20px/1 var(--body); padding: 10px; border: 1px solid #9aa5a1; border-radius: 6px; color: var(--ink); background: #fff; }
 .dform input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; } .dunit { color: var(--muted); font-size: 15px; }
 .dplot { max-width: 760px; } .dplot:empty { display: none; }
-.plot.marked { padding-bottom: 28px; } .plot.marked em { background: #2f7d4f; padding: 0 2px; } .plot.marked em.dk { background: #eb9a33; } .plot.marked em.red { background: #b3261e; }
+.plot.marked { padding-bottom: 28px; } .plot.marked .ev em { background: #0f5c63 !important; } .plot.marked em { background: #2f7d4f; padding: 0 2px; } .plot.marked em.dk { background: #eb9a33; } .plot.marked em.red { background: #b3261e; }
 .you { position: absolute; top: 18px; bottom: 0; left: 76px; right: 0; z-index: 3; pointer-events: none; }
 .you i { position: absolute; top: 0; bottom: 22px; width: 4px; margin-left: -2px; background: #111; box-shadow: 0 0 0 1.5px #fff; }
 .you b { position: absolute; bottom: 0; background: #111; color: #fff; font: 700 15px/1 var(--body); padding: 4px 7px; border-radius: 4px; white-space: nowrap; }
 .dasks { display: flex; flex-wrap: wrap; gap: 8px; }
-.dout { border-top: 1px solid var(--line); padding-top: 14px; } .dhead { font: 700 21px/1.3 var(--display); }
-.dout dl { margin: 0; display: flex; flex-direction: column; gap: 12px; } .dout dl > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 2px 16px; }
+.dhead { font: 700 21px/1.3 var(--display); }
+.dout dl { margin: 0; display: flex; flex-direction: column; gap: 12px; } .dout dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 2px 16px; }
 .dout dt { color: var(--muted); font-weight: 600; line-height: 27px; } .dout dd { margin: 0; } .dout dd b { font-size: 19px; line-height: 27px; display: block; } .dout dd span { font-size: 16px; }
 .dout ul { margin: 12px 0 0; padding-left: 20px; font-size: 16px; display: flex; flex-direction: column; gap: 3px; }
-@media (max-width: 860px) { #doseTool { padding: 14px; } .dout dl > div { grid-template-columns: minmax(0, 1fr); } .dout dt { line-height: 1.3; } .dlytes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } }
+@media (max-width: 860px) { #doseTool { padding: 14px; } #doseTool.has .why { display: none; } .dout dl > div { grid-template-columns: minmax(0, 1fr); } .dcols { grid-template-columns: minmax(0, 1fr); } .dout dt { line-height: 1.3; } .dlytes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } }
 </style>
 </head>
 <body>
-<nav class="bar" aria-label="Sections"><div>
-  <a href="#ranges">Ranges</a><a href="#evidence">Evidence</a><a href="#more">More</a><a href="#my-practice">My table</a>
-  <button type="button" id="toggleAll">Open all</button>
-</div></nav>
 <main>
   <header>
     <h1>Inpatient Electrolyte Repletion</h1>
     <p class="lead"><a href="https://pearls.maxweiss10.workers.dev/#2026-09-16-electrolyte-repletion" target="_blank" rel="noopener">My repletion pearl: goals, doses, routes</a></p>
   </header>
 
-  <section class="sec" id="dose"><div class="sechead"><h2>What to give</h2></div>
-    <div id="doseTool"></div>
+  <section id="dose"><div id="doseTool"></div>
     <p class="fine">Adults. Doses follow my pearl and the White Book. Not an order set.</p></section>
-  <section class="sec" id="ranges"><div class="sechead"><h2>The ranges</h2></div>
-    <div class="rkey"><p><b>Range</b><span><i class="sw aim"></i>Aim</span><span><i class="sw mine"></i>Low or high</span><span><i class="sw harm"></i>Symptoms likely</span><span><i class="sw mine2"></i>Low only if CAD or arrhythmia</span></p><p><b>Deaths</b><span><i class="sw flat"></i>Fewest</span><span><i class="sw mixed"></i>Studies disagree</span><span><i class="sw harm"></i>More</span></p><p>Linked to the level, not proven to be caused by it.</p></div>
-    <div id="rangeCards" class="rgrid"></div></section>
-  <section class="sec" id="evidence"><div class="sechead"><h2>The evidence</h2></div><div id="sections"></div></section>
 
   <section class="sec" id="more">
+    <details class="fold"><summary>Dosing studies, protocols, sources</summary><div>
     <details class="fold"><summary>Dosing rules</summary><div>
       <div class="tablewrap"><table class="stack"><thead><tr><th>Rule</th><th>What was measured</th><th>Verdict</th></tr></thead><tbody id="dosingBody"></tbody></table></div>
     </div></details>
@@ -223,6 +188,7 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
       <ul class="sources" id="sourceList"></ul>
     </div></details>
     <p class="fine" style="margin-top:14px">Checked 14 Dec 2026. Not a protocol.</p>
+  </div></details>
   </section>
   <section class="sec" id="my-practice">
       <div class="sechead"><h2>What I do</h2></div>
@@ -666,35 +632,6 @@ const DOSING = [
 
 const EXTRAS = [["Cheungpasitporn, Hosp Pract 2018 (phosphate)", P + "29848117/"], ["Cheungpasitporn, Endocr Res 2018 (calcium)", P + "29381079/"], ["Cheungpasitporn, Hosp Pract 2020 (magnesium)", P + "32005074/"], ["Egi, Crit Care Med 2011", P + "21099425/"], ["Hijazi, Ann Saudi Med 2005", P + "15977686/"], ["Kanji, Intensive Crit Care Nurs 2009", P + "19398203/"], ["Todd, Am J Surg 2009", P + "19969151/"], ["Couture, Can J Hosp Pharm 2013", P + "23616673/"], ["Pearson, J Intensive Care Med 2018", P + "27881698/"], ["Joseph, Sci Rep 2018", P + "30093668/"], ["Yarnell, PLoS One 2026", P + "42391217/"], ["Bachmann, Sci Rep 2025", P + "40263430/"], ["Kruse, Arch Intern Med 1990", P + "2310280/"], ["Hamill, Crit Care Med 1991", P + "2026032/"], ["Potassium chloride injection, FDA label", "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=559a0a8c-a8fe-40a5-b196-21f9308780ab"], ["Mathews, 2022", P + "36505214/"], ["Hammond, 2019", P + "28703019/"], ["Doshi, 2020", P + "31983769/"], ["Ku, 2018", P + "29508140/"], ["Brown, JPEN 2006", P + "16639067/"], ["Taylor, J Am Coll Surg 2004", P + "14759775/"], ["Perreault, Ann Pharmacother 1997", P + "9184705/"]];
 
-const SYN = {
-  k: { head: "Replete below 3.5. Four is habit.", lines: [
-    ["Heart surgery: 3.6 was as good as 4.5.", [0]],
-    ["MI, heart failure, ICU: above 4 adds nothing.", [1, 2, 4, 3]],
-    ["3.0 to 3.5: more deaths, but no proof repleting helps. Below 3.0: treat.", [5, 6]],
-    ["Oral works as well as IV.", [10]],
-    ["Ileus: no evidence.", [7]],
-    ["Will not correct: give Mg.", [8, 9]] ] },
-  mg: { head: "Two is habit. It works as a drug.", lines: [
-    ["Above 2: no fewer arrhythmias.", [0, 2]],
-    ["Torsades, fast AF: give at any level.", [1, 6]],
-    ["MI, AF prevention after surgery: no benefit.", [5, 3, 4]],
-    ["An IV dose is mostly urine by morning.", [9, 7]],
-    ["Stoma: fix salt and water first.", [8]] ] },
-  phos: { head: "Treat below 1.0. The rest is habit.", lines: [
-    ["Below 1.0 or weak: treat.", [0]],
-    ["1.0 to 2.5: repletion changed nothing.", [1]],
-    ["Refeeding: slow the feeds.", [2, 3]],
-    ["Enteral works as well as IV.", [5]],
-    ["DKA: no benefit.", [4]],
-    ["Liver resection: the drop may be a good sign.", [6]] ] },
-  ca: { head: "Do not correct for albumin. Treat symptoms.", lines: [
-    ["Corrected calcium hides true lows.", [0]],
-    ["Symptoms, long QT, Ca below 7.6: treat.", [1, 2]],
-    ["Sepsis: calcium is linked to harm.", [3]],
-    ["Massive transfusion: treat iCa below 0.9. Do not overshoot.", [4]],
-    ["Thyroidectomy: calcium plus vitamin D works.", [5, 6]],
-    ["Cardiac arrest: no.", [7]] ] }
-};
 const GL = {
   k: [
     ["No society sets a routine inpatient threshold", "https://kdigo.org/wp-content/uploads/2018/04/KDIGO-Potassium-Management-Final-publication.pdf", "KDIGO 2020: treatment thresholds “have not been defined”."],
@@ -736,49 +673,59 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const RANGES = [
   { n: "Potassium", u: "mEq/L", lo: 2.5, hi: 6.5, lanes: [
     ["Symptoms", "below 3.0 (VT/VF risk below 2.5), above 6.0", [[null, 3, "harm"], [6, null, "harm"]]],
-    ["Deaths", "In 73,983 inpatients, deaths were fewest at 4.0 to 4.5. Odds were 3.3 times higher below 3.0, 2.4 at 3.0 to 3.5, 1.4 at 3.5 to 4.0, and 1.9 at 5.0 to 5.5. In MI, deaths were fewest at 3.5 to 4.5 and doubled at 4.5 to 5.0.", [[null, 3.5, "harm"], [3.5, 4, "mixed"], [4, 4.5, "flat"], [4.5, 5, "mixed"], [5, null, "harm"]]],
     ["Policy", "replete below 3.5; below 4.0 if CAD or arrhythmia", [[null, 3.5, "mine"], [3.5, 4, "mine2"]]],
-    ["Aim", "3.5 to 4.5", [[3.5, 4.5, "aim"]]],
+    ["Aim", "3.5 to 5.0. No reason to push past 4.5.", [[3.5, 5, "aim"]]],
     ["Too high", "above 5.0; emergency above 6.0 or any ECG change", [[5, null, "high"]]] ],
-    rep: "3.5 to 4.5: no. 3.0 to 3.4: no, in one small study. Below 3.0: assumed, never tested.",
+    rule: "Replete below 3.5.", why: "Low potassium can cause arrhythmias. Aiming for 4 has not helped inpatients, even after heart surgery. Many still do it for CAD or arrhythmia.",
+    ev: [[null, 3.5, "treat", "Treat"], [3.5, 4.5, "none", "No benefit"]],
+    dead: "In 73,983 inpatients, deaths were fewest at 4.0 to 4.5. Odds were 3.3 times higher below 3.0, 2.4 at 3.0 to 3.5, 1.4 at 3.5 to 4.0, and 1.9 at 5.0 to 5.5. In MI, deaths were fewest at 3.5 to 4.5 and doubled at 4.5 to 5.0.",
+    rows: [["Why not aim for 4?", "k", [[0, "After heart surgery"], [1, "Acute MI"], [2, "Heart failure"], [4, "ICU"], [3, "Outpatients with a defibrillator"]]], ["Is there proof for treating below 3.5?", "k", [[5, "3.0 to 3.5"], [6, "Below 3.0"]]], ["PO or IV?", "k", [[10]]], ["It will not come up. Give magnesium?", "k", [[8]]], ["When to hold insulin in DKA?", "k", [[9]]], ["Does it help ileus?", "k", [[7]]]], gl: GL.k,
     note: "Exceptions: torsades 4.5 to 5. DKA 4 to 5. Hemodialysis: replete only below 3.0.",
-    src: "From the White Book (p. 99, 101): replete below 3.5 or 4.0, dialysis below 3.0, symptoms below 3.0, treat above 6.0. Not in the White Book: the 4.5 top of the aim (evidence) and the 5.0 high line (usual lab limit). Deaths: Cheungpasitporn 2018 (all inpatients), Goyal 2012 (MI). Repleting: TIGHT K 2024 (heart surgery, replete below 3.6 or below 4.5), Bosch 2024 (ICU), Wongtanasarasin 2023 (3.0 to 3.4, 724 matched ED patients). Symptoms can appear at other levels if the change is fast, and the ECG does not track the number." },
+    src: "From the White Book (p. 99, 101): replete below 3.5 or 4.0, dialysis below 3.0, symptoms below 3.0, treat above 6.0. Not in the White Book: the 5.0 high line (usual lab limit). Evidence bar: TIGHT K 2024 (heart surgery, replete below 3.6 or below 4.5), Bosch 2024 (ICU), Wongtanasarasin 2023 (3.0 to 3.4, 724 matched ED patients). Symptoms can appear at other levels if the change is fast, and the ECG does not track the number." },
   { n: "Magnesium", u: "mg/dL", lo: 0.9, hi: 4.3, lanes: [
     ["Symptoms", "below about 1.2, above 4", [[null, 1.2, "harm"], [4, null, "harm"]]],
-    ["Deaths", "In 65,974 inpatients, hospital deaths were fewest at 1.7 to 1.89 and higher below 1.7 and at 2.3 or above. At one year, low levels no longer mattered and high ones still did.", [[null, 1.7, "harm"], [1.7, 2.3, "flat"], [2.3, null, "harm"]]],
     ["Policy", "replete below 1.7; below 2.0 if CAD or arrhythmia", [[null, 1.7, "mine"], [1.7, 2, "mine2"]]],
     ["Aim", "1.7 to 2.3", [[1.7, 2.3, "aim"]]],
     ["Too high", "above 2.3 stop; toxic above 4", [[2.3, null, "high"]]] ],
-    rep: "1.6 to 2.3: no. Below 1.6: never tested.",
+    rule: "Replete below 1.7.", why: "Aiming for 2 has not prevented arrhythmias. Many still do it for CAD or arrhythmia. Torsades is different: give 2 g IV at any level.",
+    ev: [[null, 1.7, "treat", "Treat"], [1.7, 2.3, "none", "No benefit"]],
+    dead: "In 65,974 inpatients, hospital deaths were fewest at 1.7 to 1.89 and higher below 1.7 and at 2.3 or above. At one year, low levels no longer mattered and high ones still did.",
+    rows: [["Why not aim for 2?", "mg", [[0, "Most inpatients"], [2, "On QT-prolonging drugs"]]], ["Torsades or fast AF?", "mg", [[1, "Torsades"], [6, "Fast AF"]]], ["PO or IV?", "mg", [[9]]], ["Can I trust a normal level?", "mg", [[7]]], ["Does it help in MI or after surgery?", "mg", [[5, "Acute MI"], [3, "After heart surgery"], [4, "After lung or esophageal surgery"]]], ["High-output stoma?", "mg", [[8]]]], gl: GL.mg,
     note: "Exceptions: torsades and fast AF. Give it at any level.",
-    src: "From the White Book (p. 100, 101): replete below 1.7 or 2.0, symptoms above 4. Not in the White Book: the 2.3 top (evidence) and the 1.2 symptom line (StatPearls, NBK500003). Deaths: Cheungpasitporn 2015 and 2020. Repleting: Goulden 2026 (cutoffs 1.6 to 2.0), Yarnell 2026 (cutoff 2.3). A normal level does not rule out depletion." },
+    src: "From the White Book (p. 100, 101): replete below 1.7 or 2.0, symptoms above 4. Not in the White Book: the 2.3 top (evidence) and the 1.2 symptom line (StatPearls, NBK500003). Evidence bar: Goulden 2026 (cutoffs 1.6 to 2.0), Yarnell 2026 (cutoff 2.3). A normal level does not rule out depletion." },
   { n: "Phosphate", u: "mg/dL", lo: 0, hi: 6.5, lanes: [
     ["Symptoms", "below 1.0. High phosphate only causes them by dropping calcium.", [[null, 1, "harm"]]],
-    ["Deaths", "In 42,336 inpatients, deaths were fewest at 3.1 to 4.2. Odds were 1.6 times higher below 2.5, 1.6 at 4.3 to 4.8, and 3.9 at 4.9 or above. ICU studies disagree on 1.5 to 2.5.", [[null, 1.5, "harm"], [1.5, 2.5, "mixed"], [2.5, 4.2, "flat"], [4.2, null, "harm"]]],
     ["Policy", "replete below 2.0; IV below 1.0, or below 1.5 with symptoms", [[null, 2, "mine"]]],
     ["Aim", "2.0 to 4.5", [[2, 4.5, "aim"]]],
     ["Too high", "above 4.5 (usual lab limit)", [[4.5, null, "high"]]] ],
-    rep: "1.0 to 2.5: no. Below 1.0: stronger muscle in small studies.",
+    rule: "Replete below 2. Urgent below 1.", why: "Below 1, muscles weaken, including the diaphragm. Between 1 and 2.5, treating did not change ICU outcomes, so it is less urgent.",
+    ev: [[null, 1, "treat", "Treat"], [1, 2.5, "none", "No benefit"]],
+    dead: "In 42,336 inpatients, deaths were fewest at 3.1 to 4.2. Odds were 1.6 times higher below 2.5, 1.6 at 4.3 to 4.8, and 3.9 at 4.9 or above. ICU studies disagree on 1.5 to 2.5.",
+    rows: [["Why is below 1 urgent?", "phos", [[0]]], ["Does treating 1 to 2.5 help?", "phos", [[1]]], ["PO or IV?", "phos", [[5]]], ["Refeeding?", "phos", [[2, "When phosphate falls"], [3, "Who is at risk, and starting rates"]]], ["DKA?", "phos", [[4]]], ["After liver resection?", "phos", [[6]]]], gl: GL.phos,
     note: "Exception: refeeding. A fall of more than 0.5 matters more than the number, so slow the feeds.",
-    src: "From the White Book (p. 100, 101): replete below 2.0, symptoms below 1.0, IV cutoffs. Not in the White Book: the 4.5 high line (usual lab limit). Deaths: Cheungpasitporn 2018, Attokaran 2024, Sin 2021, Suzuki 2013. Repleting: Aubier 1985 and similar small studies (muscle strength improved, some patients were above 1.0), Lin 2026 (14,823 ICU patients below 2.5), Lauwers 2025 (refeeding)." },
+    src: "From the White Book (p. 100, 101): replete below 2.0, symptoms below 1.0, IV cutoffs. Not in the White Book: the 4.5 high line (usual lab limit). Evidence bar: Aubier 1985 and similar small studies (muscle strength improved, some patients were above 1.0), Lin 2026 (14,823 ICU patients below 2.5), Lauwers 2025 (refeeding)." },
   { n: "Calcium, total", u: "mg/dL, uncorrected", lo: 5.5, hi: 15, lanes: [
     ["Symptoms", "below 7.5, above 12", [[null, 7.5, "harm"], [12, null, "harm"]]],
-    ["Deaths", "In 18,437 inpatients, odds of death were 2.9 times higher below 7.9, 1.7 at 7.9 to 8.4, and 1.7 at 10.1 or above.", [[null, 8.4, "harm"], [8.4, 10.1, "flat"], [10.1, null, "harm"]]],
     ["Policy", "replete below 7.5, or for symptoms or a long QTc", [[null, 7.5, "mine"]]],
     ["Aim", "7.5 to 10.5 without symptoms", [[7.5, 10.5, "aim"]]],
     ["Too high", "above 10.5; urgent above 14", [[10.5, null, "high"]]] ],
-    rep: "Never tested at any level.",
+    rule: "Treat symptoms, a long QTc, or a level below 7.5.", why: "Do not correct for albumin. If the level is low and it matters, send an ionized calcium.",
+    ev: [[null, 7.5, "treat", "Treat"], [7.5, 8.5, "unk", "Not studied"]],
+    dead: "In 18,437 inpatients, odds of death were 2.9 times higher below 7.9, 1.7 at 7.9 to 8.4, and 1.7 at 10.1 or above.",
+    rows: [["Why not correct for albumin?", "ca", [[0]]], ["When should I give IV calcium?", "ca", [[1]]], ["Low but no symptoms?", "ca", [[2]]], ["After thyroid or parathyroid surgery?", "ca", [[5, "Thyroidectomy"], [6, "Parathyroidectomy"]]]], gl: [2, 3, 4].map(i => GL.ca[i]),
     note: "Low albumin? Skip the correction and send an ionized calcium.",
-    src: "From the White Book (p. 101, 177): replete below 7.5, low below 8.5, high above 10.5, severe above 14. Symptoms above 12: Merck Manual; the White Book calls 12 to 14 moderate. Deaths: Cheungpasitporn 2018. Symptoms depend on how fast it changed." },
+    src: "From the White Book (p. 101, 177): replete below 7.5, low below 8.5, high above 10.5, severe above 14. Symptoms above 12: Merck Manual; the White Book calls 12 to 14 moderate. Evidence bar: Society for Endocrinology 2016 (below 7.6, expert advice). Symptoms depend on how fast it changed." },
   { n: "Calcium, ionized", u: "mmol/L", lo: 0.6, hi: 1.6, lanes: [
     ["Symptoms", "below 0.8", [[null, 0.8, "harm"]]],
-    ["Deaths", "In 33,255 inpatients, deaths rose below 1.15 and at 1.30 or above. In 7,024 ICU patients, only below 0.8 and above 1.4 held up. In trauma, below 0.9 and at 1.4 or above.", [[null, 0.9, "harm"], [0.9, 1.15, "mixed"], [1.15, 1.3, "flat"], [1.3, 1.4, "mixed"], [1.4, null, "harm"]]],
     ["Policy", "replete below 1.15; IV below 1.0", [[null, 1.15, "mine"]]],
     ["Aim", "1.15 to 1.3", [[1.15, 1.3, "aim"]]],
     ["Too high", "above 1.3", [[1.3, null, "high"]]] ],
-    rep: "No trial. In sepsis, giving calcium was linked to harm.",
+    rule: "Replete below 1.15. IV below 1.0.", why: "The case is strongest in major bleeding. In sepsis, giving calcium has been linked to harm.",
+    ev: [[null, 0.9, "treat", "Treat"], [0.9, 1.15, "unk", "Unclear"]],
+    dead: "In 33,255 inpatients, deaths rose below 1.15 and at 1.30 or above. In 7,024 ICU patients, only below 0.8 and above 1.4 held up. In trauma, below 0.9 and at 1.4 or above.",
+    rows: [["Why be careful in sepsis?", "ca", [[3]]], ["Massive transfusion?", "ca", [[4]]], ["Cardiac arrest?", "ca", [[7]]]], gl: [0, 1, 5, 6].map(i => GL.ca[i]),
     note: "My 1.15 cutoff is stricter than the evidence asks for, mainly in sepsis. The trauma guidance accepts 1.0 to 1.3.",
-    src: "From the White Book (p. 101, 177): replete below 1.15, IV below 1.0, severe below 0.8, high above 1.3. Deaths: Thongprayoon 2020, Egi 2011 (ICU), Helsloot 2023 (trauma). Repleting: Collage 2013 and Melchers 2025 (sepsis and ICU cohorts; one large cohort found the opposite). Upper limit: ACS trauma transfusion guidance 2026." }
+    src: "From the White Book (p. 101, 177): replete below 1.15, IV below 1.0, severe below 0.8, high above 1.3. Evidence bar: Helsloot 2023 (trauma, below 0.9), Collage 2013 and Melchers 2025 (sepsis and ICU cohorts; one large cohort found the opposite). Upper limit: ACS trauma transfusion guidance 2026." }
 ];
 /* Two bars per card. Range = policy, aim and too high on one line, with symptom levels painted over the ends. */
 /* Dose picker. advise() is pure: level + answers in, asks + orders out. Doses follow the pearl / White Book. */
@@ -860,17 +807,35 @@ function advise(key, v, f) {
   return L.run(v, f);
 }
 
+const row = (t, body) => `<details class="row"><summary><span>${esc(t)}</span></summary><div class="more">${body}</div></details>`;
+function learn(r) {
+  const ask = x => { const all = PRACTICES.filter(p => p.l === x[1]), ps = x[2].map(i => [all[i[0]], i[1]]);
+    return row(x[0], ps.map(([p, w]) => `<p>${w ? `<b>${esc(w)}:</b> ` : ""}${esc(p.v)}</p>`).join("")
+      + `<details class="st"><summary>Numbers and studies</summary>${ps.map(([p, w]) => `<div class="item">${w ? `<p><b>${esc(w)}</b></p>` : ""}<p>${esc(p.sum)}</p><ul>${p.st.map(t => `<li><a href="${esc(t.u)}">${esc(t.c)}</a>. ${esc(t.t)}</li>`).join("")}</ul></div>`).join("")}</details>`); };
+  return r.rows.map(ask).join("")
+    + row("What do guidelines say?", `<ul>${r.gl.map(g => `<li><a href="${esc(g[1])}">${esc(g[0])}</a>. ${esc(g[2])}</li>`).join("")}</ul>`)
+    + row("Where do these ranges come from?", `<p>${esc(r.note)}</p><p><b>Symptoms:</b> ${esc(r.lanes[0][1])}</p><p><b>Deaths:</b> ${esc(r.dead)} Sicker patients have more abnormal labs, so this does not prove that fixing the number helps.</p><p>${esc(r.src)}</p>`);
+}
 (function () {
-  const box = document.getElementById("doseTool"); let key = null, f = {};
-  box.innerHTML = `<div class="dlytes" role="group" aria-label="Electrolyte">${Object.keys(DOSE).map(k => `<button type="button" data-k="${k}" aria-pressed="false">${{ k: "K", mg: "Mg", phos: "Phos", ca: "Ca", ica: "iCa" }[k]}</button>`).join("")}</div>
-    <div class="dform" hidden><label for="dval"></label><input id="dval" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span class="dunit"></span></div><div class="dplot"></div>
-    <div class="dasks" role="group" aria-label="Anything that applies"></div><div class="dout" aria-live="polite"></div>`;
+  const box = document.getElementById("doseTool"), keys = Object.keys(DOSE); let key = "k", f = {};
+  box.innerHTML = `<div class="dlytes" role="group" aria-label="Electrolyte">${keys.map(k => `<button type="button" data-k="${k}">${{ k: "K", mg: "Mg", phos: "Phos", ca: "Ca", ica: "iCa" }[k]}</button>`).join("")}</div>
+    <div class="dcols"><div><div class="dform"><label for="dval"></label><input id="dval" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span class="dunit"></span></div>
+      <p class="rule"></p><div class="dplot"></div><p class="rkey"></p><p class="why"></p></div>
+    <div class="dans"><div class="dasks" role="group" aria-label="Anything that applies"></div><div class="dout" aria-live="polite"></div></div></div>
+    <div class="dlearn"></div>`;
   const $ = q => box.querySelector(q), input = $("#dval");
+  function pick(k) {
+    key = k; f = {}; input.value = ""; const R = RANGES[keys.indexOf(k)];
+    box.querySelectorAll(".dlytes button").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === k));
+    $(".dform label").textContent = R.n; $(".dunit").textContent = R.u; $(".rule").textContent = R.rule; $(".why").textContent = R.why;
+    $(".rkey").innerHTML = `<span><i class="sw harm"></i>Symptoms likely</span>` + (R.lanes[1][2][1] ? `<span><i class="sw mine2"></i>Low only if CAD or arrhythmia</span>` : "");
+    $(".dlearn").innerHTML = learn(R); draw();
+  }
   function draw() {
     const raw = input.value.trim().replace(",", "."), v = /^\d*\.?\d+$|^\d+\.$/.test(raw) ? parseFloat(raw) : NaN;
-    const R = key ? RANGES[Object.keys(DOSE).indexOf(key)] : null;
-    $(".dplot").innerHTML = R ? plot(R, isNaN(v) || v < DOSE[key].min ? undefined : v) : "";
-    if (!raw || isNaN(v)) { $(".dasks").innerHTML = ""; $(".dout").innerHTML = raw ? `<p class="dhead">Enter a number.</p>` : ""; return; }
+    $(".dplot").innerHTML = plot(RANGES[keys.indexOf(key)], isNaN(v) || v < DOSE[key].min ? undefined : v);
+    box.classList.toggle("has", !isNaN(v));
+    if (!raw || isNaN(v)) { $(".dasks").innerHTML = ""; $(".dout").innerHTML = `<p class="dhint">${raw ? "Enter a number." : "Enter a level to get the dose."}</p>`; return; }
     const r = advise(key, v, f);
     const had = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : null;
     $(".dasks").innerHTML = r.asks.map(a => `<button type="button" data-f="${a[0]}" aria-pressed="${!!f[a[0]]}">${esc(a[1])}</button>`).join("");
@@ -880,48 +845,32 @@ function advise(key, v, f) {
   }
   box.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.k) {
-      key = b.dataset.k; f = {}; input.value = "";
-      box.querySelectorAll(".dlytes button").forEach(x => x.setAttribute("aria-pressed", x === b));
-      $(".dform").hidden = false; $(".dform label").textContent = DOSE[key].n; $(".dunit").textContent = DOSE[key].u; draw(); input.focus();
-    } else { f[b.dataset.f] = !f[b.dataset.f]; draw(); }
+    if (b.dataset.k) { pick(b.dataset.k); if (matchMedia("(pointer: fine)").matches) input.focus(); }
+    else { f[b.dataset.f] = !f[b.dataset.f]; draw(); }
   });
-  input.addEventListener("input", draw);
+  input.addEventListener("input", draw); pick("k");
 })();
 function plot(r, val) {
   const pc = v => (v - r.lo) / (r.hi - r.lo) * 100, fmt = v => Math.abs(v * 10 - Math.round(v * 10)) < 1e-6 ? v.toFixed(1) : String(v);
-  const [sym, ev, pol, aim, high] = r.lanes.map(l => l[2]);
+  const [sym, pol, aim, high] = r.lanes.map(l => l[2]), ev = r.ev;
   const cuts = zs => [...new Set(zs.flatMap(z => [z[0], z[1]]).filter(v => v !== null))].sort((a, b) => a - b);
   const seg = z => { const a = z[0] === null ? r.lo : z[0], b = z[1] === null ? r.hi : z[1]; return `<i class="${z[2]}" style="left:${pc(a)}%;width:calc(${pc(b) - pc(a)}% - ${z[1] === null ? 0 : 1}px)"></i>`; };
   const nums = c => c.map((v, i) => { const near = w => w !== undefined && Math.abs(pc(w) - pc(v)) < 10; return `<u style="left:${pc(v)}%${near(c[i + 1]) === near(c[i - 1]) ? "" : near(c[i + 1]) ? ";transform:translateX(-72%)" : ";transform:translateX(-28%)"}">${fmt(v)}</u>`; }).join("");
   const word = (t, a, b, c) => `<em class="${c || ""}" style="left:${(pc(a) + pc(b)) / 2}%">${t}</em>`;
   const symHigh = sym.find(z => z[1] === null), symLow = sym.find(z => z[0] === null);
-  const gap = high[0][0] > aim[0][1] ? [[aim[0][1], high[0][0], "ok"]] : [];
-  const main = [...high, ...gap, ...aim, ...pol, ...sym], mc = cuts(main), ec = cuts(ev);
+  const main = [...high, ...aim, ...pol, ...sym], mc = cuts(main), ec = cuts(ev);
   const say = k => esc(r.lanes[k][0] + " " + r.lanes[k][1]);
   const mp = val === undefined ? null : Math.max(0, Math.min(100, pc(val)));
   const mark = mp === null ? "" : `<div class="you" aria-hidden="true"><i style="left:${mp}%"></i><b style="left:${mp}%;transform:translateX(${mp > 94 ? -85 : mp < 6 ? -15 : -50}%)">${val < r.lo ? "\u2190 " : ""}${esc(String(val))}${val > r.hi ? " \u2192" : ""}</b></div>`;
   return `<div class="plot${mark ? " marked" : ""}">
   <div class="gridl" aria-hidden="true">${[...new Set([...mc, ...ec])].map(v => `<i style="left:${pc(v)}%"></i>`).join("")}</div>
-  <div class="lane" role="img" aria-label="${[2, 3, 4, 0].map(say).join(". ")}"><b>Range</b><div class="track">${main.map(seg).join("")}${symLow[1] < pol[0][1] ? word("Low", symLow[1], pol[0][1], "dk") : word("Low", r.lo, pol[0][1], "red")}${pol[1] ? word("Aim", aim[0][1], aim[0][1], "end") : word("Aim", aim[0][0], aim[0][1])}${word("High", high[0][0], symHigh ? symHigh[0] : r.hi, "dk")}${nums(mc)}</div></div>
-  <div class="lane ev" role="img" aria-label="${say(1)}"><b>Deaths</b><div class="track">${ev.map(seg).join("")}${nums(ec.filter(v => !mc.includes(v)))}</div></div>${mark}</div>`; }
-document.getElementById("rangeCards").innerHTML = RANGES.map(r => `<div class="rcard"><h3>${esc(r.n)}<small>${esc(r.u)}</small></h3>${plot(r)}<p class="rnote"><b>Does repleting help?</b> ${esc(r.rep)}</p>
-  <details><summary>Details</summary><p>${esc(r.note)}</p>${r.lanes.map(l => `<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join("")}<p class="fine">${esc(r.src)}</p></details></div>`).join("");
-document.getElementById("sections").innerHTML = LYTES.map(L => { const rows = PRACTICES.filter(p => p.l === L.k); return `<details class="lyte sec" id="${L.id}">
-  <summary><b>${L.name}</b><span>${esc(SYN[L.k].head)}</span></summary>
-  ${SYN[L.k].lines.map(x => `<details class="row"><summary><span>${esc(x[0])}</span></summary><div class="more">
-    ${x[1].map(i => rows[i]).map(p => `<div class="item"><p>${esc(p.v)}</p>
-      <details class="st"><summary>Evidence and ${p.st.length} ${p.st.length === 1 ? "study" : "studies"}</summary><p class="sum">${esc(p.sum)}</p><ul>${p.st.map(t => `<li><a href="${esc(t.u)}">${esc(t.c)}</a>. ${esc(t.t)}</li>`).join("")}</ul></details></div>`).join("")}
-  </div></details>`).join("")}
-  <details class="row"><summary><span>What the guidelines say</span></summary><div class="more"><ul>${GL[L.k].map(g => `<li><a href="${esc(g[1])}">${esc(g[0])}</a>. ${esc(g[2])}</li>`).join("")}</ul></div></details>
-</details>`; }).join("");
+  <div class="lane" role="img" aria-label="${[1, 2, 3, 0].map(say).join(". ")}"><b>Range</b><div class="track">${main.map(seg).join("")}${symLow[1] < pol[0][1] ? word("Low", symLow[1], pol[0][1], "dk") : word("Low", r.lo, pol[0][1], "red")}${pol[1] ? (pc(aim[0][1]) - pc(pol[1][1]) > 15 ? word("Aim", pol[1][1], aim[0][1]) : word("Aim", aim[0][1], aim[0][1], "end")) : word("Aim", aim[0][0], aim[0][1])}${word("High", high[0][0], symHigh ? symHigh[0] : r.hi, "dk")}${nums(mc)}</div></div>
+  <div class="lane ev" role="img" aria-label="${esc("Evidence. " + r.ev.map(z => (z[0] === null ? "Below " + z[1] : z[0] + " to " + z[1]) + ": " + z[3]).join(". "))}"><b>Evidence</b><div class="track">${ev.map(seg).join("")}${word(ev[0][3], r.lo, ev[0][1])}<s style="left:${pc(ev[1][1])}%">${ev[1][3]}</s>${nums(ec.filter(v => !mc.includes(v)))}</div></div>${mark}</div>`; }
 document.getElementById("dosingBody").innerHTML = DOSING.map(d => `<tr><td><b>${esc(d.r)}</b></td><td data-label="What was measured">${esc(d.m)} ${d.src.map(s => `<a href="${esc(s[1])}">${esc(s[0])}</a>`).join(", ")}</td><td data-label="Verdict">${esc(d.v)}</td></tr>`).join("");
 const seen = new Map();
 PRACTICES.forEach(p => p.st.forEach(s => { if (!seen.has(s.u)) seen.set(s.u, s.c); }));
 EXTRAS.forEach(x => { if (!seen.has(x[1])) seen.set(x[1], x[0]); });
 document.getElementById("sourceList").innerHTML = [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([u, c]) => `<li><a href="${esc(u)}">${esc(c)}</a></li>`).join("");
-const btn = document.getElementById("toggleAll");
-btn.addEventListener("click", () => { const open = btn.textContent === "Open all"; document.querySelectorAll("details.lyte").forEach(d => { d.open = open; }); btn.textContent = open ? "Close all" : "Open all"; });
 </script>
 </body>
 </html>
