@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inpatient Electrolyte Repletion</title>
-<meta name="claude:search" content="A very short clinical reference on inpatient electrolyte repletion for potassium, magnesium, phosphate and calcium. A link to a dosing pearl sits at the top, then a range chart per electrolyte (symptoms, evidence, policy, aim, too high), then a few one-sentence findings per electrolyte. Tapping a finding opens the evidence, and a second tap opens the individual studies with links. Dosing rules, protocols and the full source list are folded below, and a working repletion table closes the page. Light, plain page that also works on a phone.">
+<meta name="claude:search" content="A very short clinical reference on inpatient electrolyte repletion for potassium, magnesium, phosphate and calcium. A dosing picker sits at the top (choose the electrolyte, enter the level, get the dose and options), then a range chart per electrolyte (symptoms, evidence, policy, aim, too high), then a few one-sentence findings per electrolyte. Tapping a finding opens the evidence, and a second tap opens the individual studies with links. Dosing rules, protocols and the full source list are folded below, and a working repletion table closes the page. Light, plain page that also works on a phone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -114,15 +114,14 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 .lane b { font-size: 15px; line-height: 30px; }
 .track { position: relative; height: 30px; background: #f0f2f1; border-radius: 3px; }
 .track i { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
-.track em { position: absolute; top: 0; line-height: 30px; transform: translateX(-50%); font: 700 14px/30px var(--body); color: #fff; z-index: 1; }
-.track em.dk { color: #1b2321; }
+.track em { position: absolute; top: 6px; transform: translateX(-50%); font: 700 14px/18px var(--body); color: #fff; z-index: 4; }
+.track em.dk { color: #1b2321; } .track em.end { transform: translateX(-100%); background: #2f7d4f; padding: 0 5px 0 4px; }
 .track u { position: absolute; bottom: 32px; transform: translateX(-50%); text-decoration: none; font: 700 14.5px/1 var(--body); font-variant-numeric: tabular-nums; background: #fff; padding: 1px; z-index: 2; }
 .gridl { position: absolute; top: 12px; bottom: 4px; left: 76px; right: 0; pointer-events: none; }
 .gridl i { position: absolute; top: 0; bottom: 0; border-left: 1px solid #cfd6d3; }
-.harm { background: #b5483a; } .helps { background: #1d7f88; } .flat { background: #8b9592; }
+.harm { background: #b3261e; } .helps, .mine, .high { background: #eb9a33; } .flat, .aim { background: #2f7d4f; } .ok { background: #d3e6da; }
 .untested { background: repeating-linear-gradient(135deg, #aab3b0 0 2px, #fff 2px 6px); box-shadow: inset 0 0 0 1px #aab3b0; }
-.mine { background: #111; } .mine2 { background: repeating-linear-gradient(135deg, #111 0 3px, #0f5c63 3px 8px); }
-.aim { background: #0f5c63; } .high { background: #d8a24a; }
+.mine2 { background: repeating-linear-gradient(135deg, #eb9a33 0 4px, #2f7d4f 4px 8px); }
 .rcard details { margin-top: 6px; } .rcard details > summary { cursor: pointer; font: 600 15px/1.3 var(--body); color: var(--accent); padding: 4px 0; width: fit-content; }
 .rcard details p { font-size: 15px; margin-top: 5px; }
 @media (max-width: 860px) {
@@ -156,6 +155,26 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
   .wb td.lyte { font-size: 19px; display: flex !important; justify-content: space-between; align-items: baseline; gap: 12px; }
   .wb td.lyte a { margin-top: 0; }
 }
+
+#doseTool { border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin: 14px 0 8px; display: flex; flex-direction: column; gap: 14px; }
+#doseTool [hidden], .dasks:empty, .dout:empty { display: none !important; }
+#doseTool button { font: 600 16px/1.25 var(--body); color: var(--ink); background: #fff; border: 1px solid #9aa5a1; border-radius: 6px; padding: 11px 14px; min-height: 44px; cursor: pointer; text-align: left; }
+#doseTool button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.dlytes { display: grid; grid-template-columns: repeat(5, minmax(0, 110px)); gap: 8px; } .dlytes button { text-align: center !important; padding: 11px 4px !important; font-size: 18px !important; }
+.dform { display: flex; align-items: center; gap: 10px; font-size: 17px; } .dform label { font-weight: 700; }
+.dform input { width: 92px; font: 700 20px/1 var(--body); padding: 10px; border: 1px solid #9aa5a1; border-radius: 6px; color: var(--ink); background: #fff; }
+.dform input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; } .dunit { color: var(--muted); font-size: 15px; }
+.dplot { max-width: 760px; } .dplot:empty { display: none; }
+.plot.marked { padding-bottom: 28px; } .plot.marked em { background: #2f7d4f; padding: 0 2px; } .plot.marked em.dk { background: #eb9a33; } .plot.marked em.red { background: #b3261e; }
+.you { position: absolute; top: 18px; bottom: 0; left: 76px; right: 0; z-index: 3; pointer-events: none; }
+.you i { position: absolute; top: 0; bottom: 22px; width: 4px; margin-left: -2px; background: #111; box-shadow: 0 0 0 1.5px #fff; }
+.you b { position: absolute; bottom: 0; background: #111; color: #fff; font: 700 15px/1 var(--body); padding: 4px 7px; border-radius: 4px; white-space: nowrap; }
+.dasks { display: flex; flex-wrap: wrap; gap: 8px; }
+.dout { border-top: 1px solid var(--line); padding-top: 14px; } .dhead { font: 700 21px/1.3 var(--display); }
+.dout dl { margin: 0; display: flex; flex-direction: column; gap: 12px; } .dout dl > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 2px 16px; }
+.dout dt { color: var(--muted); font-weight: 600; line-height: 27px; } .dout dd { margin: 0; } .dout dd b { font-size: 19px; line-height: 27px; display: block; } .dout dd span { font-size: 16px; }
+.dout ul { margin: 12px 0 0; padding-left: 20px; font-size: 16px; display: flex; flex-direction: column; gap: 3px; }
+@media (max-width: 860px) { #doseTool { padding: 14px; } .dout dl > div { grid-template-columns: minmax(0, 1fr); } .dout dt { line-height: 1.3; } .dlytes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } }
 </style>
 </head>
 <body>
@@ -169,8 +188,11 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
     <p class="lead"><a href="https://pearls.maxweiss10.workers.dev/#2026-09-16-electrolyte-repletion" target="_blank" rel="noopener">My repletion pearl: goals, doses, routes</a></p>
   </header>
 
+  <section class="sec" id="dose"><div class="sechead"><h2>What to give</h2></div>
+    <div id="doseTool"></div>
+    <p class="fine">Adults. Doses follow my pearl and the White Book. Not an order set.</p></section>
   <section class="sec" id="ranges"><div class="sechead"><h2>The ranges</h2></div>
-    <div class="rkey"><p><b>Range</b><span><i class="sw harm"></i>Symptoms likely</span><span><i class="sw mine"></i>Low, usually no symptoms: replete</span><span><i class="sw mine2"></i>Replete if CAD or arrhythmia</span></p><p><b>Evidence</b><span><i class="sw harm"></i>Worse outcomes</span><span><i class="sw helps"></i>Treating helps</span><span><i class="sw flat"></i>No benefit</span><span><i class="sw untested"></i>Untested</span></p></div>
+    <div class="rkey"><p><b>Range</b><span><i class="sw aim"></i>Aim</span><span><i class="sw mine"></i>Low or high</span><span><i class="sw harm"></i>Symptoms likely</span><span><i class="sw mine2"></i>Low only if CAD or arrhythmia</span></p><p><b>Evidence</b><span><i class="sw flat"></i>Repleting adds nothing</span><span><i class="sw helps"></i>Treating helps</span><span><i class="sw harm"></i>Worse outcomes</span><span><i class="sw untested"></i>Untested</span></p></div>
     <div id="rangeCards" class="rgrid"></div></section>
   <section class="sec" id="evidence"><div class="sechead"><h2>The evidence</h2></div><div id="sections"></div></section>
 
@@ -762,21 +784,131 @@ const RANGES = [
     src: "Severe line (0.8) and policy: White Book. Evidence: Helsloot 2023 (30,183 trauma patients, association only), Collage 2013 and Melchers 2025 (sepsis and ICU cohorts; one large cohort found the opposite). Upper limit: ACS trauma transfusion guidance 2026." }
 ];
 /* Two bars per card. Range = policy, aim and too high on one line, with symptom levels painted over the ends. */
-document.getElementById("rangeCards").innerHTML = RANGES.map(r => {
+/* Dose picker. advise() is pure: level + answers in, asks + orders out. Doses follow the pearl / White Book. */
+const KID = ["kidney", "AKI, eGFR <30 or low urine output"], KIDHD = ["kidney", "AKI, eGFR <30, low urine output or dialysis"], CAD = ["cad", "CAD or arrhythmia"];
+const DOSE = {
+  k: { n: "Potassium", u: "mEq/L", min: 1, high: 5, run(v, f) {
+    const asks = [], goal = f.cad && v >= 3.5 ? 4 : 3.5;
+    if (v >= 3.5 && v < 4) asks.push(CAD);
+    if (v >= 4 || (v >= 3.5 && !f.cad)) return { asks, none: v >= 4 ? "Do not replete." : "Do not replete, unless CAD or arrhythmia." };
+    if (v < 3.5 && v >= 2.5) asks.push(["sx", "Weakness, ECG changes or arrhythmia now"]);
+    asks.push(KID, ["hd", "Dialysis"]);
+    if (f.hd && v >= 3) return { asks, none: "On dialysis: do not replete unless below 3.0.", notes: v < 3.5 && f.sx ? ["Symptoms or ECG changes: call renal."] : [] };
+    const half = f.kidney || f.hd, need = Math.ceil(Math.round((goal - v) * 1000) / 200 - 1e-9) * 20;
+    const first = Math.min(40, need) / (half ? 2 : 1), each = half ? 10 : 20, n = first / each;
+    const severe = v < 2.5 || (f.sx && v < 3.5);
+    const iv = `KCl ${severe ? (half ? 20 : 40) : first} mEq IV`, hrs = (severe ? (half ? 20 : 40) : first) / 10;
+    const rate = `Peripheral: 10 mEq/h (${hrs} h). Central on telemetry: 20 mEq/h.`;
+    const notes = ["Check Mg. Below 1.7, give Mg first or the K will not hold.", `Recheck K after ${severe ? (half ? 20 : 40) : first} mEq.` + (need > 40 ? ` Expect about ${need} mEq in all to reach ${goal.toFixed(1)}${half ? ", often less in kidney disease" : ""}.` : "")];
+    if (half) notes.push("Half dose for the kidneys." + (f.hd ? " Let renal know." : ""));
+    if (v < 3.5) notes.push("CAD or arrhythmia: keep going to 4.0.", "DKA: use the DKA protocol. Hold insulin until K is above 3.5.");
+    return { asks, orders: severe ? [["Give", iv, rate + " Keep on telemetry, then finish with PO."]]
+      : [["Give", `KCl powder (IR) ${each} mEq PO` + (n > 1 ? ` every 4 to 6 h × ${n}` : " × 1"), ""], ["If no PO", iv, rate]], notes };
+  } },
+  mg: { n: "Magnesium", u: "mg/dL", min: 0.2, high: 2.3, run(v, f) {
+    const asks = [], tdp = "Torsades: 2 g IV at any level, over 2 to 15 min.";
+    if (v >= 1.7 && v < 2) asks.push(CAD);
+    if (v >= 2 || (v >= 1.7 && !f.cad)) return { asks, none: v >= 2 ? "Do not replete." : "Do not replete, unless CAD or arrhythmia.", notes: [tdp] };
+    asks.push(KIDHD);
+    const notes = ["Recheck next morning. 2 g raises Mg by only 0.2 to 0.5, and it fades." + (v < 1.2 ? " Expect to repeat." : ""), tdp];
+    if (f.kidney) notes.unshift("Half dose for the kidneys. Recheck before any repeat.");
+    const orders = [["Give", `Mg sulfate ${f.kidney ? 1 : 2} g IV`, "Over 30 to 60 min."]];
+    if (!f.kidney) orders.push(["If no IV", "Mg oxide 400 mg PO TID × 1 day", "Slower, and can cause diarrhea."]);
+    return { asks, orders, notes };
+  } },
+  phos: { n: "Phosphate", u: "mg/dL", min: 0.1, high: 4.5, run(v, f) {
+    const asks = [];
+    if (v >= 2) return { asks, none: "Do not replete." };
+    if (v >= 1 && v < 1.5) asks.push(["sx", "Weakness, respiratory or heart failure, or confusion"]);
+    asks.push(KIDHD);
+    const ivFirst = v < 1 || (v < 1.5 && f.sx), d = (ivFirst ? 30 : 15) / (f.kidney ? 2 : 1);
+    const kp = `K-Phos ${d} mmol IV over 6 h`, na = `Na-Phos ${d} mmol IV over 6 h`, kq = `Carries ${Math.round(d * 1.5)} mEq K.`, nq = `Carries ${Math.round(d * 1.3)} mEq Na.`;
+    const ivs = [["If K is low", kp, kq], ["If K is normal or high", na, nq]];
+    const notes = [];
+    if (f.kidney) notes.push("Half dose for the kidneys.");
+    notes.push("Before IV phosphate, check Ca. It lowers calcium.", ivFirst ? "Recheck after each dose. Switch to PO above 1.5." : "Recheck next morning.", "Refeeding: slow the feeds too.");
+    if (ivFirst) return { asks, orders: ivs, notes };
+    const q = f.kidney ? "BID" : "QID";
+    return { asks, orders: f.kidney ? [["Give", "K-Phos Neutral 1 packet PO BID", "1 mEq K each."], ["If no PO", na, nq + " Use K-Phos only if K is low."]]
+      : [["If K is low", `Phos-NaK 1 packet PO ${q}`, "7 mEq K each."], ["If K is normal or high", `K-Phos Neutral 1 packet PO ${q}`, "1 mEq K each."], ["If no PO", `${na}`, "K-Phos, same dose, if K is low."]], notes };
+  } },
+  ca: { n: "Calcium, total", u: "mg/dL, uncorrected", min: 4, high: 10.5, run(v, f) {
+    const asks = [];
+    if (v >= 8.5) return { asks, none: "Do not replete." };
+    asks.push(["sx", "Tetany, tingling, seizure or long QTc"]);
+    if (f.sx) return { asks, ...caIV(2) };
+    if (v >= 7.5) return { asks, none: "No symptoms: do not replete.", notes: ["Do not correct for albumin. Send an ionized calcium if it matters."] };
+    asks.push(["tls", "Tumor lysis or high phosphate"]);
+    if (f.tls) return { asks, none: "Hold calcium unless symptoms appear.", notes: ["Calcium and phosphate precipitate together. Treat the phosphate."] };
+    return { asks, orders: [["First", "Send an ionized calcium", "Low albumin alone can do this."], ["If ionized is 1.0 or above", "Ca carbonate 1250 mg PO BID", ""], ["If ionized is below 1.0, or no PO", "Ca gluconate 1 g IV (2 g if below 0.8)", "Over 10 to 20 min, on a monitor."]], notes: CANOTES };
+  } },
+  ica: { n: "Calcium, ionized", u: "mmol/L", min: 0.3, high: 1.3, run(v, f) {
+    const asks = [];
+    if (v >= 1.15) return { asks, none: "Do not replete." };
+    asks.push(["sx", "Tetany, tingling, seizure or long QTc"]);
+    if (f.sx) return { asks, ...caIV(2) };
+    asks.push(["tls", "Tumor lysis or high phosphate"]);
+    if (f.tls) return { asks, none: "Hold calcium unless symptoms appear.", notes: ["Calcium and phosphate precipitate together. Treat the phosphate."] };
+    if (v < 1) return { asks, ...caIV(v < 0.8 ? 2 : 1) };
+    return { asks, orders: [["Give", "Ca carbonate 1250 mg PO BID", ""], ["If no PO", "Ca gluconate 1 g IV", "Over 10 to 20 min, on a monitor."]], notes: ["Sepsis: fine to leave this alone. Calcium was linked to harm."].concat(CANOTES) };
+  } }
+};
+const CANOTES = ["Check Mg. Calcium will not correct while Mg is low."];
+function caIV(g) { return { orders: [["Give", `Ca gluconate ${g} g IV`, "Over 10 to 20 min, on a monitor."]], notes: ["Recheck ionized Ca in 4 to 6 h. Symptoms persist: repeat in 10 to 60 min.", "An IV dose lasts 2 to 3 h. Follow with Ca carbonate 1250 mg PO BID."].concat(CANOTES) }; }
+function advise(key, v, f) {
+  const L = DOSE[key];
+  if (!(v >= L.min)) return { asks: [], none: "Check the number and units." };
+  if (v > L.high) return { asks: [], high: "Too high. This page is not for that." };
+  return L.run(v, f);
+}
+
+(function () {
+  const box = document.getElementById("doseTool"); let key = null, f = {};
+  box.innerHTML = `<div class="dlytes" role="group" aria-label="Electrolyte">${Object.keys(DOSE).map(k => `<button type="button" data-k="${k}" aria-pressed="false">${{ k: "K", mg: "Mg", phos: "Phos", ca: "Ca", ica: "iCa" }[k]}</button>`).join("")}</div>
+    <div class="dform" hidden><label for="dval"></label><input id="dval" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span class="dunit"></span></div><div class="dplot"></div>
+    <div class="dasks" role="group" aria-label="Anything that applies"></div><div class="dout" aria-live="polite"></div>`;
+  const $ = q => box.querySelector(q), input = $("#dval");
+  function draw() {
+    const raw = input.value.trim().replace(",", "."), v = /^\d*\.?\d+$|^\d+\.$/.test(raw) ? parseFloat(raw) : NaN;
+    const R = key ? RANGES[Object.keys(DOSE).indexOf(key)] : null;
+    $(".dplot").innerHTML = R ? plot(R, isNaN(v) || v < DOSE[key].min ? undefined : v) : "";
+    if (!raw || isNaN(v)) { $(".dasks").innerHTML = ""; $(".dout").innerHTML = raw ? `<p class="dhead">Enter a number.</p>` : ""; return; }
+    const r = advise(key, v, f);
+    const had = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : null;
+    $(".dasks").innerHTML = r.asks.map(a => `<button type="button" data-f="${a[0]}" aria-pressed="${!!f[a[0]]}">${esc(a[1])}</button>`).join("");
+    if (had) { const b = $(`[data-f="${had}"]`); if (b) b.focus(); }
+    $(".dout").innerHTML = (r.high || r.none ? `<p class="dhead">${esc(r.high || r.none)}</p>` : `<dl>${r.orders.map(o => `<div><dt>${esc(o[0])}</dt><dd><b>${esc(o[1])}</b>${o[2] ? `<span>${esc(o[2])}</span>` : ""}</dd></div>`).join("")}</dl>`)
+      + (r.notes && r.notes.length ? `<ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : "");
+  }
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.k) {
+      key = b.dataset.k; f = {}; input.value = "";
+      box.querySelectorAll(".dlytes button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      $(".dform").hidden = false; $(".dform label").textContent = DOSE[key].n; $(".dunit").textContent = DOSE[key].u; draw(); input.focus();
+    } else { f[b.dataset.f] = !f[b.dataset.f]; draw(); }
+  });
+  input.addEventListener("input", draw);
+})();
+function plot(r, val) {
   const pc = v => (v - r.lo) / (r.hi - r.lo) * 100, fmt = v => Math.abs(v * 10 - Math.round(v * 10)) < 1e-6 ? v.toFixed(1) : String(v);
   const [sym, ev, pol, aim, high] = r.lanes.map(l => l[2]);
   const cuts = zs => [...new Set(zs.flatMap(z => [z[0], z[1]]).filter(v => v !== null))].sort((a, b) => a - b);
   const seg = z => { const a = z[0] === null ? r.lo : z[0], b = z[1] === null ? r.hi : z[1]; return `<i class="${z[2]}" style="left:${pc(a)}%;width:calc(${pc(b) - pc(a)}% - ${z[1] === null ? 0 : 1}px)"></i>`; };
   const nums = c => c.map((v, i) => { const near = w => w !== undefined && Math.abs(pc(w) - pc(v)) < 10; return `<u style="left:${pc(v)}%${near(c[i + 1]) === near(c[i - 1]) ? "" : near(c[i + 1]) ? ";transform:translateX(-72%)" : ";transform:translateX(-28%)"}">${fmt(v)}</u>`; }).join("");
   const word = (t, a, b, c) => `<em class="${c || ""}" style="left:${(pc(a) + pc(b)) / 2}%">${t}</em>`;
-  const main = [...high, ...aim, ...pol, ...sym], mc = cuts(main), ec = cuts(ev);
-  const symHigh = sym.find(z => z[1] === null);
+  const symHigh = sym.find(z => z[1] === null), symLow = sym.find(z => z[0] === null);
+  const gap = high[0][0] > aim[0][1] ? [[aim[0][1], high[0][0], "ok"]] : [];
+  const main = [...high, ...gap, ...aim, ...pol, ...sym], mc = cuts(main), ec = cuts(ev);
   const say = k => esc(r.lanes[k][0] + " " + r.lanes[k][1]);
-  return `<div class="rcard"><h3>${esc(r.n)}<small>${esc(r.u)}</small></h3><div class="plot">
+  const mp = val === undefined ? null : Math.max(0, Math.min(100, pc(val)));
+  const mark = mp === null ? "" : `<div class="you" aria-hidden="true"><i style="left:${mp}%"></i><b style="left:${mp}%;transform:translateX(${mp > 94 ? -85 : mp < 6 ? -15 : -50}%)">${val < r.lo ? "\u2190 " : ""}${esc(String(val))}${val > r.hi ? " \u2192" : ""}</b></div>`;
+  return `<div class="plot${mark ? " marked" : ""}">
   <div class="gridl" aria-hidden="true">${[...new Set([...mc, ...ec])].map(v => `<i style="left:${pc(v)}%"></i>`).join("")}</div>
-  <div class="lane" role="img" aria-label="${[2, 3, 4, 0].map(say).join(". ")}"><b>Range</b><div class="track">${main.map(seg).join("")}${word("Replete", r.lo, pol[0][1])}${word("Aim", aim[0][0], aim[0][1])}${word("High", high[0][0], symHigh ? symHigh[0] : r.hi, "dk")}${nums(mc)}</div></div>
-  <div class="lane ev" role="img" aria-label="${say(1)}"><b>Evidence</b><div class="track">${ev.map(seg).join("")}${nums(ec.filter(v => !mc.includes(v)))}</div></div></div>
-  <details><summary>Details</summary><p>${esc(r.note)}</p>${r.lanes.map(l => `<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join("")}<p class="fine">${esc(r.src)}</p></details></div>`; }).join("");
+  <div class="lane" role="img" aria-label="${[2, 3, 4, 0].map(say).join(". ")}"><b>Range</b><div class="track">${main.map(seg).join("")}${symLow[1] < pol[0][1] ? word("Low", symLow[1], pol[0][1], "dk") : word("Low", r.lo, pol[0][1], "red")}${pol[1] ? word("Aim", aim[0][1], aim[0][1], "end") : word("Aim", aim[0][0], aim[0][1])}${word("High", high[0][0], symHigh ? symHigh[0] : r.hi, "dk")}${nums(mc)}</div></div>
+  <div class="lane ev" role="img" aria-label="${say(1)}"><b>Evidence</b><div class="track">${ev.map(seg).join("")}${nums(ec.filter(v => !mc.includes(v)))}</div></div>${mark}</div>`; }
+document.getElementById("rangeCards").innerHTML = RANGES.map(r => `<div class="rcard"><h3>${esc(r.n)}<small>${esc(r.u)}</small></h3>${plot(r)}
+  <details><summary>Details</summary><p>${esc(r.note)}</p>${r.lanes.map(l => `<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join("")}<p class="fine">${esc(r.src)}</p></details></div>`).join("");
 document.getElementById("sections").innerHTML = LYTES.map(L => { const rows = PRACTICES.filter(p => p.l === L.k); return `<details class="lyte sec" id="${L.id}">
   <summary><b>${L.name}</b><span>${esc(SYN[L.k].head)}</span></summary>
   ${SYN[L.k].lines.map(x => `<details class="row"><summary><span>${esc(x[0])}</span></summary><div class="more">
