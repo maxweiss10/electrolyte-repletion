@@ -749,7 +749,7 @@ const RANGES = [
     ["Aim", "3.5 to 4.5", [[3.5, 4.5, "aim"]]],
     ["Too high", "above 5.0; emergency above 6.0 or any ECG change", [[5, null, "high"]]] ],
     note: "Exceptions: torsades 4.5 to 5. DKA 4 to 5. Hemodialysis: replete only below 3.0.",
-    src: "Symptoms, policy and the 6.0 line: White Book. Evidence: TIGHT K 2024 (heart surgery, replete below 3.6 or below 4.5), Bosch 2024 (ICU), Goyal 2012 (MI; arrests also rose at 5.0 and above). Symptoms can appear at other levels if the change is fast, and the ECG does not track the number." },
+    src: "From the White Book (p. 99, 101): replete below 3.5 or 4.0, dialysis below 3.0, symptoms below 3.0, treat above 6.0. Not in the White Book: the 4.5 top of the aim (evidence) and the 5.0 high line (usual lab limit). Evidence: TIGHT K 2024 (heart surgery, replete below 3.6 or below 4.5), Bosch 2024 (ICU), Goyal 2012 (MI; arrests also rose at 5.0 and above). Symptoms can appear at other levels if the change is fast, and the ECG does not track the number." },
   { n: "Magnesium", u: "mg/dL", lo: 0.9, hi: 4.3, lanes: [
     ["Symptoms", "below about 1.2, above 4", [[null, 1.2, "harm"], [4, null, "harm"]]],
     ["Evidence", "1.6 to 2.3: no fewer arrhythmias. Above 2.3: worse outcomes, association only.", [[null, 1.6, "untested"], [1.6, 2.3, "flat"], [2.3, null, "harm"]]],
@@ -757,7 +757,7 @@ const RANGES = [
     ["Aim", "1.7 to 2.3", [[1.7, 2.3, "aim"]]],
     ["Too high", "above 2.3 stop; toxic above 4", [[2.3, null, "high"]]] ],
     note: "Exceptions: torsades and fast AF. Give it at any level.",
-    src: "Policy and the toxic line: White Book. Low symptoms: StatPearls (NBK500003). Evidence: Goulden 2026 (cutoffs 1.6 to 2.0), Yarnell 2026 (cutoff 2.3), Cheungpasitporn 2015 (lowest mortality 1.7 to 1.89, worse at 2.3 and above). A normal level does not rule out depletion." },
+    src: "From the White Book (p. 100, 101): replete below 1.7 or 2.0, symptoms above 4. Not in the White Book: the 2.3 top (evidence) and the 1.2 symptom line (StatPearls, NBK500003). Evidence: Goulden 2026 (cutoffs 1.6 to 2.0), Yarnell 2026 (cutoff 2.3), Cheungpasitporn 2015 (lowest mortality 1.7 to 1.89, worse at 2.3 and above). A normal level does not rule out depletion." },
   { n: "Phosphate", u: "mg/dL", lo: 0, hi: 6.5, lanes: [
     ["Symptoms", "below 1.0. High phosphate only causes them by dropping calcium.", [[null, 1, "harm"]]],
     ["Evidence", "below 1.0: small uncontrolled studies, stronger muscle. 1.0 to 2.5: no difference.", [[null, 1, "helps"], [1, 2.5, "flat"], [2.5, null, "untested"]]],
@@ -765,7 +765,7 @@ const RANGES = [
     ["Aim", "2.0 to 4.5", [[2, 4.5, "aim"]]],
     ["Too high", "above 4.5 (usual lab limit)", [[4.5, null, "high"]]] ],
     note: "Exception: refeeding. A fall of more than 0.5 matters more than the number, so slow the feeds.",
-    src: "Symptoms and policy: White Book. Evidence: Aubier 1985 and similar small studies (muscle strength improved, some patients were above 1.0), Lin 2026 (14,823 ICU patients below 2.5), Lauwers 2025 (refeeding)." },
+    src: "From the White Book (p. 100, 101): replete below 2.0, symptoms below 1.0, IV cutoffs. Not in the White Book: the 4.5 high line (usual lab limit). Evidence: Aubier 1985 and similar small studies (muscle strength improved, some patients were above 1.0), Lin 2026 (14,823 ICU patients below 2.5), Lauwers 2025 (refeeding)." },
   { n: "Calcium, total", u: "mg/dL, uncorrected", lo: 5.5, hi: 15, lanes: [
     ["Symptoms", "below 7.5, above 12", [[null, 7.5, "harm"], [12, null, "harm"]]],
     ["Evidence", "no repletion threshold was ever tested. Below 7.6 is expert advice.", [[null, 8.5, "untested"]]],
@@ -773,7 +773,7 @@ const RANGES = [
     ["Aim", "7.5 to 10.5 without symptoms", [[7.5, 10.5, "aim"]]],
     ["Too high", "above 10.5; urgent above 14", [[10.5, null, "high"]]] ],
     note: "Low albumin? Skip the correction and send an ionized calcium.",
-    src: "Policy, the 7.5 severe line, 8.5 and 10.5 limits and the 14 line: White Book. Symptoms above 12: Merck Manual and the White Book moderate range. Below 7.6: Society for Endocrinology 2016. Symptoms depend on how fast it changed." },
+    src: "From the White Book (p. 101, 177): replete below 7.5, low below 8.5, high above 10.5, severe above 14. Symptoms above 12: Merck Manual; the White Book calls 12 to 14 moderate. Below 7.6: Society for Endocrinology 2016. Symptoms depend on how fast it changed." },
   { n: "Calcium, ionized", u: "mmol/L", lo: 0.6, hi: 1.6, lanes: [
     ["Symptoms", "below 0.8", [[null, 0.8, "harm"]]],
     ["Evidence", "trauma: more deaths below 0.9 and above 1.4. Between: no trial; in sepsis, calcium is linked to harm.", [[null, 0.9, "harm"], [0.9, 1.4, "untested"], [1.4, null, "harm"]]],
@@ -781,7 +781,7 @@ const RANGES = [
     ["Aim", "1.15 to 1.3", [[1.15, 1.3, "aim"]]],
     ["Too high", "above 1.3", [[1.3, null, "high"]]] ],
     note: "My 1.15 cutoff is stricter than the evidence asks for, mainly in sepsis. The trauma guidance accepts 1.0 to 1.3.",
-    src: "Severe line (0.8) and policy: White Book. Evidence: Helsloot 2023 (30,183 trauma patients, association only), Collage 2013 and Melchers 2025 (sepsis and ICU cohorts; one large cohort found the opposite). Upper limit: ACS trauma transfusion guidance 2026." }
+    src: "From the White Book (p. 101, 177): replete below 1.15, IV below 1.0, severe below 0.8, high above 1.3. Evidence: Helsloot 2023 (30,183 trauma patients, association only), Collage 2013 and Melchers 2025 (sepsis and ICU cohorts; one large cohort found the opposite). Upper limit: ACS trauma transfusion guidance 2026." }
 ];
 /* Two bars per card. Range = policy, aim and too high on one line, with symptom levels painted over the ends. */
 /* Dose picker. advise() is pure: level + answers in, asks + orders out. Doses follow the pearl / White Book. */
@@ -801,7 +801,7 @@ const DOSE = {
     const rate = `Peripheral: 10 mEq/h (${hrs} h). Central on telemetry: 20 mEq/h.`;
     const notes = ["Check Mg. Below 1.7, give Mg first or the K will not hold.", `Recheck K after ${severe ? (half ? 20 : 40) : first} mEq.` + (need > 40 ? ` Expect about ${need} mEq in all to reach ${goal.toFixed(1)}${half ? ", often less in kidney disease" : ""}.` : "")];
     if (half) notes.push("Half dose for the kidneys." + (f.hd ? " Let renal know." : ""));
-    if (v < 3.5) notes.push("CAD or arrhythmia: keep going to 4.0.", "DKA: use the DKA protocol. Hold insulin until K is above 3.5.");
+    if (v < 3.5) notes.push("CAD or arrhythmia: keep going to 4.0.", "DKA: use the DKA protocol. Hold insulin until K is above 3.5 (White Book: 3.3).");
     return { asks, orders: severe ? [["Give", iv, rate + " Keep on telemetry, then finish with PO."]]
       : [["Give", `KCl powder (IR) ${each} mEq PO` + (n > 1 ? ` every 4 to 6 h × ${n}` : " × 1"), ""], ["If no PO", iv, rate]], notes };
   } },
@@ -820,13 +820,14 @@ const DOSE = {
     const asks = [];
     if (v >= 2) return { asks, none: "Do not replete." };
     if (v >= 1 && v < 1.5) asks.push(["sx", "Weakness, respiratory or heart failure, or confusion"]);
+    if (v >= 1) asks.push(["refeed", "Refeeding risk"]);
     asks.push(KIDHD);
-    const ivFirst = v < 1 || (v < 1.5 && f.sx), d = (ivFirst ? 30 : 15) / (f.kidney ? 2 : 1);
+    const ivFirst = v < 1 || (v < 1.5 && f.sx) || f.refeed, d = (ivFirst ? 30 : 15) / (f.kidney ? 2 : 1);
     const kp = `K-Phos ${d} mmol IV over 6 h`, na = `Na-Phos ${d} mmol IV over 6 h`, kq = `Carries ${Math.round(d * 1.5)} mEq K.`, nq = `Carries ${Math.round(d * 1.3)} mEq Na.`;
     const ivs = [["If K is low", kp, kq], ["If K is normal or high", na, nq]];
     const notes = [];
     if (f.kidney) notes.push("Half dose for the kidneys.");
-    notes.push("Before IV phosphate, check Ca. It lowers calcium.", ivFirst ? "Recheck after each dose. Switch to PO above 1.5." : "Recheck next morning.", "Refeeding: slow the feeds too.");
+    notes.push("Before IV phosphate, check Ca. It lowers calcium.", ivFirst ? "Recheck after each dose." + (v < 1.5 ? " Switch to PO above 1.5." : "") : "Recheck next morning.", f.refeed ? "Slow the feeds. Give thiamine before feeding." : "Refeeding: slow the feeds too.");
     if (ivFirst) return { asks, orders: ivs, notes };
     const q = f.kidney ? "BID" : "QID";
     return { asks, orders: f.kidney ? [["Give", "K-Phos Neutral 1 packet PO BID", "1 mEq K each."], ["If no PO", na, nq + " Use K-Phos only if K is low."]]
