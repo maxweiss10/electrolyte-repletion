@@ -142,7 +142,9 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 .dasks button:hover::before { border-color: var(--accent); } #doseTool .dasks button[aria-checked="true"] { font-weight: 700; }
 .dasks button[aria-checked="true"]::before { border-color: var(--accent); background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E") center / 18px no-repeat; }
 #doseTool .dasks button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-.dhead { font: 700 21px/1.3 var(--display); }
+.verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 18px; font-weight: 600; } .verdict:empty { display: none; }
+.verdict b { font: 700 25px/1 var(--display); letter-spacing: .01em; padding: 10px 16px; border: 3px solid #111; border-radius: 7px; white-space: nowrap; } .verdict .do { background: #111; color: #fff; } .verdict .dont { background: #fff; color: #111; }
+.dans:has(.dout:empty) { display: none !important; }
 .dout dl { margin: 0; display: flex; flex-direction: column; gap: 12px; } .dout dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 16px; }
 .dout dt { color: var(--muted); font-weight: 600; line-height: 22px; padding-top: 3px; } .dout dd { margin: 0; } .dout dd b { font-size: 19px; line-height: 27px; display: block; } .dout dd span { font-size: 16px; }
 .dout ul { margin: 12px 0 0; padding-left: 20px; font-size: 16px; display: flex; flex-direction: column; gap: 3px; }
@@ -740,10 +742,10 @@ const DOSE = {
   k: { n: "Potassium", u: "mEq/L", min: 1, high: 5, run(v, f) {
     const asks = [], goal = f.cad && v >= 3.5 ? 4 : 3.5;
     if (v >= 3.5 && v < 4) asks.push(CAD);
-    if (v >= 4 || (v >= 3.5 && !f.cad)) return { asks, none: v >= 4 ? "Do not replete." : "Do not replete, unless CAD or arrhythmia." };
+    if (v >= 4 || (v >= 3.5 && !f.cad)) return { asks, none: v >= 4 ? "" : "unless CAD or arrhythmia" };
     if (v < 3.5 && v >= 2.5) asks.push(["sx", "Weakness, ECG changes or arrhythmia now"]);
     asks.push(KID, ["hd", "Dialysis"]);
-    if (f.hd && v >= 3) return { asks, none: "On dialysis: do not replete unless below 3.0.", notes: v < 3.5 && f.sx ? ["Symptoms or ECG changes: call renal."] : [] };
+    if (f.hd && v >= 3) return { asks, none: v < 3.5 && f.sx ? "until you call renal: dialysis with symptoms" : "on dialysis, unless below 3.0" };
     const half = f.kidney || f.hd, need = Math.ceil(Math.round((goal - v) * 1000) / 200 - 1e-9) * 20;
     const first = Math.min(40, need) / (half ? 2 : 1), each = half ? 10 : 20, n = first / each;
     const severe = v < 2.5 || (f.sx && v < 3.5);
@@ -758,7 +760,7 @@ const DOSE = {
   mg: { n: "Magnesium", u: "mg/dL", min: 0.2, high: 2.3, run(v, f) {
     const asks = [], tdp = "Torsades: 2 g IV at any level, over 2 to 15 min.";
     if (v >= 1.7 && v < 2) asks.push(CAD);
-    if (v >= 2 || (v >= 1.7 && !f.cad)) return { asks, none: v >= 2 ? "Do not replete." : "Do not replete, unless CAD or arrhythmia.", notes: [tdp] };
+    if (v >= 2 || (v >= 1.7 && !f.cad)) return { asks, none: v >= 2 ? "unless torsades" : "unless CAD or arrhythmia", notes: [tdp] };
     asks.push(KIDHD);
     const notes = ["Recheck next morning. 2 g raises Mg by only 0.2 to 0.5, and it fades." + (v < 1.2 ? " Expect to repeat." : ""), tdp];
     if (f.kidney) notes.unshift("Half dose for the kidneys. Recheck before any repeat.");
@@ -768,7 +770,7 @@ const DOSE = {
   } },
   phos: { n: "Phosphate", u: "mg/dL", min: 0.1, high: 4.5, run(v, f) {
     const asks = [];
-    if (v >= 2) return { asks, none: "Do not replete." };
+    if (v >= 2) return { asks, none: "" };
     if (v >= 1 && v < 1.5) asks.push(["sx", "Weakness, respiratory or heart failure, or confusion"]);
     if (v >= 1) asks.push(["refeed", "Refeeding risk"]);
     asks.push(KIDHD);
@@ -785,21 +787,21 @@ const DOSE = {
   } },
   ca: { n: "Calcium, total", u: "mg/dL, uncorrected", min: 4, high: 10.5, run(v, f) {
     const asks = [];
-    if (v >= 8.5) return { asks, none: "Do not replete." };
+    if (v >= 8.5) return { asks, none: "" };
     asks.push(["sx", "Tetany, tingling, seizure or long QTc"]);
     if (f.sx) return { asks, ...caIV(2) };
-    if (v >= 7.5) return { asks, none: "No symptoms: do not replete.", notes: ["Do not correct for albumin. Send an ionized calcium if it matters."] };
+    if (v >= 7.5) return { asks, none: "unless symptoms or long QTc", notes: ["Do not correct for albumin. Send an ionized calcium if it matters."] };
     asks.push(["tls", "Tumor lysis or high phosphate"]);
-    if (f.tls) return { asks, none: "Hold calcium unless symptoms appear.", notes: ["Calcium and phosphate precipitate together. Treat the phosphate."] };
+    if (f.tls) return { asks, none: "unless symptoms appear", notes: ["Calcium and phosphate precipitate together. Treat the phosphate."] };
     return { asks, orders: [["First", "Send an ionized calcium", "Low albumin alone can do this."], ["If ionized is 1.0 or above", "Ca carbonate 1250 mg PO BID", ""], ["If ionized is below 1.0, or no PO", "Ca gluconate 1 g IV (2 g if below 0.8)", "Over 10 to 20 min, on a monitor."]], notes: CANOTES };
   } },
   ica: { n: "Calcium, ionized", u: "mmol/L", min: 0.3, high: 1.3, run(v, f) {
     const asks = [];
-    if (v >= 1.15) return { asks, none: "Do not replete." };
+    if (v >= 1.15) return { asks, none: "" };
     asks.push(["sx", "Tetany, tingling, seizure or long QTc"]);
     if (f.sx) return { asks, ...caIV(2) };
     asks.push(["tls", "Tumor lysis or high phosphate"]);
-    if (f.tls) return { asks, none: "Hold calcium unless symptoms appear.", notes: ["Calcium and phosphate precipitate together. Treat the phosphate."] };
+    if (f.tls) return { asks, none: "unless symptoms appear", notes: ["Calcium and phosphate precipitate together. Treat the phosphate."] };
     if (v < 1) return { asks, ...caIV(v < 0.8 ? 2 : 1) };
     return { asks, orders: [["Give", "Ca carbonate 1250 mg PO BID", ""], ["If no PO", "Ca gluconate 1 g IV", "Over 10 to 20 min, on a monitor."]], notes: ["Sepsis: fine to leave this alone. Calcium was linked to harm."].concat(CANOTES) };
   } }
@@ -808,8 +810,8 @@ const CANOTES = ["Check Mg. Calcium will not correct while Mg is low."];
 function caIV(g) { return { orders: [["Give", `Ca gluconate ${g} g IV`, "Over 10 to 20 min, on a monitor."]], notes: ["Recheck ionized Ca in 4 to 6 h. Symptoms persist: repeat in 10 to 60 min.", "An IV dose lasts 2 to 3 h. Follow with Ca carbonate 1250 mg PO BID."].concat(CANOTES) }; }
 function advise(key, v, f) {
   const L = DOSE[key];
-  if (!(v >= L.min)) return { asks: [], none: "Check the number and units." };
-  if (v > L.high) return { asks: [], high: "Too high. This page is not for that." };
+  if (!(v >= L.min)) return { asks: [], bad: "Check the number and units." };
+  if (v > L.high) return { asks: [], none: "Too high. This page does not cover treating it." };
   return L.run(v, f);
 }
 
@@ -826,6 +828,7 @@ function learn(r) {
   const box = document.getElementById("doseTool"), keys = Object.keys(DOSE); let key = "k", f = {};
   box.innerHTML = `<div class="dtop"><div class="dlytes" role="group" aria-label="Electrolyte">${keys.map(k => `<button type="button" data-k="${k}">${{ k: "K", mg: "Mg", phos: "Phos", ca: "Ca", ica: "iCa" }[k]}</button>`).join("")}</div>
     <div class="dform"><label for="dval"></label><input id="dval" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span class="dunit"></span></div></div>
+    <p class="verdict" role="status"></p>
     <p class="rule"></p><div class="dplot"></div>
     <div class="dasks" role="group" aria-label="Check any that apply"></div>
     <div class="dcols"><div class="dans"><div class="dout" aria-live="polite"></div></div>
@@ -841,12 +844,12 @@ function learn(r) {
   function draw() {
     const raw = input.value.trim().replace(",", "."), v = /^\d*\.?\d+$|^\d+\.$/.test(raw) ? parseFloat(raw) : NaN;
     $(".dplot").innerHTML = plot(RANGES[keys.indexOf(key)], isNaN(v) || v < DOSE[key].min ? undefined : v);
-    if (!raw || isNaN(v)) { $(".dasks").innerHTML = ""; $(".dout").innerHTML = `<p class="dhint">${raw ? "Enter a number." : "Enter a level to get the dose."}</p>`; return; }
-    const r = advise(key, v, f);
+    const r = raw && !isNaN(v) ? advise(key, v, f) : { asks: [], bad: raw ? "Enter a number." : "Enter a level to get the dose." }, first = r.orders && r.orders[0][0] === "First";
+    $(".verdict").innerHTML = r.bad ? "" : `<b class="${r.orders ? "do" : "dont"}">${r.orders ? "DO REPLETE" : "DON\u2019T REPLETE"}</b>${r.none || first ? `<span>${esc(r.none || "after an ionized calcium confirms it")}</span>` : ""}`;
     const had = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : null;
     $(".dasks").innerHTML = r.asks.length ? `<p>Check any that apply</p>` + r.asks.map(a => `<button type="button" role="checkbox" data-f="${a[0]}" aria-checked="${!!f[a[0]]}">${esc(a[1])}</button>`).join("") : "";
     if (had) { const b = $(`[data-f="${had}"]`); if (b) b.focus(); }
-    $(".dout").innerHTML = (r.high || r.none ? `<p class="dhead">${esc(r.high || r.none)}</p>` : `<dl>${r.orders.map(o => `<div><dt>${esc(o[0])}</dt><dd><b>${esc(o[1])}</b>${o[2] ? `<span>${esc(o[2])}</span>` : ""}</dd></div>`).join("")}</dl>`)
+    $(".dout").innerHTML = (r.bad ? `<p class="dhint">${esc(r.bad)}</p>` : !r.orders ? "" : `<dl>${r.orders.map(o => `<div><dt>${esc(o[0])}</dt><dd><b>${esc(o[1])}</b>${o[2] ? `<span>${esc(o[2])}</span>` : ""}</dd></div>`).join("")}</dl>`)
       + (r.notes && r.notes.length ? `<ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : "");
   }
   box.addEventListener("click", e => {
