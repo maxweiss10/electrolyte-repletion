@@ -91,7 +91,7 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 .plot { position: relative; padding: 2px 0 4px; }
 .lane { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: end; height: 52px; }
 .lane.ev { height: 46px; } .lane.ev .track { height: 24px; background: none; } .lane.ev .track u { bottom: 26px; } .lane.ev b { line-height: 24px; } .lane.ev em { top: 3px; }
-.track s { position: absolute; top: 2px; padding-left: 7px; text-decoration: none; font: 700 14px/20px var(--body); color: var(--ink); white-space: nowrap; }
+.track s { position: absolute; top: 2px; padding-left: 7px; text-decoration: none; font: 400 14px/20px var(--body); color: var(--muted); white-space: nowrap; }
 .treat { background: #0f5c63; } .none { background: #8b9592; } .unk { background: repeating-linear-gradient(135deg, #8b9592 0 2px, #fff 2px 6px); box-shadow: inset 0 0 0 1px #8b9592; }
 .rule { font: 700 24px/1.25 var(--display); } .why { font-size: 16.5px; }
 .lane b { font-size: 15px; line-height: 30px; }
@@ -677,7 +677,7 @@ const RANGES = [
     ["Aim", "3.5 to 5.0. No reason to push past 4.5.", [[3.5, 5, "aim"]]],
     ["Too high", "above 5.0; emergency above 6.0 or any ECG change", [[5, null, "high"]]] ],
     rule: "Replete below 3.5.", why: "Low potassium can cause arrhythmias. Aiming for 4 has not helped inpatients, even after heart surgery. Many still do it for CAD or arrhythmia.",
-    ev: [[null, 3.5, "treat", "Treat"], [3.5, 4.5, "none", "No benefit"]],
+    ev: [[null, 3.5, "treat", "Treat"], [3.5, 4.5, "none", "Studied, no benefit"]],
     dead: "In 73,983 inpatients, deaths were fewest at 4.0 to 4.5. Odds were 3.3 times higher below 3.0, 2.4 at 3.0 to 3.5, 1.4 at 3.5 to 4.0, and 1.9 at 5.0 to 5.5. In MI, deaths were fewest at 3.5 to 4.5 and doubled at 4.5 to 5.0.",
     rows: [["Why not aim for 4?", "k", [[0, "After heart surgery"], [1, "Acute MI"], [2, "Heart failure"], [4, "ICU"], [3, "Outpatients with a defibrillator"]]], ["Is there proof for treating below 3.5?", "k", [[5, "3.0 to 3.5"], [6, "Below 3.0"]]], ["PO or IV?", "k", [[10]]], ["It will not come up. Give magnesium?", "k", [[8]]], ["When to hold insulin in DKA?", "k", [[9]]], ["Does it help ileus?", "k", [[7]]]], gl: GL.k,
     note: "Exceptions: torsades 4.5 to 5. DKA 4 to 5. Hemodialysis: replete only below 3.0.",
@@ -688,7 +688,7 @@ const RANGES = [
     ["Aim", "1.7 to 2.3", [[1.7, 2.3, "aim"]]],
     ["Too high", "above 2.3 stop; toxic above 4", [[2.3, null, "high"]]] ],
     rule: "Replete below 1.7.", why: "Aiming for 2 has not prevented arrhythmias. Many still do it for CAD or arrhythmia. Torsades is different: give 2 g IV at any level.",
-    ev: [[null, 1.7, "treat", "Treat"], [1.7, 2.3, "none", "No benefit"]],
+    ev: [[null, 1.7, "treat", "Treat"], [1.7, 2.3, "none", "Studied, no benefit"]],
     dead: "In 65,974 inpatients, hospital deaths were fewest at 1.7 to 1.89 and higher below 1.7 and at 2.3 or above. At one year, low levels no longer mattered and high ones still did.",
     rows: [["Why not aim for 2?", "mg", [[0, "Most inpatients"], [2, "On QT-prolonging drugs"]]], ["Torsades or fast AF?", "mg", [[1, "Torsades"], [6, "Fast AF"]]], ["PO or IV?", "mg", [[9]]], ["Can I trust a normal level?", "mg", [[7]]], ["Does it help in MI or after surgery?", "mg", [[5, "Acute MI"], [3, "After heart surgery"], [4, "After lung or esophageal surgery"]]], ["High-output stoma?", "mg", [[8]]]], gl: GL.mg,
     note: "Exceptions: torsades and fast AF. Give it at any level.",
@@ -699,7 +699,7 @@ const RANGES = [
     ["Aim", "2.0 to 4.5", [[2, 4.5, "aim"]]],
     ["Too high", "above 4.5 (usual lab limit)", [[4.5, null, "high"]]] ],
     rule: "Replete below 2. Urgent below 1.", why: "Below 1, muscles weaken, including the diaphragm. Between 1 and 2.5, treating did not change ICU outcomes, so it is less urgent.",
-    ev: [[null, 1, "treat", "Treat"], [1, 2.5, "none", "No benefit"]],
+    ev: [[null, 1, "treat", "Treat"], [1, 2.5, "none", "Studied, no benefit"]],
     dead: "In 42,336 inpatients, deaths were fewest at 3.1 to 4.2. Odds were 1.6 times higher below 2.5, 1.6 at 4.3 to 4.8, and 3.9 at 4.9 or above. ICU studies disagree on 1.5 to 2.5.",
     rows: [["Why is below 1 urgent?", "phos", [[0]]], ["Does treating 1 to 2.5 help?", "phos", [[1]]], ["PO or IV?", "phos", [[5]]], ["Refeeding?", "phos", [[2, "When phosphate falls"], [3, "Who is at risk, and starting rates"]]], ["DKA?", "phos", [[4]]], ["After liver resection?", "phos", [[6]]]], gl: GL.phos,
     note: "Exception: refeeding. A fall of more than 0.5 matters more than the number, so slow the feeds.",
@@ -721,7 +721,7 @@ const RANGES = [
     ["Aim", "1.15 to 1.3", [[1.15, 1.3, "aim"]]],
     ["Too high", "above 1.3", [[1.3, null, "high"]]] ],
     rule: "Replete below 1.15. IV below 1.0.", why: "The case is strongest in major bleeding. In sepsis, giving calcium has been linked to harm.",
-    ev: [[null, 0.9, "treat", "Treat"], [0.9, 1.15, "unk", "Unclear"]],
+    ev: [[null, 0.9, "treat", "Treat"], [0.9, 1.15, "unk", "Evidence unclear"]],
     dead: "In 33,255 inpatients, deaths rose below 1.15 and at 1.30 or above. In 7,024 ICU patients, only below 0.8 and above 1.4 held up. In trauma, below 0.9 and at 1.4 or above.",
     rows: [["Why be careful in sepsis?", "ca", [[3]]], ["Massive transfusion?", "ca", [[4]]], ["Cardiac arrest?", "ca", [[7]]]], gl: [0, 1, 5, 6].map(i => GL.ca[i]),
     note: "My 1.15 cutoff is stricter than the evidence asks for, mainly in sepsis. The trauma guidance accepts 1.0 to 1.3.",
@@ -828,7 +828,7 @@ function learn(r) {
     key = k; f = {}; input.value = ""; const R = RANGES[keys.indexOf(k)];
     box.querySelectorAll(".dlytes button").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === k));
     $(".dform label").textContent = R.n; $(".dunit").textContent = R.u; $(".rule").textContent = R.rule; $(".why").textContent = R.why;
-    $(".rkey").innerHTML = `<span><i class="sw harm"></i>Symptoms likely</span>` + (R.lanes[1][2][1] ? `<span><i class="sw mine2"></i>Low only if CAD or arrhythmia</span>` : "");
+    $(".rkey").innerHTML = `<span><i class="sw harm"></i>Symptoms likely</span>` + (R.lanes[1][2][1] ? `<span><i class="sw mine2"></i>Low only if CAD or arrhythmia</span>` : "") + `<span><i class="sw ${R.ev[1][2]}"></i>${esc(R.ev[1][3])}</span>`;
     $(".dlearn").innerHTML = learn(R); draw();
   }
   function draw() {
@@ -865,7 +865,7 @@ function plot(r, val) {
   return `<div class="plot${mark ? " marked" : ""}">
   <div class="gridl" aria-hidden="true">${[...new Set([...mc, ...ec])].map(v => `<i style="left:${pc(v)}%"></i>`).join("")}</div>
   <div class="lane" role="img" aria-label="${[1, 2, 3, 0].map(say).join(". ")}"><b>Range</b><div class="track">${main.map(seg).join("")}${symLow[1] < pol[0][1] ? word("Low", symLow[1], pol[0][1], "dk") : word("Low", r.lo, pol[0][1], "red")}${pol[1] ? (pc(aim[0][1]) - pc(pol[1][1]) > 15 ? word("Aim", pol[1][1], aim[0][1]) : word("Aim", aim[0][1], aim[0][1], "end")) : word("Aim", aim[0][0], aim[0][1])}${word("High", high[0][0], symHigh ? symHigh[0] : r.hi, "dk")}${nums(mc)}</div></div>
-  <div class="lane ev" role="img" aria-label="${esc("Evidence. " + r.ev.map(z => (z[0] === null ? "Below " + z[1] : z[0] + " to " + z[1]) + ": " + z[3]).join(". "))}"><b>Evidence</b><div class="track">${ev.map(seg).join("")}${word(ev[0][3], r.lo, ev[0][1])}<s style="left:${pc(ev[1][1])}%">${ev[1][3]}</s>${nums(ec.filter(v => !mc.includes(v)))}</div></div>${mark}</div>`; }
+  <div class="lane ev" role="img" aria-label="${esc("Evidence. " + r.ev.map(z => (z[0] === null ? "Below " + z[1] : z[0] + " to " + z[1]) + ": " + z[3]).join(". "))}"><b>Evidence</b><div class="track">${ev.map(seg).join("")}${word(ev[0][3], r.lo, ev[0][1])}<s style="left:${pc(ev[1][1])}%">No need</s>${nums(ec.filter(v => !mc.includes(v)))}</div></div>${mark}</div>`; }
 document.getElementById("dosingBody").innerHTML = DOSING.map(d => `<tr><td><b>${esc(d.r)}</b></td><td data-label="What was measured">${esc(d.m)} ${d.src.map(s => `<a href="${esc(s[1])}">${esc(s[0])}</a>`).join(", ")}</td><td data-label="Verdict">${esc(d.v)}</td></tr>`).join("");
 const seen = new Map();
 PRACTICES.forEach(p => p.st.forEach(s => { if (!seen.has(s.u)) seen.set(s.u, s.c); }));
