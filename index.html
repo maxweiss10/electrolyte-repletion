@@ -89,10 +89,10 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 .rkey span { display: inline-flex; align-items: center; gap: 7px; }
 .sw { width: 22px; height: 12px; border-radius: 3px; display: inline-block; }
 .plot { position: relative; padding: 2px 0 4px; }
-.plot { --lab: 66px; } .lane { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); align-items: end; height: 60px; }
+.plot { --lab: 66px; } .lane { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); align-items: start; height: 50px; padding-top: 4px; }
 .lane b { font-size: 15px; line-height: 15px; }
-.flag { padding-left: var(--lab); } .flag div { position: relative; height: 25px; } .flag span { position: absolute; bottom: 0; background: #0f5c63; color: #fff; font: 700 13.5px/1 var(--body); padding: 5px 8px; border-radius: 4px; white-space: nowrap; }
-.track q { position: absolute; top: -29px; bottom: -6px; width: 4px; margin-left: -3px; background: #0f5c63; box-shadow: 0 0 0 1.5px #fff; z-index: 1; quotes: none; } .track q::before, .track q::after { content: none; } .track u.ec { color: #0f5c63; }
+.flag { padding-left: var(--lab); } .flag div { position: relative; height: 33px; } .flag span { position: absolute; top: 4px; background: #5b2a86; color: #fff; font: 700 13.5px/1 var(--body); padding: 5px 8px; border-radius: 4px; white-space: nowrap; }
+.track q { position: absolute; top: -5px; bottom: -6px; width: 4px; margin-left: -3px; background: #5b2a86; box-shadow: 0 0 0 1.5px #fff; z-index: 1; quotes: none; } .track q::before, .track q::after { content: none; } .track u.ec { color: #5b2a86; }
 .track { height: 24px; background: none; } .lane.ev .track u { bottom: 26px; } .lane.ev b { line-height: 24px; } .lane.ev em { top: 3px; }
 .treat { background: #0f5c63; } .none { background: #cdd4d1; }
 .rule { font: 700 24px/1.25 var(--display); } .why { font-size: 16.5px; }
@@ -100,8 +100,8 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 .track { position: relative; height: 30px; }
 .track i { position: absolute; top: 0; bottom: 0; } .track i.first { border-radius: 4px 0 0 4px; } .track i.last { border-radius: 0 4px 4px 0; }
 .track em { white-space: nowrap; position: absolute; top: 6px; transform: translateX(-50%); font: 700 14px/18px var(--body); color: #fff; z-index: 4; }
-.track em.dk { color: #1b2321; }
-.track u { position: absolute; bottom: 32px; transform: translateX(-50%); text-decoration: none; font: 700 14.5px/1 var(--body); font-variant-numeric: tabular-nums; background: #fff; padding: 1px; z-index: 2; }
+.track em.sy { font-size: 13px; } .track em.dk { color: #1b2321; }
+.track u { position: absolute; top: 33px; transform: translateX(-50%); text-decoration: none; font: 700 14.5px/1 var(--body); font-variant-numeric: tabular-nums; background: #fff; padding: 1px; z-index: 2; }
 .harm { background: #b3261e; } .helps, .mine, .high { background: #eb9a33; } .flat, .aim { background: #2f7d4f; }
 .untested { background: repeating-linear-gradient(135deg, #aab3b0 0 2px, #fff 2px 6px); box-shadow: inset 0 0 0 1px #aab3b0; }
 .mine2 { background: repeating-linear-gradient(135deg, #eb9a33 0 4px, #2f7d4f 4px 8px); }
@@ -138,16 +138,16 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 .dform input { width: 92px; font: 700 20px/1 var(--body); padding: 10px; border: 1px solid #9aa5a1; border-radius: 6px; color: var(--ink); background: #fff; }
 .dform input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; } .dunit { color: var(--muted); font-size: 15px; }
 .dplot { max-width: 760px; } .dplot:empty { display: none; }
-.plot.marked { padding-bottom: 36px; } .plot.marked em { background: #2f7d4f; padding: 0 2px; } .plot.marked em.dk { background: #eb9a33; } .plot.marked em.red { background: #b3261e; }
-.you { position: absolute; top: 54px; bottom: 0; left: var(--lab); right: 0; z-index: 3; pointer-events: none; }
-.you i { position: absolute; top: 0; bottom: 22px; width: 4px; margin-left: -2px; background: #111; box-shadow: 0 0 0 1.5px #fff; }
-.you b { position: absolute; bottom: 0; background: #111; color: #fff; font: 700 15px/1 var(--body); padding: 4px 7px; border-radius: 4px; white-space: nowrap; }
+.plot.marked { padding-top: 42px; } .plot.marked em { background: #2f7d4f; padding: 0 2px; } .plot.marked em.dk { background: #eb9a33; } .plot.marked em.red { background: #b3261e; }
+.you { position: absolute; top: 0; height: 54px; left: var(--lab); right: 0; z-index: 1; pointer-events: none; }
+.you i { position: absolute; top: 26px; bottom: 0; width: 6px; margin-left: -3px; background: #111; box-shadow: 0 0 0 2px #fff; border-radius: 0 0 3px 3px; }
+.you b { position: absolute; top: 0; background: #111; color: #fff; font: 700 20px/1 var(--body); padding: 6px 11px; border-radius: 6px; white-space: nowrap; }
 .dasks { display: flex; flex-wrap: wrap; gap: 8px; }
 .dhead { font: 700 21px/1.3 var(--display); }
 .dout dl { margin: 0; display: flex; flex-direction: column; gap: 12px; } .dout dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 2px 16px; }
 .dout dt { color: var(--muted); font-weight: 600; line-height: 27px; } .dout dd { margin: 0; } .dout dd b { font-size: 19px; line-height: 27px; display: block; } .dout dd span { font-size: 16px; }
 .dout ul { margin: 12px 0 0; padding-left: 20px; font-size: 16px; display: flex; flex-direction: column; gap: 3px; }
-@media (max-width: 860px) { #doseTool { padding: 14px; } #doseTool.has .why { display: none; } } @media (max-width: 520px) { .plot { --lab: 56px; } .lane b { font-size: 13px; } .track u.nl { transform: translateX(-64%); } .track u.nr { transform: translateX(-36%); } } @media (max-width: 860px) { .track em { font-size: 12.5px; padding: 0 !important; } .dout dl > div { grid-template-columns: minmax(0, 1fr); } .dcols { grid-template-columns: minmax(0, 1fr); } .dout dt { line-height: 1.3; } .dlytes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } }
+@media (max-width: 860px) { #doseTool { padding: 14px; } #doseTool.has .why { display: none; } } @media (max-width: 520px) { .plot { --lab: 56px; } .lane b { font-size: 13px; } .track u.nl { transform: translateX(-64%); } .track u.nr { transform: translateX(-36%); } } @media (max-width: 860px) { .track em { font-size: 12.5px; padding: 0 !important; } .track em.sy { font-size: 10.5px; } .dout dl > div { grid-template-columns: minmax(0, 1fr); } .dcols { grid-template-columns: minmax(0, 1fr); } .dout dt { line-height: 1.3; } .dlytes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } }
 </style>
 </head>
 <body>
@@ -671,7 +671,7 @@ const GL = {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 /* Range cards: [from, to, class]; null = runs to the end of the axis */
 const RANGES = [
-  { n: "Potassium", u: "mEq/L", lo: 2.5, hi: 6.5, lanes: [
+  { n: "Potassium", u: "mEq/L", lo: 2.5, hi: 6.5, at: [[2.5, 0], [3, 23], [3.5, 35], [4, 46], [5, 63], [6, 77], [6.5, 100]], lanes: [
     ["Symptoms", "below 3.0 (VT/VF risk below 2.5), above 6.0", [[null, 3, "harm"], [6, null, "harm"]]],
     ["Policy", "replete below 3.5; below 4.0 if CAD or arrhythmia", [[null, 3.5, "mine"], [3.5, 4, "mine2"]]],
     ["Aim", "3.5 to 5.0. No reason to push past 4.5.", [[3.5, 5, "aim"]]],
@@ -683,7 +683,7 @@ const RANGES = [
     rows: [["Why not aim for 4?", "k", [[0, "After heart surgery"], [1, "Acute MI"], [2, "Heart failure"], [4, "ICU"], [3, "Outpatients with a defibrillator"]]], ["Is there proof for treating below 3.5?", "k", [[5, "3.0 to 3.5"], [6, "Below 3.0"]]], ["PO or IV?", "k", [[10]]], ["It will not come up. Give magnesium?", "k", [[8]]], ["When to hold insulin in DKA?", "k", [[9]]], ["Does it help ileus?", "k", [[7]]]], gl: GL.k,
     note: "Exceptions: torsades 4.5 to 5. DKA 4 to 5. Hemodialysis: replete only below 3.0.",
     src: "From the White Book (p. 99, 101): replete below 3.5 or 4.0, dialysis below 3.0, symptoms below 3.0, treat above 6.0. Not in the White Book: the 5.0 high line. It is the common definition of hyperkalemia. At 5.0 to 5.5, hospital deaths were 1.9 times higher in 73,983 inpatients, and VF or arrest rose from 5.0 in 38,689 MI patients. One exception: in pooled heart failure trials (2026), 5.0 to 5.5 was not worse when the EF was reduced. Evidence: TIGHT K 2024 (heart surgery, replete below 3.6 or below 4.5), Bosch 2024 (ICU), Wongtanasarasin 2023 (3.0 to 3.4, 724 matched ED patients). Symptoms can appear at other levels if the change is fast, and the ECG does not track the number." },
-  { n: "Magnesium", u: "mg/dL", lo: 0.9, hi: 4.6, knee: [2.3, 64], lanes: [
+  { n: "Magnesium", u: "mg/dL", lo: 0.9, hi: 4.6, at: [[0.9, 0], [1.2, 23], [1.7, 36], [2, 47], [2.3, 60], [4, 77], [4.6, 100]], lanes: [
     ["Symptoms", "below about 1.2, above 4", [[null, 1.2, "harm"], [4, null, "harm"]]],
     ["Policy", "replete below 1.7; below 2.0 if CAD or arrhythmia", [[null, 1.7, "mine"], [1.7, 2, "mine2"]]],
     ["Aim", "1.7 to 2.3", [[1.7, 2.3, "aim"]]],
@@ -695,7 +695,7 @@ const RANGES = [
     rows: [["Why not aim for 2?", "mg", [[0, "Most inpatients"], [2, "On QT-prolonging drugs"]]], ["Torsades or fast AF?", "mg", [[1, "Torsades"], [6, "Fast AF"]]], ["PO or IV?", "mg", [[9]]], ["Can I trust a normal level?", "mg", [[7]]], ["Does it help in MI or after surgery?", "mg", [[5, "Acute MI"], [3, "After heart surgery"], [4, "After lung or esophageal surgery"]]], ["High-output stoma?", "mg", [[8]]]], gl: GL.mg,
     note: "Exceptions: torsades and fast AF. Give it at any level.",
     src: "From the White Book (p. 100, 101): replete below 1.7 or 2.0, symptoms above 4. Not in the White Book: the 2.3 top and the 1.2 symptom line. At 2.3 and above, deaths rose step by step in 65,974 inpatients, so 2.3 is where to stop repleting. It is not toxicity: the Merck Manual calls it hypermagnesemia only above 2.6. Symptoms usually start below 1.2 (2010 review), but many people have none: in 20 patients at 1.2 or lower, only 3 had tremor or twitching. Evidence: Goulden 2026 (cutoffs 1.6 to 2.0), Yarnell 2026 (cutoff 2.3). A normal level does not rule out depletion." },
-  { n: "Phosphate", u: "mg/dL", lo: 0, hi: 6.5, lanes: [
+  { n: "Phosphate", u: "mg/dL", lo: 0, hi: 6.5, at: [[0, 0], [1, 23], [2, 40], [4.5, 73], [6.5, 100]], lanes: [
     ["Symptoms", "below 1.0. High phosphate only causes them by dropping calcium.", [[null, 1, "harm"]]],
     ["Policy", "replete below 2.0; IV below 1.0, or below 1.5 with symptoms", [[null, 2, "mine"]]],
     ["Aim", "2.0 to 4.5", [[2, 4.5, "aim"]]],
@@ -707,7 +707,7 @@ const RANGES = [
     rows: [["Why is below 1 urgent?", "phos", [[0]]], ["Does treating 1 to 2.5 help?", "phos", [[1]]], ["PO or IV?", "phos", [[5]]], ["Refeeding?", "phos", [[2, "When phosphate falls"], [3, "Who is at risk, and starting rates"]]], ["DKA?", "phos", [[4]]], ["After liver resection?", "phos", [[6]]]], gl: GL.phos,
     note: "Exception: refeeding. A fall of more than 0.5 matters more than the number, so slow the feeds.",
     src: "From the White Book (p. 100, 101): replete below 2.0, symptoms below 1.0, IV cutoffs. Not on those pages: the 4.5 high line. The Merck Manual and StatPearls both define high phosphate as above 4.5, and the White Book uses 4.5 for tumor lysis. Deaths were 1.6 times higher at 4.3 to 4.8 and 3.9 times higher at 4.9 and above in 42,336 inpatients. Evidence: Aubier 1985 and similar small studies (muscle strength improved, some patients were above 1.0), Lin 2026 (14,823 ICU patients below 2.5), Lauwers 2025 (refeeding)." },
-  { n: "Calcium, total", u: "mg/dL, uncorrected", lo: 5.5, hi: 15, lanes: [
+  { n: "Calcium, total", u: "mg/dL, uncorrected", lo: 5.5, hi: 15, at: [[5.5, 0], [7.5, 25], [10.5, 57], [12, 75], [15, 100]], lanes: [
     ["Symptoms", "below 7.5, above 12", [[null, 7.5, "harm"], [12, null, "harm"]]],
     ["Policy", "replete below 7.5, or for symptoms or a long QTc", [[null, 7.5, "mine"]]],
     ["Aim", "7.5 to 10.5 without symptoms", [[7.5, 10.5, "aim"]]],
@@ -719,7 +719,7 @@ const RANGES = [
     rows: [["Why not correct for albumin?", "ca", [[0]]], ["When should I give IV calcium?", "ca", [[1]]], ["Low but no symptoms?", "ca", [[2]]], ["After thyroid or parathyroid surgery?", "ca", [[5, "Thyroidectomy"], [6, "Parathyroidectomy"]]]], gl: [2, 3, 4].map(i => GL.ca[i]),
     note: "Low albumin? Skip the correction and send an ionized calcium.",
     src: "From the White Book (p. 101, 177): replete below 7.5, low below 8.5, high above 10.5, severe above 14. Symptoms above 12: Merck Manual; the White Book calls 12 to 14 moderate. Evidence: Society for Endocrinology 2016 (below 7.6, expert advice). Symptoms depend on how fast it changed." },
-  { n: "Calcium, ionized", u: "mmol/L", lo: 0.6, hi: 1.6, lanes: [
+  { n: "Calcium, ionized", u: "mmol/L", lo: 0.6, hi: 1.6, at: [[0.6, 0], [0.8, 24], [0.9, 36], [1.15, 59], [1.3, 76], [1.6, 100]], lanes: [
     ["Symptoms", "below 0.8", [[null, 0.8, "harm"]]],
     ["Policy", "replete below 1.15; IV below 1.0", [[null, 1.15, "mine"]]],
     ["Aim", "1.15 to 1.3", [[1.15, 1.3, "aim"]]],
@@ -855,7 +855,7 @@ function learn(r) {
   input.addEventListener("input", draw); pick("k");
 })();
 function plot(r, val) {
-  const pc = v => !r.knee ? (v - r.lo) / (r.hi - r.lo) * 100 : v <= r.knee[0] ? (v - r.lo) / (r.knee[0] - r.lo) * r.knee[1] : r.knee[1] + (v - r.knee[0]) / (r.hi - r.knee[0]) * (100 - r.knee[1]), fmt = v => Math.abs(v * 10 - Math.round(v * 10)) < 1e-6 ? v.toFixed(1) : String(v);
+  const pc = v => { let k = 1; while (k < r.at.length - 1 && v > r.at[k][0]) k++; const [a, x] = r.at[k - 1], [b, y] = r.at[k]; return x + (v - a) / (b - a) * (y - x); }, fmt = v => Math.abs(v * 10 - Math.round(v * 10)) < 1e-6 ? v.toFixed(1) : String(v);
   const [sym, pol, aim, high] = r.lanes.map(l => l[2]), ev = r.ev;
   const cuts = zs => [...new Set(zs.flatMap(z => [z[0], z[1]]).filter(v => v !== null))].sort((a, b) => a - b);
   const seg = z => { const a = z[0] === null ? r.lo : z[0], b = z[1] === null ? r.hi : z[1]; return `<i class="${z[2]}${z[0] === null ? " first" : ""}${z[1] === null ? " last" : ""}" style="left:${pc(a)}%;width:calc(${pc(b) - pc(a)}% - ${z[1] === null ? 0 : 2}px)"></i>`; };
@@ -868,10 +868,10 @@ function plot(r, val) {
   const say = k => esc(r.lanes[k][0] + " " + r.lanes[k][1]);
   const mp = val === undefined ? null : Math.max(0, Math.min(100, pc(val)));
   const mark = mp === null ? "" : `<div class="you" aria-hidden="true"><i style="left:${mp}%"></i><b style="left:${mp}%;transform:translateX(${mp > 94 ? -85 : mp < 6 ? -15 : -50}%)">${val < r.lo ? "\u2190 " : ""}${esc(String(val))}${val > r.hi ? " \u2192" : ""}</b></div>`;
-  const sx = z => word("Sx", z[0] === null ? r.lo : z[0], z[1] === null ? r.hi : z[1], "red");
+  const sx = z => word("Symptoms", z[0] === null ? r.lo : z[0], z[1] === null ? r.hi : z[1], "red sy");
   return `<div class="plot${mark ? " marked" : ""}">
-  <div class="flag"><div><span style="left:${pc(cut)}%;transform:translateX(-${pc(cut)}%)">Evidence to replete below ${fmt(cut)}</span></div></div>
-  <div class="lane" role="img" aria-label="${[1, 2, 3, 0].map(say).join(". ")}"><b>Max\u2019s<br>Policy*</b><div class="track">${flat(main).map(seg).join("")}${symLow[1] < pol[0][1] ? word("Low", symLow[1], pol[0][1], "dk") : ""}${sym.map(sx).join("")}${pol[1] ? word("Aim", pol[1][1], aim[0][1]) : word("Aim", aim[0][0], aim[0][1])}${word("High", high[0][0], symHigh ? symHigh[0] : r.hi, "dk")}<q style="left:${pc(cut)}%"></q>${nums(cuts([...main, ...ev]))}</div></div>${mark}</div>`; }
+  <div class="lane" role="img" aria-label="${[1, 2, 3, 0].map(say).join(". ")}"><b>Max\u2019s<br>Policy*</b><div class="track">${flat(main).map(seg).join("")}${symLow[1] < pol[0][1] ? word("Low", Math.max(symLow[1], cut < pol[0][1] ? cut : 0), pol[0][1], "dk") : ""}${sym.map(sx).join("")}${pol[1] ? word("Aim", pol[1][1], aim[0][1]) : word("Aim", aim[0][0], aim[0][1])}${word("High", high[0][0], symHigh ? symHigh[0] : r.hi, "dk")}<q style="left:${pc(cut)}%"></q>${nums(cuts([...main, ...ev]))}</div></div>
+  <div class="flag"><div><span style="left:${pc(cut)}%;transform:translateX(-${pc(cut)}%)">\u2190 Actual repletion evidence</span></div></div>${mark}</div>`; }
 document.getElementById("dosingBody").innerHTML = DOSING.map(d => `<tr><td><b>${esc(d.r)}</b></td><td data-label="What was measured">${esc(d.m)} ${d.src.map(s => `<a href="${esc(s[1])}">${esc(s[0])}</a>`).join(", ")}</td><td data-label="Verdict">${esc(d.v)}</td></tr>`).join("");
 const seen = new Map();
 PRACTICES.forEach(p => p.st.forEach(s => { if (!seen.has(s.u)) seen.set(s.u, s.c); }));
