@@ -1,4 +1,4 @@
-# Electrolyte repletion evidence
+# Inpatient Electrolyte Repletion
 
 A one-page reference on inpatient repletion of potassium, magnesium, phosphate and calcium: range charts, then one line per electrolyte that opens into the findings, the evidence, the individual studies and what society guidelines say.
 
