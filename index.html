@@ -147,6 +147,8 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 .dout dl { margin: 0; display: flex; flex-direction: column; gap: 12px; } .dout dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 16px; }
 .dout dt { color: var(--muted); font-weight: 600; line-height: 22px; padding-top: 3px; } .dout dd { margin: 0; } .dout dd b { font-size: 19px; line-height: 27px; display: block; } .dout dd span { font-size: 16px; }
 .dout ul { margin: 12px 0 0; padding-left: 20px; font-size: 16px; display: flex; flex-direction: column; gap: 3px; }
+/* a third smaller on a computer (Max, 12/14/2026); phones shrink less so it stays readable and typing does not trigger iPhone zoom */
+body { zoom: .67; } main { max-width: 1500px; } @media (max-width: 860px) { body { zoom: .82; } }
 @media (max-width: 860px) { #doseTool { padding: 18px 16px 8px; gap: 22px; } .rule { font-size: 23px; } }
 @media (max-width: 520px) { .plot { --bar: 42px; } .track em { font-size: 14px; } .track em.sy { font-size: 12px; } .track u { font-size: 15.5px; } .track u.nl { transform: translateX(-60%); } .track u.nr { transform: translateX(-40%); } }
 @media (max-width: 860px) { .dout dl > div { grid-template-columns: minmax(0, 1fr); } .dcols { grid-template-columns: minmax(0, 1fr); } .dout dt { line-height: 1.3; } .dtop { gap: 20px; } .dlytes { width: 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } }
