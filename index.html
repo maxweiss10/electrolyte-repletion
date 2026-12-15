@@ -136,10 +136,10 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 .you b { position: absolute; top: 0; background: #111; color: #fff; font: 700 23px/1 var(--body); padding: 8px 14px; border-radius: 7px; white-space: nowrap; }
 .dasks { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 #doseTool .dasks button { display: flex; align-items: center; gap: 9px; border: 0; background: none; padding: 6px 0; font-weight: 600; font-size: 17px; white-space: nowrap; }
-.dasks i { position: relative; flex: none; box-sizing: border-box; width: 62px; height: 30px; border-radius: 15px; background: #6b7774; color: #fff; font: 700 14px/30px var(--body); text-align: right; padding: 0 11px; }
+.dasks i { position: relative; flex: none; box-sizing: border-box; width: 74px; height: 30px; border-radius: 15px; background: #6b7774; color: #fff; font: 700 14px/30px var(--body); text-align: right; padding: 0 12px; }
 .dasks i::before { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
 .dasks [aria-checked="true"] i { background: #1f8a4c; text-align: left; } .dasks [aria-checked="true"] i::before { left: auto; right: 3px; }
-#doseTool .dasks button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+#doseTool .dasks button:focus-visible { outline: 0; } .dasks button:focus-visible i { outline: 3px solid var(--accent); outline-offset: 2px; }
 .verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 18px; font-weight: 600; } .verdict:empty { display: none; } .verdict svg { flex: none; width: 40px; height: 40px; fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; } .verdict .yes { stroke: #1f8a4c; } .verdict .no { stroke: #c62828; }
 .verdict b { font: 700 25px/1 var(--display); letter-spacing: .01em; padding: 10px 16px; border: 3px solid #111; border-radius: 7px; white-space: nowrap; } .verdict .do { background: #111; color: #fff; } .verdict .dont { background: #fff; color: #111; }
 
@@ -847,9 +847,16 @@ function learn(r) {
     $(".dplot").innerHTML = plot(RANGES[keys.indexOf(key)], isNaN(v) || v < DOSE[key].min ? undefined : v);
     const r = raw && !isNaN(v) ? advise(key, v, f) : { asks: [], bad: raw ? "Enter a number." : "Enter a level to get the dose." }, first = r.orders && r.orders[0][0] === "First";
     $(".verdict").innerHTML = r.bad ? "" : `<b class="${r.orders ? "do" : "dont"}">${r.orders ? "DO REPLETE" : "DON\u2019T REPLETE"}</b><svg class="${r.orders ? "yes" : "no"}" viewBox="0 0 40 40" aria-hidden="true"><path d="${r.orders ? "M6 22l10 10L34 9" : "M8 8l24 24M32 8L8 32"}"/></svg>${r.none || first ? `<span>${esc(r.none || "after an ionized calcium confirms it")}</span>` : ""}`;
-    const had = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : null;
-    $(".dasks").innerHTML = r.asks.map(a => `<button type="button" role="switch" data-f="${a[0]}" aria-checked="${!!f[a[0]]}" aria-label="${esc(a[2])}" title="${esc(a[2])}">${esc(a[1])}<i aria-hidden="true">${f[a[0]] ? "Yes" : "No"}</i></button>`).join("");
-    if (had) { const b = $(`[data-f="${had}"]`); if (b) b.focus(); }
+    const old = new Map([...$(".dasks").children].map(b => [b.dataset.f, b]));
+    $(".dasks").hidden = !r.asks.length;
+    r.asks.forEach((a, i) => {
+      let b = old.get(a[0]); old.delete(a[0]);
+      if (!b) { b = document.createElement("button"); b.type = "button"; b.dataset.f = a[0]; b.setAttribute("role", "switch"); b.innerHTML = `<span></span><i aria-hidden="true"></i>`; }
+      b.title = a[2]; b.setAttribute("aria-label", a[2]); b.setAttribute("aria-checked", !!f[a[0]]);
+      b.firstChild.textContent = a[1]; b.lastChild.textContent = f[a[0]] ? "Yes" : "No";
+      if ($(".dasks").children[i] !== b) $(".dasks").insertBefore(b, $(".dasks").children[i] || null);
+    });
+    old.forEach(b => b.remove());
     $(".dout").innerHTML = (r.bad ? `<p class="dhint">${esc(r.bad)}</p>` : !r.orders ? "" : `<dl>${r.orders.map(o => `<div><dt>${esc(o[0])}</dt><dd><b>${esc(o[1])}</b>${o[2] ? `<span>${esc(o[2])}</span>` : ""}</dd></div>`).join("")}</dl>`)
       + (r.notes && r.notes.length ? `<ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : "");
   }
