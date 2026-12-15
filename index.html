@@ -100,7 +100,8 @@ details.lyte > details.row { margin-left: 166px; }
 details.lyte > details.row:last-child { border-bottom: 0; margin-bottom: 10px; }
 details.row > summary { font-size: 17px !important; padding: 10px 4px !important; }
 .sum { margin-top: 6px; font-size: 16px; }
-.rkey { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+.rkey { margin: 14px 0 0; font-size: 15px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 44px; }
+.rkey p { display: flex; flex-wrap: wrap; gap: 4px 16px; } .rkey b { color: var(--ink); }
 .rkey span { display: inline-flex; align-items: center; gap: 7px; }
 .sw { width: 22px; height: 12px; border-radius: 3px; display: inline-block; }
 .rgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 14px; }
@@ -108,16 +109,19 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 .rcard h3 { margin: 0 0 8px; font: 700 20px/1.2 var(--display); }
 .rcard h3 small { font: 400 15px/1.2 var(--body); color: var(--muted); margin-left: 6px; }
 .plot { position: relative; padding: 2px 0 4px; }
-.lane { display: grid; grid-template-columns: 86px minmax(0, 1fr); align-items: end; height: 46px; }
-.lane b { font-size: 15px; line-height: 18px; }
-.track { position: relative; height: 18px; background: #f0f2f1; border-radius: 3px; }
+.lane { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: end; height: 52px; }
+.lane.ev { height: 42px; } .lane.ev .track { height: 14px; } .lane.ev .track u { bottom: 16px; } .lane.ev b { line-height: 14px; }
+.lane b { font-size: 15px; line-height: 30px; }
+.track { position: relative; height: 30px; background: #f0f2f1; border-radius: 3px; }
 .track i { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
-.track u { position: absolute; bottom: 20px; transform: translateX(-50%); text-decoration: none; font: 700 15px/1 var(--body); font-variant-numeric: tabular-nums; background: #fff; padding: 1px 2px; z-index: 2; }
-.gridl { position: absolute; top: 12px; bottom: 4px; left: 86px; right: 0; pointer-events: none; }
+.track em { position: absolute; top: 0; line-height: 30px; transform: translateX(-50%); font: 700 14px/30px var(--body); color: #fff; z-index: 1; }
+.track em.dk { color: #1b2321; }
+.track u { position: absolute; bottom: 32px; transform: translateX(-50%); text-decoration: none; font: 700 14.5px/1 var(--body); font-variant-numeric: tabular-nums; background: #fff; padding: 1px; z-index: 2; }
+.gridl { position: absolute; top: 12px; bottom: 4px; left: 76px; right: 0; pointer-events: none; }
 .gridl i { position: absolute; top: 0; bottom: 0; border-left: 1px solid #cfd6d3; }
 .harm { background: #b5483a; } .helps { background: #1d7f88; } .flat { background: #8b9592; }
 .untested { background: repeating-linear-gradient(135deg, #aab3b0 0 2px, #fff 2px 6px); box-shadow: inset 0 0 0 1px #aab3b0; }
-.mine { background: #111; } .mine2 { background: repeating-linear-gradient(135deg, #111 0 3px, #fff 3px 6px); box-shadow: inset 0 0 0 1px #111; }
+.mine { background: #111; } .mine2 { background: repeating-linear-gradient(135deg, #111 0 3px, #0f5c63 3px 8px); }
 .aim { background: #0f5c63; } .high { background: #d8a24a; }
 .rcard details { margin-top: 6px; } .rcard details > summary { cursor: pointer; font: 600 15px/1.3 var(--body); color: var(--accent); padding: 4px 0; width: fit-content; }
 .rcard details p { font-size: 15px; margin-top: 5px; }
@@ -166,7 +170,7 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
   </header>
 
   <section class="sec" id="ranges"><div class="sechead"><h2>The ranges</h2></div>
-    <p class="rkey"><span><i class="sw harm"></i>Worse outcomes</span><span><i class="sw helps"></i>Treating helps</span><span><i class="sw flat"></i>No benefit</span><span><i class="sw untested"></i>Untested</span><span><i class="sw mine2"></i>If CAD or arrhythmia</span></p>
+    <div class="rkey"><p><b>Range</b><span><i class="sw harm"></i>Symptoms</span><span><i class="sw mine2"></i>Replete if CAD or arrhythmia</span></p><p><b>Evidence</b><span><i class="sw harm"></i>Worse outcomes</span><span><i class="sw helps"></i>Treating helps</span><span><i class="sw flat"></i>No benefit</span><span><i class="sw untested"></i>Untested</span></p></div>
     <div id="rangeCards" class="rgrid"></div></section>
   <section class="sec" id="evidence"><div class="sechead"><h2>The evidence</h2></div><div id="sections"></div></section>
 
@@ -724,7 +728,7 @@ const RANGES = [
     ["Too high", "above 5.0; emergency above 6.0 or any ECG change", [[5, null, "high"]]] ],
     note: "Exceptions: torsades 4.5 to 5. DKA 4 to 5. Hemodialysis: replete only below 3.0.",
     src: "Symptoms, policy and the 6.0 line: White Book. Evidence: TIGHT K 2024 (heart surgery, replete below 3.6 or below 4.5), Bosch 2024 (ICU), Goyal 2012 (MI; arrests also rose at 5.0 and above). Symptoms can appear at other levels if the change is fast, and the ECG does not track the number." },
-  { n: "Magnesium", u: "mg/dL", lo: 0.8, hi: 4.6, lanes: [
+  { n: "Magnesium", u: "mg/dL", lo: 0.9, hi: 4.3, lanes: [
     ["Symptoms", "below about 1.2, above 4", [[null, 1.2, "harm"], [4, null, "harm"]]],
     ["Evidence", "1.6 to 2.3: no fewer arrhythmias. Above 2.3: worse outcomes, association only.", [[null, 1.6, "untested"], [1.6, 2.3, "flat"], [2.3, null, "harm"]]],
     ["Policy", "replete below 1.7; below 2.0 if CAD or arrhythmia", [[null, 1.7, "mine"], [1.7, 2, "mine2"]]],
@@ -740,7 +744,7 @@ const RANGES = [
     ["Too high", "above 4.5 (usual lab limit)", [[4.5, null, "high"]]] ],
     note: "Exception: refeeding. A fall of more than 0.5 matters more than the number, so slow the feeds.",
     src: "Symptoms and policy: White Book. Evidence: Aubier 1985 and similar small studies (muscle strength improved, some patients were above 1.0), Lin 2026 (14,823 ICU patients below 2.5), Lauwers 2025 (refeeding)." },
-  { n: "Calcium, total", u: "mg/dL, uncorrected", lo: 6, hi: 15, lanes: [
+  { n: "Calcium, total", u: "mg/dL, uncorrected", lo: 5.5, hi: 15, lanes: [
     ["Symptoms", "below 7.5, above 12", [[null, 7.5, "harm"], [12, null, "harm"]]],
     ["Evidence", "no repletion threshold was ever tested. Below 7.6 is expert advice.", [[null, 8.5, "untested"]]],
     ["Policy", "replete below 7.5, or for symptoms or a long QTc", [[null, 7.5, "mine"]]],
@@ -752,17 +756,26 @@ const RANGES = [
     ["Symptoms", "below 0.8", [[null, 0.8, "harm"]]],
     ["Evidence", "trauma: more deaths below 0.9 and above 1.4. Between: no trial; in sepsis, calcium is linked to harm.", [[null, 0.9, "harm"], [0.9, 1.4, "untested"], [1.4, null, "harm"]]],
     ["Policy", "replete below 1.15; IV below 1.0", [[null, 1.15, "mine"]]],
-    ["Aim", "1.0 to 1.3", [[1, 1.3, "aim"]]],
+    ["Aim", "1.15 to 1.3", [[1.15, 1.3, "aim"]]],
     ["Too high", "above 1.3", [[1.3, null, "high"]]] ],
-    note: "My 1.15 cutoff is stricter than the evidence asks for, mainly in sepsis.",
-    src: "Severe line (0.8) and policy: White Book. Evidence: Helsloot 2023 (30,183 trauma patients, association only), Collage 2013 and Melchers 2025 (sepsis and ICU cohorts; one large cohort found the opposite). Aim: ACS trauma transfusion guidance 2026, applied here to everyone." }
+    note: "My 1.15 cutoff is stricter than the evidence asks for, mainly in sepsis. The trauma guidance accepts 1.0 to 1.3.",
+    src: "Severe line (0.8) and policy: White Book. Evidence: Helsloot 2023 (30,183 trauma patients, association only), Collage 2013 and Melchers 2025 (sepsis and ICU cohorts; one large cohort found the opposite). Upper limit: ACS trauma transfusion guidance 2026." }
 ];
+/* Two bars per card. Range = policy, aim and too high on one line, with symptom levels painted over the ends. */
 document.getElementById("rangeCards").innerHTML = RANGES.map(r => {
-  const pc = v => (v - r.lo) / (r.hi - r.lo) * 100, fmt = v => Number.isInteger(v * 10) || Math.abs(v * 10 - Math.round(v * 10)) < 1e-6 ? v.toFixed(1) : String(v);
-  const cuts = zs => [...new Set(zs.flatMap(z => [z[0], z[1]]).filter(v => v !== null))];
+  const pc = v => (v - r.lo) / (r.hi - r.lo) * 100, fmt = v => Math.abs(v * 10 - Math.round(v * 10)) < 1e-6 ? v.toFixed(1) : String(v);
+  const [sym, ev, pol, aim, high] = r.lanes.map(l => l[2]);
+  const cuts = zs => [...new Set(zs.flatMap(z => [z[0], z[1]]).filter(v => v !== null))].sort((a, b) => a - b);
+  const seg = z => { const a = z[0] === null ? r.lo : z[0], b = z[1] === null ? r.hi : z[1]; return `<i class="${z[2]}" style="left:${pc(a)}%;width:calc(${pc(b) - pc(a)}% - ${z[1] === null ? 0 : 1}px)"></i>`; };
+  const nums = c => c.map((v, i) => { const near = w => w !== undefined && Math.abs(pc(w) - pc(v)) < 10; return `<u style="left:${pc(v)}%${near(c[i + 1]) === near(c[i - 1]) ? "" : near(c[i + 1]) ? ";transform:translateX(-72%)" : ";transform:translateX(-28%)"}">${fmt(v)}</u>`; }).join("");
+  const word = (t, a, b, c) => `<em class="${c || ""}" style="left:${(pc(a) + pc(b)) / 2}%">${t}</em>`;
+  const main = [...high, ...aim, ...pol, ...sym], mc = cuts(main), ec = cuts(ev);
+  const symHigh = sym.find(z => z[1] === null);
+  const say = k => esc(r.lanes[k][0] + " " + r.lanes[k][1]);
   return `<div class="rcard"><h3>${esc(r.n)}<small>${esc(r.u)}</small></h3><div class="plot">
-  <div class="gridl" aria-hidden="true">${cuts(r.lanes.flatMap(l => l[2])).map(v => `<i style="left:${pc(v)}%"></i>`).join("")}</div>
-  ${r.lanes.map(l => `<div class="lane" role="img" aria-label="${esc(l[0] + ": " + l[1])}"><b>${esc(l[0])}</b><div class="track">${l[2].map(z => { const a = z[0] === null ? r.lo : z[0], b = z[1] === null ? r.hi : z[1]; return `<i class="${z[2]}" style="left:${pc(a)}%;width:calc(${pc(b) - pc(a)}% - ${z[1] === null ? 0 : 1}px)"></i>`; }).join("")}${cuts(l[2]).map((v, i, c) => { const near = w => w !== undefined && Math.abs(pc(w) - pc(v)) < 10; return `<u style="left:${pc(v)}%${near(c[i + 1]) ? ";transform:translateX(-80%)" : near(c[i - 1]) ? ";transform:translateX(-20%)" : ""}">${fmt(v)}</u>`; }).join("")}</div></div>`).join("")}</div>
+  <div class="gridl" aria-hidden="true">${[...new Set([...mc, ...ec])].map(v => `<i style="left:${pc(v)}%"></i>`).join("")}</div>
+  <div class="lane" role="img" aria-label="${[2, 3, 4, 0].map(say).join(". ")}"><b>Range</b><div class="track">${main.map(seg).join("")}${word("Replete", r.lo, pol[0][1])}${word("Aim", aim[0][0], aim[0][1])}${word("High", high[0][0], symHigh ? symHigh[0] : r.hi, "dk")}${nums(mc)}</div></div>
+  <div class="lane ev" role="img" aria-label="${say(1)}"><b>Evidence</b><div class="track">${ev.map(seg).join("")}${nums(ec.filter(v => !mc.includes(v)))}</div></div></div>
   <details><summary>Details</summary><p>${esc(r.note)}</p>${r.lanes.map(l => `<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join("")}<p class="fine">${esc(r.src)}</p></details></div>`; }).join("");
 document.getElementById("sections").innerHTML = LYTES.map(L => { const rows = PRACTICES.filter(p => p.l === L.k); return `<details class="lyte sec" id="${L.id}">
   <summary><b>${L.name}</b><span>${esc(SYN[L.k].head)}</span></summary>
