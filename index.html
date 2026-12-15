@@ -128,7 +128,7 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 
 #doseTool { border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px 12px; margin: 0 0 8px; display: flex; flex-direction: column; gap: 20px; }
 .dcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 48px; align-items: start; } .dcols > div { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.dhint { color: var(--muted); } .dlearn { border-top: 1px solid var(--line); } .dlearn details.row:last-child { border-bottom: 0; }
+.dhint { color: var(--muted); } .faq { border-top: 1px solid var(--line); } .faq > summary { cursor: pointer; font: 700 18px/1.3 var(--display); padding: 13px 4px; } .dlearn { border-top: 1px solid var(--line); padding-left: 14px; } .dlearn details.row:last-child { border-bottom: 0; }
 .dlearn .more p, .dlearn .more ul { max-width: 80ch; } .dlearn .st .item { margin: 8px 0 14px; } .dlearn .st .item p { font-size: 15.5px; }
 #doseTool [hidden], .dasks:empty, .dout:empty { display: none !important; }
 #doseTool button { font: 600 16px/1.25 var(--body); color: var(--ink); background: #fff; border: 1px solid #9aa5a1; border-radius: 6px; padding: 11px 14px; min-height: 44px; cursor: pointer; text-align: left; }
@@ -822,7 +822,7 @@ function learn(r) {
     <div class="dcols"><div><div class="dform"><label for="dval"></label><input id="dval" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span class="dunit"></span></div>
       <p class="rule"></p><div class="dplot"></div><p class="rkey"></p><p class="why"></p></div>
     <div class="dans"><div class="dasks" role="group" aria-label="Anything that applies"></div><div class="dout" aria-live="polite"></div></div></div>
-    <div class="dlearn"></div>`;
+    <details class="faq"><summary>FAQ</summary><div class="dlearn"></div></details>`;
   const $ = q => box.querySelector(q), input = $("#dval");
   function pick(k) {
     key = k; f = {}; input.value = ""; const R = RANGES[keys.indexOf(k)];
