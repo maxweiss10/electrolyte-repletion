@@ -845,7 +845,7 @@ function learn(r) {
     const raw = input.value.trim().replace(",", "."), v = /^\d*\.?\d+$|^\d+\.$/.test(raw) ? parseFloat(raw) : NaN;
     $(".dplot").innerHTML = plot(RANGES[keys.indexOf(key)], isNaN(v) || v < DOSE[key].min ? undefined : v);
     const r = raw && !isNaN(v) ? advise(key, v, f) : { asks: [], bad: raw ? "Enter a number." : "Enter a level to get the dose." }, first = r.orders && r.orders[0][0] === "First";
-    $(".verdict").innerHTML = r.bad ? "" : `<svg class="${r.orders ? "yes" : "no"}" viewBox="0 0 40 40" aria-hidden="true"><path d="${r.orders ? "M6 22l10 10L34 9" : "M8 8l24 24M32 8L8 32"}"/></svg><b class="${r.orders ? "do" : "dont"}">${r.orders ? "DO REPLETE" : "DON\u2019T REPLETE"}</b>${r.none || first ? `<span>${esc(r.none || "after an ionized calcium confirms it")}</span>` : ""}`;
+    $(".verdict").innerHTML = r.bad ? "" : `<b class="${r.orders ? "do" : "dont"}">${r.orders ? "DO REPLETE" : "DON\u2019T REPLETE"}</b><svg class="${r.orders ? "yes" : "no"}" viewBox="0 0 40 40" aria-hidden="true"><path d="${r.orders ? "M6 22l10 10L34 9" : "M8 8l24 24M32 8L8 32"}"/></svg>${r.none || first ? `<span>${esc(r.none || "after an ionized calcium confirms it")}</span>` : ""}`;
     const had = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : null;
     $(".dasks").innerHTML = r.asks.length ? `<p>Check any that apply</p>` + r.asks.map(a => `<button type="button" role="checkbox" data-f="${a[0]}" aria-checked="${!!f[a[0]]}">${esc(a[1])}</button>`).join("") : "";
     if (had) { const b = $(`[data-f="${had}"]`); if (b) b.focus(); }
