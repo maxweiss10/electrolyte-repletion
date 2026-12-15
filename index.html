@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Electrolyte repletion evidence</title>
-<meta name="claude:search" content="A very short clinical reference on inpatient electrolyte repletion for potassium, magnesium, phosphate and calcium. A link to a dosing pearl sits at the top, then a range chart per electrolyte (symptoms, evidence, policy, aim, too high), then a few one-sentence findings per electrolyte. Tapping a finding opens the evidence, and a second tap opens the individual studies with links. Dosing rules, protocols and the full source list are folded at the bottom. Light, plain page that also works on a phone.">
+<meta name="claude:search" content="A very short clinical reference on inpatient electrolyte repletion for potassium, magnesium, phosphate and calcium. A link to a dosing pearl sits at the top, then a range chart per electrolyte (symptoms, evidence, policy, aim, too high), then a few one-sentence findings per electrolyte. Tapping a finding opens the evidence, and a second tap opens the individual studies with links. Dosing rules, protocols and the full source list are folded below, and a working repletion table closes the page. Light, plain page that also works on a phone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -156,7 +156,7 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
 </head>
 <body>
 <nav class="bar" aria-label="Sections"><div>
-  <a href="#ranges">Ranges</a><a href="#evidence">Evidence</a><a href="#more">More</a>
+  <a href="#ranges">Ranges</a><a href="#evidence">Evidence</a><a href="#more">More</a><a href="#my-practice">My table</a>
   <button type="button" id="toggleAll">Open all</button>
 </div></nav>
 <main>
@@ -198,6 +198,65 @@ details.row > summary { font-size: 17px !important; padding: 10px 4px !important
     </div></details>
     <p class="fine" style="margin-top:14px">Checked 13 Dec 2026. Not a protocol.</p>
   </section>
+  <section class="sec" id="my-practice">
+      <div class="sechead"><h2>What I do</h2></div>
+      <div class="tablewrap"><table class="wb stack">
+        <thead><tr><th style="width:16%">Lyte</th><th style="width:34%">Goal</th><th>Usual dose</th></tr></thead>
+        <tbody>
+        <tr><td class="lyte">Potassium</td><td class="goal" data-label="Goal"><b>&#8805;3.5</b> <i>(&#8805;4 if CAD or arrhythmia)</i></td><td data-label="Usual dose">KCl <b>20 mEq</b> PO</td></tr>
+        <tr><td class="lyte">Magnesium</td><td class="goal" data-label="Goal"><b>&#8805;1.7</b> <i>(&#8805;2 if CAD or arrhythmia)</i></td><td data-label="Usual dose">Mg sulfate <b>2 g</b> IV</td></tr>
+        <tr><td class="lyte">Phosphorus</td><td class="goal" data-label="Goal"><b>&#8805;2</b></td><td data-label="Usual dose">Phos packet <b>QID</b> PO</td></tr>
+        <tr><td class="lyte">Calcium</td><td class="goal" data-label="Goal">Ca <b>&#8805;7.5</b>, iCa <b>&#8805;1.15</b></td><td data-label="Usual dose">Ca carbonate <b>1250 mg BID</b> PO</td></tr>
+        </tbody>
+      </table></div>
+      <details class="fold" style="margin-top:10px"><summary>Full table</summary><div>
+      <div class="tablewrap"><table class="wb stack">
+        <thead><tr><th style="width:12%">Lyte</th><th style="width:15%">Goal</th><th style="width:22%">Rule of thumb</th><th style="width:19%">Route</th><th>Repletion</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="lyte">Potassium</td>
+          <td class="goal" data-label="Goal"><b>&#8805;3.5</b><br><i>(&#8805;4 if CAD or arrhythmia)</i></td>
+          <td data-label="Rule of thumb"><b>10 mEq raises K 0.1</b>; recheck every 40 mEq</td>
+          <td data-label="Route">PO over IV. <b>Fix Mg first.</b> <b>On hemodialysis: only if &lt;3.0.</b> <b>AKI, eGFR &lt;30 or oliguria: about half-dose, recheck sooner</b></td>
+          <td data-label="Repletion"><u>PO</u> KCl immediate-release powder <b>&#8805;20 mEq q4&#8211;6h</b> <i>(the ER pills are giant)</i><br><u>IV</u> <b>10 mEq/hr</b> peripheral, <b>20 mEq/hr</b> central <b>on telemetry</b><br><i>DKA with K &lt;3.3: 20&#8211;40 mEq/hr</i></td>
+        </tr>
+        <tr>
+          <td class="lyte">Magnesium</td>
+          <td class="goal" data-label="Goal"><b>&#8805;1.7</b><br><i>(&#8805;2 if CAD or arrhythmia)</i></td>
+          <td data-label="Rule of thumb"><b>2 g raises Mg 0.2&#8211;0.5</b> <i>(transient)</i></td>
+          <td data-label="Route">IV over PO. Low Mg causes low K and low Ca. <b>AKI, eGFR &lt;30 or oliguria: about half-dose, recheck sooner</b></td>
+          <td data-label="Repletion"><u>PO</u> Mg oxide <b>400 mg TID for 1 day</b><br><u>IV</u> Mg sulfate <b>2 g</b></td>
+        </tr>
+        <tr>
+          <td class="lyte">Phosphorus</td>
+          <td class="goal" data-label="Goal">Replete if <b>&lt;2</b></td>
+          <td data-label="Rule of thumb">IV if &lt;1, or &lt;1.5 with symptoms <i>(weakness, muscle pain, respiratory failure, heart failure, altered mental status)</i></td>
+          <td data-label="Route">PO preferred. <b>IV phosphate binds calcium and can cause hypocalcemia. CKD: halve the dose</b></td>
+          <td data-label="Repletion"><u>PO</u> Phos-NaK or K-Phos Neutral <b>1 packet QID</b> <i>(NaK has 7 mEq K and 7 mEq Na; Neutral has 1 mEq K and 13 mEq Na)</i><br><u>IV</u> <b>15&#8211;45 mmol over 6 h</b> as Na-Phos <i>(1.3 mEq Na per mmol)</i> or K-Phos <i>(1.5 mEq K per mmol: 45 mmol is 67.5 mEq K, so run it over <b>&#8805;7 h</b> peripherally to stay at 10 mEq/hr)</i></td>
+        </tr>
+        <tr>
+          <td class="lyte">Calcium</td>
+          <td class="goal" data-label="Goal">Replete if symptoms, long QTc, Ca &lt;7.5, or iCa &lt;1.15</td>
+          <td data-label="Rule of thumb"><b>1 g gluconate raises Ca 0.5</b></td>
+          <td data-label="Route">PO over IV unless iCa &lt;1.0. Check phosphate first; tolerate a low iCa in tumor lysis <i>(calcium and phosphate precipitate)</i></td>
+          <td data-label="Repletion"><u>PO</u> Ca carbonate <b>1250 mg BID</b><br><u>IV</u> Ca gluconate <b>1&#8211;2 g</b><br><u>Code</u> CaCl&#8322; <b>0.5&#8211;1 g IV over 2&#8211;5 min</b>, may repeat</td>
+        </tr>
+        <tr>
+          <td class="lyte">Sodium</td>
+          <td class="goal" data-label="Goal">Low: <b>raise 4&#8211;6 per 24 h</b>, to &#8805;125<br>High: <b>lower 12 per 24 h</b></td>
+          <td data-label="Rule of thumb">Overcorrected: <b>up &gt;8 in 24 h or &gt;16 in 48 h</b> <i>(White Book p. 18; some say &gt;4&#8211;6 in 24 h if high risk of osmotic demyelination)</i>. Free water deficit (L) = (Na &#8722; goal Na) / 3</td>
+          <td data-label="Route">Low: by acuity, severity and cause. <b>Renal consult if 3% NaCl or a DDAVP clamp.</b> High: PO, tube feeds or IV</td>
+          <td data-label="Repletion"><u>Severe symptoms</u> <i>(seizure, altered mental status)</i> 3% NaCl <b>100 mL over 10 min</b>, up to 3 times until symptoms resolve or Na is up 5 <i>(max 8 per 24 h if Na &lt;120 or high demyelination risk, 10&#8211;12 if low risk; the White Book prints 8&#8211;10)</i><br><u>Na &lt;120, no symptoms</u> 3% NaCl, usually <b>15&#8211;30 mL/hr</b>, until &#8805;125<br><u>Na 120&#8211;134</u> treat the cause<br><u>High Na</u> free water deficit plus ongoing losses, by PO, tube feeds or D5W</td>
+        </tr>
+        </tbody>
+      </table></div>
+      <div class="wbbox">
+        <b class="t">Correcting calcium for albumin</b>
+        The White Book repletion table says to correct for albumin, but albumin-adjusted calcium agrees with ionized calcium <b>worse</b> than the unadjusted total, most of all when albumin is low. Use the <b>unadjusted total calcium</b>, or check an <b>ionized calcium</b> when it matters.
+      </div>
+      <p class="wbfoot">Source: MGH White Book, Nephrology: IV Fluids &amp; Electrolyte Repletion (Ginny Sun); Sodium Disorders (Dustin Shaw). Magnesium rise: the White Book prints 0.5; measured ICU rises are smaller and fade within hours, so recheck.</p>
+      </div></details>
+    </section>
 </main>
 <script>
 const GRADES = {
